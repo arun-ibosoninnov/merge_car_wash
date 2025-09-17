@@ -1,0 +1,118 @@
+<div class="app-container">
+  <app-side-nav></app-side-nav>
+  
+  <div class="main-content">
+    <app-header></app-header>
+    
+    <div class="sales-content">
+      <!-- Header Section -->
+      <div class="sales-header">
+        <div class="header-info">
+          <h1 class="page-title">Packages</h1>
+          <p class="page-description">View and manage car wash packages</p>
+        </div>
+      </div>
+
+      <!-- Stats Cards Section -->
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card" *ngFor="let stat of salesStats" [ngClass]="'stat-' + stat.color">
+            <div class="stat-content">
+              <div class="stat-info">
+                <span class="stat-title">{{ stat.title }}</span>
+                <span class="stat-value">{{ stat.value }}</span>
+              </div>
+            </div>
+            <div class="stat-icon">
+              <img [src]="stat.icon" [alt]="stat.title" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search and Filter Section -->
+      <div class="search-filter-section">
+        <!-- Filter button - shown first on mobile -->
+        <div class="actions-container mobile-first">
+          <button class="filter-button" (click)="showFilterModal()">
+            <span>Filter</span>
+            <img src="assets/images/package/adjustments.svg" alt="Filter" />
+            <span class="filter-count" *ngIf="hasActiveFilters()">{{ getActiveFilterCount() }}</span>
+          </button>
+        </div>
+        
+        <!-- Search bar -->
+        <div class="search-bar">
+          <img src="assets/images/package/search.svg" alt="Search" />
+          <input 
+            type="text" 
+            placeholder="Search for packages.." 
+            [(ngModel)]="searchText"
+            (input)="onSearchInput($event)"
+            (keyup.enter)="onSearchInput($event)"
+          />
+          <button 
+            *ngIf="searchText" 
+            class="clear-search" 
+            (click)="clearSearch()"
+            type="button"
+          >
+            ×
+          </button>
+        </div>
+        
+        <!-- Filter button - shown second on desktop/tablet -->
+        <div class="actions-container desktop-first">
+          <button class="filter-button" (click)="showFilterModal()">
+            <span>Filter</span>
+            <img src="assets/images/package/adjustments.svg" alt="Filter" />
+            <span class="filter-count" *ngIf="hasActiveFilters()">{{ getActiveFilterCount() }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Packages Grid Section -->
+      <div class="packages-section">
+        <div class="packages-grid" *ngIf="!loading && filteredPackages.length > 0">
+          <div class="packages-column" *ngFor="let column of getPackagesColumns(); let colIndex = index">
+            <app-package-card 
+              *ngFor="let package of column; let i = index; trackBy: trackByPackageId"
+              [package]="package"
+              [index]="colIndex * 3 + i"
+              (packageSelected)="onSelectPackage($event)">
+            </app-package-card>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state" *ngIf="loading">
+          <div class="loading-spinner"></div>
+          <p>Loading packages...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="!loading && filteredPackages.length === 0">
+          <p>No packages available</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sales Filter Modal -->
+<app-sales-filter-modal
+  [isVisible]="isFilterModalVisible"
+  [currentFilters]="currentFilters"
+  (closeModal)="closeFilterModal()"
+  (applyFilters)="onFiltersApplied($event)"
+  (clearFilters)="onFiltersCleared()"
+  (sortTable)="onSortTable($event)">
+</app-sales-filter-modal>
+
+<!-- Add Order Modal -->
+<app-add-order-modal
+  [isOpen]="showAddOrderModal"
+  [selectedPackage]="selectedPackageForOrder"
+  (close)="onCloseAddOrder()"
+  (continue)="onContinueAddOrder($event)">
+</app-add-order-modal>

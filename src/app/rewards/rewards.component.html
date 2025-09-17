@@ -1,0 +1,157 @@
+<div class="app-container">
+  <app-side-nav></app-side-nav>
+  <div class="main-content">
+    <app-header></app-header>
+    
+    <div class="rewards-container">
+      <!-- Header Section -->
+      <div class="rewards-header">
+    <div class="header-content">
+      <div class="title-section">
+        <h1 class="page-title">Rewards</h1>
+        <p class="page-subtitle">Track your success and rewards.</p>
+      </div>
+      <div class="lifetime-rewards-card">
+        <div class="rewards-amount">
+          <div class="trophy-icon">
+            <img src="/assets/images/rewards/trophy.png" alt="Trophy" class="trophy-image">
+          </div>
+          <span class="amount">{{ lifetimeRewards }}</span>
+        </div>
+        <span class="lifetime-label">Lifetime rewards</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward Cards Section -->
+  <div class="reward-cards">
+    <!-- Single Wash Reward Card -->
+    <div class="reward-card single-wash-card">
+      <div class="card-content">
+        <div class="card-header">
+          <h3 class="card-title">{{ singleWashProgress.reward }}</h3>
+        </div>
+        <div class="progress-section">
+          <div class="progress-bar">
+            <div class="progress-track">
+              <div class="progress-fill" [style.width.%]="(singleWashProgress.current / singleWashProgress.total) * 100"></div>
+            </div>
+            <div class="progress-text">
+              <span class="current">{{ singleWashProgress.current }}</span>
+              <span class="separator">/</span>
+              <span class="total">{{ singleWashProgress.total }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="trophy-badge">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 1L9.55 4.13L13 4.5L10.5 7L11.09 10.51L8 8.89L4.91 10.51L5.5 7L3 4.5L6.45 4.13L8 1Z" fill="white"/>
+            </svg>
+            <span class="won-today">{{ singleWashProgress.wonToday }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-image">
+        <img src="/assets/images/rewards/single-wash-illustration-1e8496.png" alt="Single Wash Reward" class="illustration">
+      </div>
+    </div>
+
+    <!-- Membership Reward Card -->
+    <div class="reward-card membership-card">
+      <div class="card-content">
+        <div class="card-header">
+          <h3 class="card-title">{{ membershipProgress.reward }}</h3>
+          <p class="card-description">{{ membershipProgress.description }}</p>
+        </div>
+        <div class="card-footer">
+          <div class="trophy-badge">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 1L9.55 4.13L13 4.5L10.5 7L11.09 10.51L8 8.89L4.91 10.51L5.5 7L3 4.5L6.45 4.13L8 1Z" fill="white"/>
+            </svg>
+            <span class="won-today">{{ membershipProgress.wonToday }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-image">
+        <img src="/assets/images/rewards/membership-illustration-129e83.png" alt="Membership Reward" class="illustration">
+      </div>
+    </div>
+  </div>
+
+  <!-- Rewards History Section -->
+  <div class="rewards-history">
+    <div class="history-header">
+      <h2 class="history-title">Rewards History</h2>
+      <div class="period-selector">
+        <span class="period-label">Period</span>
+        <div class="custom-dropdown" [class.open]="isDropdownOpen" (click)="toggleDropdown($event)">
+          <div class="dropdown-trigger">
+            <span class="selected-value">{{ currentPeriod }}</span>
+            <div class="dropdown-arrow" [class.rotated]="isDropdownOpen">
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1.5L6 6.5L11 1.5" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="dropdown-menu" *ngIf="isDropdownOpen" (click)="$event.stopPropagation()">
+            <div class="dropdown-option" 
+                 *ngFor="let option of periodOptions" 
+                 [class.selected]="option === currentPeriod"
+                 (click)="selectPeriod(option, $event)">
+              {{ option }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Loading rewards data...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && rewardsHistory.length === 0" class="empty-state-container">
+      <app-empty-result
+        image="/assets/images/empty_screen.png"
+        title="No rewards found"
+        description="No rewards data available for the selected period."
+        [showAction]="false">
+      </app-empty-result>
+    </div>
+
+    <!-- Rewards Table Container -->
+    <div *ngIf="!isLoading && rewardsHistory.length > 0" class="rewards-table-container">
+      <table class="rewards-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Single Wash Reward</th>
+            <th>Membership Reward</th>
+            <th>Total Rewards</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of rewardsHistory">
+            <td>{{ item.date }}</td>
+            <td>{{ item.singleWashReward }}</td>
+            <td>{{ item.membershipReward }}</td>
+            <td>{{ item.totalRewards }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Bar - Always visible at bottom -->
+    <app-pagination-bar
+      *ngIf="!isLoading"
+      [paginationData]="paginationData"
+      [itemsPerPageOptions]="itemsPerPageOptions"
+      (pageChange)="onPageChange($event)"
+      (itemsPerPageChange)="onItemsPerPageChange($event)">
+    </app-pagination-bar>
+    </div>
+  </div>
+</div>

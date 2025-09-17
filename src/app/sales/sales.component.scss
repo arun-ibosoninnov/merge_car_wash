@@ -1,0 +1,464 @@
+// Using global .app-container and .main-content styles
+// The sidebar will be fixed and only main content will scroll
+.app-container {
+  background-color: #F2F3F0 !important; 
+}
+
+.sales-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.sales-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.26;
+  color: #15172E;
+  margin: 0;
+}
+
+.page-description {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #555963;
+  margin: 0;
+}
+
+// Stats Section
+.stats-section {
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+
+  @media (max-width: 1024px) and (min-width: 768px) {
+    gap: 16px;
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+.stat-card {
+  border-radius: 10px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  color: #15172E;
+  min-height: 120px;
+  display: flex;
+  align-items: stretch;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+
+  @media (max-width: 1024px) and (min-width: 768px) {
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 100px;
+  }
+
+  @media (max-width: 767px) {
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 88px;
+  }
+
+  &.stat-blue {
+    background: #FFFFFF;
+    
+    .stat-value {
+      color: #73A0E9;
+    }
+  }
+
+  &.stat-purple {
+    background: #FFFFFF;
+    
+    .stat-value {
+      color: #988AF4;
+    }
+  }
+
+  &.stat-green {
+    background: #FFFFFF;
+    
+    .stat-value {
+      color: #51A8D9;
+    }
+  }
+
+  .stat-content {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: space-between;
+
+      .stat-title {
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 150%;
+        letter-spacing: 0%;
+        color: #555963;
+        margin: 0;
+
+        @media (max-width: 1024px) and (min-width: 768px) {
+          font-size: 13px;
+        }
+
+        @media (max-width: 767px) {
+          font-size: 12px;
+          font-weight: 400;
+        }
+      }
+
+      .stat-value {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 600;
+        font-size: 26px;
+        line-height: 100%;
+        letter-spacing: 0%;
+        margin: 0;
+
+        @media (max-width: 1024px) and (min-width: 768px) {
+          font-size: 22px;
+        }
+
+        @media (max-width: 767px) {
+          font-size: 20px;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+
+  // Large icon at bottom-right corner
+  .stat-icon {
+    position: absolute;
+    top: 10px;
+    right: -70px; // Position at bottom-right corner
+    z-index: 3;
+    opacity: 0.8;
+
+    img {
+      width: 180px; // Much larger size
+      height: 180px;
+      // No filters - show original image
+      opacity: 0.8;
+    }
+
+    @media (max-width: 1024px) and (min-width: 768px) {
+      display: none; // Hide icons in tablet view
+    }
+
+    @media (max-width: 767px) {
+      display: none; // Hide icons on mobile for better UX
+    }
+  }
+}
+
+.icon-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Search and Filter Section
+.search-filter-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    // Tablet: keep in same row
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    // Mobile: stack vertically with filter first
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+}
+
+.actions-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  &.mobile-first {
+    // Show on mobile, hide on desktop/tablet
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  &.desktop-first {
+    // Show on desktop/tablet, hide on mobile
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  width: 310px;
+  height: 40px;
+  position: relative;
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    // Tablet: maintain fixed width
+    width: 280px;
+  }
+
+  @media (max-width: 768px) {
+    // Mobile: full width
+    width: 100%;
+  }
+
+  img {
+    margin-right: 0.5rem;
+  }
+
+  input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex: 1;
+  }
+
+  .clear-search {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 0.5rem;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    
+    &:hover {
+      background-color: #f3f4f6;
+      color: #374151;
+    }
+  }
+}
+
+.filter-button {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  background-color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  height: 40px;
+  position: relative;
+  font-weight: 600;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  
+  img {
+    margin-left: 0.5rem;
+  }
+
+  .filter-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #101224;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 20px;
+    border: 2px solid #101224;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  }
+}
+
+// Packages Section
+.packages-section {
+  width: 100%;
+  max-width: 100%;
+}
+
+.packages-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 24px; // Horizontal gap between columns
+  width: 100%;
+  max-width: 100%;
+
+  @media (max-width: 1200px) {
+    gap: 20px;
+  }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    // Tablet layout - 2 columns
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.packages-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; // Fixed vertical gap between cards in each column
+  flex: 1; // Each column takes equal width
+}
+
+
+// Loading and Empty States
+.loading-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #E9EAEC;
+  border-top: 4px solid #101223;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+  .packages-grid {
+    max-width: 100%;
+  }
+  
+  .package-card {
+    min-width: 280px;
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sales-content {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    flex-direction: column;
+  }
+
+  .search-filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-container {
+    max-width: none;
+  }
+
+  .packages-grid {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .package-card {
+    min-width: auto;
+    max-width: none;
+  }
+
+  .pricing-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 20px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+  }
+
+  .package-content {
+    padding: 16px 12px 12px;
+  }
+  
+  .package-header {
+    height: 120px;
+    padding: 12px;
+  }
+  
+  .package-name {
+    font-size: 14px;
+  }
+}

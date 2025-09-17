@@ -18,7 +18,6 @@ interface SelectablePackage extends Package {
 })
 export class PackageSelectionComponent implements OnInit {
   @Output() packageSelected = new EventEmitter<string>();
-  @Output() hasPackagesChange = new EventEmitter<boolean>();
   
   packages$: Observable<SelectablePackage[]>;
   private selectedPackage = new BehaviorSubject<SelectablePackage | null>(null);
@@ -31,9 +30,6 @@ export class PackageSelectionComponent implements OnInit {
     );
 
     this.packages$.subscribe(packages => {
-      // Emit hasPackages status
-      this.hasPackagesChange.emit(packages.length > 0);
-      
       if (packages.length > 0) {
         this.selectedPackage.next(packages[0]);
         // Emit the first package ID by default

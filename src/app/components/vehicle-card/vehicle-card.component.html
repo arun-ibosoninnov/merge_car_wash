@@ -40,7 +40,7 @@
   </div>
 
   <!-- Family Plan Status -->
-  <div class="family-plan-status" *ngIf=" totalVehicles === 1">
+  <div class="family-plan-status" *ngIf="showFamilyPlanStatus">
     <div class="detail-label">FAMILY PLAN VEHICLE</div>
     <div class="detail-value">{{ vehicle.isFamilyPlanVehicle ? 'Yes' : 'No' }}</div>
   </div>

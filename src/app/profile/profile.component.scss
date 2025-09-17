@@ -1,80 +1,101 @@
-@import 'styles';
-
-
-.setting{
-    margin:0px 0px 20px 0px;
-    h1{
-        color: #15172E;
-        font-size: 24px;
-        font-weight: 600;
-        margin-bottom: 8px;
-        margin-top: 0px;
-    }
-    p{
-        color: #555963;
-        font-size: 14px;
-        font-weight: 500;
-        margin-top: 0px;
-        margin-bottom: 24px;
-
-        @media screen and (max-width: 880px) {
-            margin-bottom: 16px;
-        }
-    }
-    @media screen and (max-width: 880px) {
-        margin: 0px 0px 16px 0px;
-    }
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8fafc;
 }
 
-.location-container {
-    display: flex;
-    gap: 20px; 
-    @media screen and (max-width: 880px) {
-        flex-direction: column;
-        gap: 0px;
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-header {
+  padding-bottom: 32px;
+  margin-bottom: 0;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #15172E;
+  margin: 0;
+  line-height: 1.26;
+}
+
+.page-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555963;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.content-container {
+  flex: 1;
+  padding: 0;
+}
+
+.content {
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+.help-support {
+  .help-content {
+    padding: 16px 0;
+    
+    p {
+      margin: 0 0 16px 0;
+      color: #475569;
+      line-height: 1.6;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
-  }
-  
-  .location-container > *:first-child {
-    flex-basis: 220px;
-    @media screen and (max-width: 880px) {
-        flex-basis: 100%;
-    }
-  }
-  
-  .location-container > *:last-child {
-    flex: 4;
-  }
-  .help-support p{
-    color: #555963;
-    font-size: 14px;
-    font-weight: 400;
-    margin: 0;
-    line-height: 1.4;
-    a{
-        color: #1B5BFF;
-        font-weight: 400;
+    
+    .link,
+    a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: 500;
+      
+      &:hover {
         text-decoration: underline;
+      }
     }
   }
-.add-location-button{
-  background-color: #101223;
-  color: #fff;
-  border-radius: 5px;
-  float: right;
-  right: -20px;
-  margin-top: -70px;
-  // margin-right: -20px;
+}
 
-  @media screen and (max-width: 768px) {
-    position: relative;
-    margin-left: 0px;
-    margin-top: 0px;
-    right: 0px;
-    float: unset;
+// Responsive design
+@media (max-width: 1024px) {
+  .page-title {
+    font-size: 22px;
   }
 }
-.delete-location-button{
-  color: $text-negative-additional-red;
-  margin-top: 20px;
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 20px;
+  }
+  
+  .page-description {
+    font-size: 13px;
+  }
 }

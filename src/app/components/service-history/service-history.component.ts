@@ -11,7 +11,6 @@ export interface ServiceRecord {
   date: string;
   vehicle: string;
   location: string;
-  wash_type: string;
 }
 
 @Component({
@@ -73,10 +72,9 @@ export class ServiceHistoryComponent implements OnInit {
       id: record.id,
       packageName: record.package_name,
       price: `$${record.final_price}`,
-      date: this.formatDate(record.appointment_time),
+      date: this.formatDate(record.created_at),
       vehicle: `${record.year} ${record.make} ${record.model}`,
-      location: record.branch,
-      wash_type: record.wash_type
+      location: record.branch
     }));
   }
 

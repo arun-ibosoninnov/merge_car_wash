@@ -103,37 +103,3 @@ li {
     height: 20px;
   }
 }
-
-.no-packages-message {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 20px;
-  text-align: center;
-  background-color: #f8f8fc;
-  border: 1px solid #e9eaec;
-  border-radius: 8px;
-  width: 482px;
-  min-height: 200px;
-
-  .message-icon {
-    margin-bottom: 16px;
-    opacity: 0.6;
-  }
-
-  .message-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: #15172e;
-    margin: 0 0 8px 0;
-  }
-
-  .message-description {
-    font-size: 14px;
-    color: #555963;
-    margin: 0;
-    line-height: 1.5;
-    max-width: 300px;
-  }
-}

@@ -18,7 +18,7 @@
 .main-content {
   flex: 1;
   padding: 24px 32px;
-  margin-left: 0; // Remove fixed margin since sidebar is part of container
+  margin-left: 0;
   background: #F1F2F9;
 
   @media (max-width: 1024px) and (min-width: 768px) {
@@ -186,15 +186,15 @@
     }
 
     &.stat-blue {
-background: linear-gradient(180deg, #A3C7FF 0%, #5186D9 100%);
+      background: linear-gradient(180deg, #A3C7FF 0%, #5186D9 100%);
     }
 
     &.stat-purple {
-background: linear-gradient(180deg, #AFA5F6 0%, #8878F2 100%);
+      background: linear-gradient(180deg, #AFA5F6 0%, #8878F2 100%);
     }
 
     &.stat-orange {
-background: linear-gradient(180deg, #F6BE8E 0%, #D78B49 100%);
+      background: linear-gradient(180deg, #F6BE8E 0%, #D78B49 100%);
     }
 
     .stat-content {
@@ -254,23 +254,21 @@ background: linear-gradient(180deg, #F6BE8E 0%, #D78B49 100%);
 
     }
 
-    // Large doc icon at bottom-right corner
     .stat-icon {
       position: absolute;
       top: 10px;
-      right: -70px; // Position at bottom-right corner
+      right: -70px;
       z-index: 3;
       opacity: 0.8;
 
       img {
-        width: 180px; // Much larger size
+        width: 180px;
         height: 180px;
-        // No filters - show original image
         opacity: 0.8;
       }
 
       @media (max-width: 1024px) and (min-width: 768px) {
-        display: none; // Hide icons in tablet view
+        display: none;
       }
 
       @media (max-width: 767px) {
@@ -1645,32 +1643,43 @@ background: linear-gradient(180deg, #F6BE8E 0%, #D78B49 100%);
   }
 }
 
+// Empty state containers
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  
+  .loading-message {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #555A63;
+  }
+}
+
+.empty-state-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 60vh;
+  max-height: 80vh;
+  padding: 0;
+}
+
 // Responsive styles for empty state
 @media (max-width: 767px) {
   .empty-state-container {
-    height: auto;
-    min-height: 400px;
-    padding: 16px;
+    min-height: 70vh;
+    max-height: 85vh;
+    padding: 0;
   }
-  
-  .empty-state-content {
-    gap: 24px;
-  }
-  
-  .empty-state-illustration {
-    width: 120px;
-    height: 120px;
-  }
-  
-  .empty-state-text {
-    .empty-state-title {
-      font-size: 20px;
-      line-height: 24px;
-    }
-    
-    .empty-state-description {
-      font-size: 14px;
-      line-height: 18px;
-    }
+}
+
+@media (max-width: 480px) {
+  .empty-state-container {
+    min-height: 75vh;
+    max-height: 90vh;
   }
 }

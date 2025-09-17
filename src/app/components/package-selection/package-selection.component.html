@@ -1,5 +1,4 @@
 <div class="packages-container">
-  <!-- Show packages when available -->
   <div class="package-card" *ngFor="let package of packages$ | async" [class.selected]="package.selected" (click)="selectPackage(package)">
     <div class="package-header">
       <div class="radio-button">
@@ -29,18 +28,6 @@
         </ul>
       </div>
     </div>
-  </div>
-
-  <!-- Show no packages message when no packages are available -->
-  <div class="no-packages-message" *ngIf="(packages$ | async)?.length === 0">
-    <div class="message-icon">
-      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="24" cy="24" r="20" stroke="#D1D5DB" stroke-width="2"/>
-        <path d="M24 16V24M24 32H24.01" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-    <h3 class="message-title">No Car Wash Packages Available</h3>
-    <p class="message-description">Create Car Wash packages before proceeding to create an appointment</p>
   </div>
 </div>
 

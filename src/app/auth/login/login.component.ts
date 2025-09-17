@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
+import { RoleService } from '../../services/role.service';
 import { CommonModule } from '@angular/common';
 import { LoginLayoutComponent } from '../../components/login-layout/login-layout.component';
 import { LoginFormComponent } from '../../components/login-form/login-form.component';
@@ -24,7 +25,11 @@ export class LoginComponent implements OnInit {
   alreadyLoggedIn = false;
   savedUsers: SavedUser[] = [];
   
-  constructor(public authService: AuthService, private router: Router) { }
+  constructor(
+    public authService: AuthService, 
+    private router: Router,
+    private roleService: RoleService
+  ) { }
 
   ngOnInit(): void {
     if (typeof window !== 'undefined') {
@@ -33,7 +38,14 @@ export class LoginComponent implements OnInit {
       if (userData) {
         this.authService.validateToken().subscribe({
           next: () => {
-            this.router.navigate(['/dashboard']);
+            // Let the auth service handle role-based redirection
+            const userData = this.authService.user();
+            if (userData?.role) {
+              const defaultRoute = this.roleService.getDefaultRoute(userData.role);
+              this.router.navigate([defaultRoute]);
+            } else {
+              this.router.navigate(['/dashboard']);
+            }
           },
           error: () => {
             // Token is invalid, stay on login page

@@ -69,14 +69,14 @@
 } 
 .filter-icon{
     position: absolute;
-    margin-top: -1px;
+    margin-top: -4px;
     margin-left: 3px;
     cursor: pointer;
-    /* padding: 3px; */
-    /* border-radius: 50%; */
+    padding: 3px;
+    border-radius: 50%;
     transition: background-color 0.2s ease;
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
     
     &:hover {
         background-color: #F3F4F6;

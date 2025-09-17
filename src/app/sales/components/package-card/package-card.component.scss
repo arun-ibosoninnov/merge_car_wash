@@ -1,0 +1,276 @@
+.package-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  position: relative;
+  width: 100%;
+  height: auto; // Changed from 100% to auto for dynamic height
+  min-height: 400px; // Reduced from 500px to allow more flexibility
+
+  &:hover {
+    border-radius: 6px;
+    border: 1px solid var(--Stroke-Selection-Default, #A0A6D4);
+    background: var(--Surface-Light, #FAFAFA);
+  }
+}
+
+.package-header {
+  padding: 20px 24px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+}
+
+// Theme color classes from global styles.scss
+// These classes are defined in styles.scss and provide dynamic gradient backgrounds
+// based on the theme_color from the API
+
+.package-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  z-index: 2;
+  position: relative;
+}
+
+.package-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: #10B981;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33;
+  color: #FFFFFF;
+  
+  &.active {
+    background: #10B981;
+  }
+}
+
+.package-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #FFFFFF;
+  margin: 0;
+  text-align: left;
+}
+
+// Wash Type Toggle
+.wash-type-toggle {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.toggle-container {
+  display: flex;
+  gap: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  width: fit-content;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.toggle-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #A7ABB3;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 80px;
+  position: relative;
+  background: transparent;
+
+  &:hover {
+    color: #15172E;
+  }
+
+  &.active {
+    background: transparent;
+    color: #15172E;
+    font-weight: 600;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: -4px;
+      right: -4px;
+      height: 2px;
+      background: #15172E;
+    }
+  }
+}
+
+.package-content {
+  padding: 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  min-height: 0; // Allow content to shrink if needed
+}
+
+.pricing-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pricing-row {
+  display: flex;
+  gap: 40px;
+}
+
+.price-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.price-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #A7ABB3;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.price-values {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.original-price {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #A7ABB3;
+  text-decoration: line-through;
+  order: 1;
+}
+
+.current-price {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #15172E;
+  order: 2;
+}
+
+.license-note {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #9CA3AF;
+  margin: 0;
+  font-style: normal;
+}
+
+.features-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1; // Allow features section to grow and take available space
+}
+
+.features-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #15172E;
+  margin: 0;
+  margin-bottom: 8px;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feature-check {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  filter: brightness(0) saturate(100%) invert(25%) sepia(85%) saturate(750%) hue-rotate(120deg) brightness(95%) contrast(85%);
+}
+
+.feature-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #374151;
+}
+
+.select-package-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: #15172E;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  margin-top: auto; // Changed from 4px to auto to push button to bottom
+
+  &:hover {
+    background: #1a1d3a;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}

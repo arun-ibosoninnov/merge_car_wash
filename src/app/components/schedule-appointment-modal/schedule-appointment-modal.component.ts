@@ -31,7 +31,6 @@ export class ScheduleAppointmentModalComponent implements AfterViewInit, OnChang
   @Output() close = new EventEmitter<void>();
   @ViewChild('tabMenu', { static: false }) tabMenu!: ElementRef;
   @ViewChild('customerInfoComponent', { static: false }) customerInfoComponent!: CustomerInfoComponent;
-  @ViewChild('appointmentFormComponent', { static: false }) appointmentFormComponent!: AppointmentFormComponent;
 
   currentStep: number = 1;
   showScrollIndicator: boolean = false;
@@ -84,7 +83,6 @@ export class ScheduleAppointmentModalComponent implements AfterViewInit, OnChang
 
   // Store package data
   selectedPackageId: string = '';
-  hasPackages: boolean = true; // Default to true, will be updated by package selection component
 
   // Store form references
   @ViewChild('vehicleListComponent', { static: false }) vehicleListComponent!: VehicleListComponent;
@@ -227,7 +225,7 @@ export class ScheduleAppointmentModalComponent implements AfterViewInit, OnChang
   isCurrentStepValid(): boolean {
     switch (this.currentStep) {
       case 1:
-        return !!this.selectedPackageId && this.hasPackages;
+        return !!this.selectedPackageId;
       case 2:
         // Check if all required booking fields are filled
         const hasAllFields = !!(this.appointmentFormData.location && 
@@ -318,40 +316,12 @@ export class ScheduleAppointmentModalComponent implements AfterViewInit, OnChang
     this.updateScrollState();
   }
 
-  async onContinue(): Promise<void> {
+  onContinue(): void {
     if (this.currentStep === 4) {
       // For step 4, handle appointment creation
       this.handleFinalAppointmentCreation();
-    } else if (this.currentStep === 2) {
-      // For step 2, check availability before proceeding
-      const isValid = this.isCurrentStepValid();
-      
-      if (!isValid) {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Validation Error',
-          detail: 'Please complete all required fields before proceeding.'
-        });
-        return;
-      }
-
-      // Check availability
-      if (this.appointmentFormComponent) {
-        const isAvailable = await this.appointmentFormComponent.checkAvailability();
-        if (isAvailable) {
-          this.nextStep();
-          this.goToStep(this.currentStep);
-        }
-        // If not available, error is already handled in the appointment form component
-      } else {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Unable to check availability. Please try again.'
-        });
-      }
     } else {
-      // For other steps, proceed normally
+      // Check if current step is valid before proceeding
       const isValid = this.isCurrentStepValid();
       
       // Debug logging
@@ -509,10 +479,6 @@ export class ScheduleAppointmentModalComponent implements AfterViewInit, OnChang
 
   onPackageSelected(packageId: string): void {
     this.selectedPackageId = packageId;
-  }
-
-  onHasPackagesChange(hasPackages: boolean): void {
-    this.hasPackages = hasPackages;
   }
 
   private async handleFinalAppointmentCreation(): Promise<void> {
@@ -935,7 +901,7 @@ export class ScheduleAppointmentModalComponent implements AfterViewInit, OnChang
     this.isAddingNewVehicle = false;
   }
 
-  onSaveNewVehicle(vehicleComponent?: VehicleListComponent | null): void {
+  onSaveNewVehicle(): void {
     const customerId = this.getCustomerId();
     if (!customerId) {
       this.messageService.add({
@@ -946,12 +912,9 @@ export class ScheduleAppointmentModalComponent implements AfterViewInit, OnChang
       return;
     }
 
-    // Use the passed vehicle component or try to get it from the form
-    const vehicleComponentToUse = vehicleComponent || this.addVehicleComponent;
-    
-    console.log('Creating vehicle for customer:', customerId, vehicleComponentToUse);
-    if (vehicleComponentToUse) {
-      vehicleComponentToUse.createVehicleForCustomer(customerId).subscribe({
+    // Create vehicle using the add vehicle component
+    if (this.addVehicleComponent) {
+      this.addVehicleComponent.createVehicleForCustomer(customerId).subscribe({
         next: (response) => {
           if (response.status && response.data) {
             this.messageService.add({
@@ -980,11 +943,19 @@ export class ScheduleAppointmentModalComponent implements AfterViewInit, OnChang
           }
         },
         error: (error) => {
-          console.error('Error creating vehicle:', error);
+          console.error('Error adding vehicle:', error);
+          
+          let errorMessage = 'Failed to add vehicle. Please try again.';
+          if (error.error?.message) {
+            errorMessage = error.error.message;
+          } else if (error.message) {
+            errorMessage = error.message;
+          }
+
           this.messageService.add({
             severity: 'error',
-            summary: 'Error',
-            detail: 'An error occurred while creating the vehicle. Please try again.'
+            summary: 'Creation Failed',
+            detail: errorMessage
           });
         }
       });
@@ -992,7 +963,7 @@ export class ScheduleAppointmentModalComponent implements AfterViewInit, OnChang
       this.messageService.add({
         severity: 'error',
         summary: 'Error',
-        detail: 'Vehicle form component not found. Please try again.'
+        detail: 'Vehicle component not found. Please try again.'
       });
     }
   }

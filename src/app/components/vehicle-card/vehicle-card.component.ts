@@ -35,7 +35,6 @@ export class VehicleCardComponent {
   @Input() selectionType: 'radio' | 'checkbox' = 'radio';
   @Input() showFamilyPlanStatus: boolean = true;
   @Input() noCardStyle: boolean = false;
-  @Input() totalVehicles: number = 1;
 
   @Output() editVehicle = new EventEmitter<Vehicle>();
   @Output() deleteVehicle = new EventEmitter<Vehicle>();

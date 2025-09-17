@@ -1,0 +1,1052 @@
+@import 'styles';
+
+// Variables
+$border-radius: 10px;
+$border-color: #E9EAEC;
+$primary-bg: #FFFFFF;
+$text-primary: #15172E;
+$text-secondary: #555963;
+$text-muted: #717683;
+$hover-bg: #F8F8FC;
+$selected-bg: #F3F5F9;
+$today-color: #079271;
+$disabled-color: #BDC0C6;
+$nav-bg: #F8F8FC;
+$nav-hover-bg: #E6E8F4;
+$transition-duration: 0.3s;
+$transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+// Animation keyframes
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Main container
+.attendance-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  // Header section
+  .attendance-header {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    gap: 8px;
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+
+      h1 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 600;
+        font-size: 24px;
+        line-height: 1.26;
+        color: $text-primary;
+        margin: 0;
+      }
+
+      .subtitle-text {
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.4;
+        color: $text-secondary;
+        margin: 0;
+      }
+    }
+  }
+
+  // Main content layout
+  .main-content-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .content-row {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+
+      &.first-row {
+        .check-in-card {
+          flex: 1;
+        }
+        
+        .hours-card {
+          flex: 1;
+        }
+      }
+
+      &.second-row {
+        .calendar-section {
+          flex: 2;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .daily-details-section {
+          flex: 1;
+          width: 300px;
+          min-width: 300px;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+      }
+    }
+  }
+}
+
+// Check-in card
+.check-in-card {
+  background: $primary-bg;
+  border-radius: $border-radius;
+  padding: 20px 24px 20px 134px;
+  height: 101px;
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .check-in-image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 103px;
+    height: 101px;
+    border-radius: $border-radius 0 0 $border-radius;
+    overflow: hidden;
+
+    img {
+      width: 103px;
+      height: 101px;
+      aspect-ratio: 103/101;
+    }
+  }
+
+  .check-in-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 168px;
+
+    .date-time-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 176px;
+
+      .date-text {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 1.5;
+        color: $text-secondary;
+      }
+
+      .time-text {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 600;
+        font-size: 26px;
+        line-height: 1.26;
+        color: $text-primary;
+      }
+    }
+
+    .check-in-btn {
+      background: #101223;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 20px;
+      width: 139px;
+      height: 44px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #0a0e1a;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .checkout-icon {
+        width: 16px;
+        height: 16px;
+        margin-left: 8px;
+      }
+
+      &.checked-in {
+        background: #DA1E28;
+        
+        &:hover {
+          background: #c41e3a;
+        }
+      }
+
+      span {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        color: $primary-bg;
+        white-space: nowrap;
+      }
+    }
+
+    .loading-button {
+      background: $hover-bg;
+      border: 1px solid $border-color;
+      border-radius: 6px;
+      padding: 14px 20px;
+      width: 139px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      .loading-spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid $border-color;
+        border-top: 2px solid #101223;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      span {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        color: $text-secondary;
+      }
+    }
+  }
+}
+
+// Hours section
+.hours-card {
+  background: $primary-bg;
+  border-radius: $border-radius;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid $border-color;
+
+  .hours-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+
+    .hours-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5;
+      color: $text-secondary;
+    }
+
+    .hours-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 1.26;
+      color: $text-primary;
+    }
+  }
+
+  .hours-separator {
+    width: 1px;
+    height: 0px;
+    background-color: $border-color;
+    flex-shrink: 0;
+  }
+}
+
+// Daily details section
+.daily-details-section {
+  background: $primary-bg;
+  border-radius: $border-radius;
+  border: 1px solid $border-color;
+  height: 525px;
+  display: flex;
+  flex-direction: column;
+
+  .daily-details-header {
+    padding: 24px 24px 16px 24px;
+
+    h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 1.4;
+      color: $text-primary;
+      margin: 0;
+    }
+  }
+
+  .daily-summary {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid $border-color;
+
+    .summary-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: $text-primary;
+
+      .summary-label {
+        font-weight: 400;
+      }
+
+      .summary-value {
+        font-weight: 600;
+      }
+    }
+
+    .summary-separator {
+      width: 1px;
+      height: 16px;
+      background-color: $border-color;
+      flex-shrink: 0;
+    }
+  }
+
+  .daily-table {
+    flex: 1;
+    margin: 16px 24px 16px;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    overflow: hidden;
+    background: white;
+    display: flex;
+    flex-direction: column;
+
+    .table-header {
+      padding: 14px 24px;
+      border-bottom: 1px solid $border-color;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+
+      .header-label {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.5;
+        color: $text-secondary;
+      }
+    }
+
+    .no-data-message {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 200px;
+      text-align: center;
+      padding: 0 24px;
+
+      p {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.5;
+        color: $text-muted;
+        margin: 0;
+      }
+    }
+
+    .attendance-list {
+      flex: 1;
+      overflow-y: auto;
+      
+      .attendance-item {
+        padding: 14px 24px;
+        border-bottom: 1px solid $border-color;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .attendance-type {
+          font-family: 'Inter', sans-serif;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 1.5;
+          color: $text-primary;
+        }
+
+        .attendance-time {
+          font-family: 'Inter', sans-serif;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 1.5;
+          color: $text-primary;
+        }
+      }
+
+      .hours-item {
+        padding: 10px 24px;
+        background: $selected-bg;
+        border-bottom: 1px solid $border-color;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+
+        .hours-text {
+          font-family: 'Inter', sans-serif;
+          font-size: 14px;
+          line-height: 1.5;
+          color: $text-primary;
+
+          .hours-label {
+            font-weight: 400;
+          }
+
+          .hours-value {
+            font-weight: 600;
+          }
+        }
+
+        &.active-session {
+          background: #E8F5E8;
+
+          .hours-text {
+            color: $today-color;
+
+            .hours-label {
+              font-weight: 400;
+            }
+
+            .hours-value {
+              font-weight: 600;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+  .attendance-container {
+    .main-content-row {
+      .content-row.second-row {
+        flex-direction: column;
+
+        .calendar-section {
+          flex: 1;
+        }
+
+        .daily-details-section {
+          width: 100%;
+          min-width: auto;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .attendance-container {
+    .main-content-row {
+      .content-row.first-row {
+        .check-in-card {
+          padding: 20px 24px 20px 120px;
+
+          .check-in-image {
+            width: 100px;
+          }
+
+          .check-in-content {
+            gap: 80px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .attendance-container {
+    padding: 16px;
+    gap: 20px;
+
+    .attendance-header {
+      .header-left {
+        h1 {
+          font-size: 24px;
+          line-height: 1.26;
+          font-weight: 600;
+        }
+
+        .subtitle-text {
+          font-size: 14px;
+          line-height: 1.4;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .main-content-row {
+      gap: 20px;
+
+      .content-row.first-row {
+        flex-direction: column;
+        gap: 20px;
+
+        .check-in-card {
+          padding: 0;
+          height: 120px;
+          position: relative;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          background: $primary-bg;
+          border-radius: $border-radius;
+          overflow: hidden;
+
+          .check-in-image {
+            position: static;
+            width: 120px;
+            height: 120px;
+            border-radius: 0;
+            overflow: hidden;
+            flex-shrink: 0;
+
+            img {
+              width: 103px;
+              height: 101px;
+              aspect-ratio: 103/101;
+            }
+          }
+
+          .check-in-content {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-start;
+            justify-content: center;
+            min-width: 0;
+
+            .date-time-info {
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+              width: 100%;
+
+              .date-text {
+                font-size: 14px;
+                line-height: 1.5;
+                font-weight: 400;
+                color: $text-secondary;
+              }
+
+              .time-text {
+                font-size: 24px;
+                line-height: 1.26;
+                font-weight: 600;
+                color: $text-primary;
+              }
+            }
+
+            .check-in-btn {
+              width: 139px;
+              height: 44px;
+              padding: 14px 20px;
+              border-radius: 6px;
+              background: #101223;
+              border: none;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 8px;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              align-self: flex-start;
+
+              &:hover {
+                background: #0a0e1a;
+              }
+
+              &.checked-in {
+                background: #DA1E28;
+                
+                &:hover {
+                  background: #c41e3a;
+                }
+              }
+
+              span {
+                font-size: 14px;
+                font-weight: 600;
+                color: $primary-bg;
+                white-space: nowrap;
+              }
+
+              .checkout-icon {
+                width: 16px;
+                height: 16px;
+                margin-left: 8px;
+              }
+            }
+
+            .loading-button {
+              width: 139px;
+              height: 44px;
+              padding: 14px 20px;
+              gap: 8px;
+              align-self: flex-start;
+
+              .loading-spinner {
+                width: 16px;
+                height: 16px;
+              }
+
+              span {
+                font-size: 14px;
+              }
+            }
+          }
+        }
+
+        .hours-card {
+          padding: 20px;
+          border-radius: $border-radius;
+          background: $primary-bg;
+          border: 1px solid $border-color;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+
+          .hours-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+
+            .hours-label {
+              font-size: 14px;
+              line-height: 1.5;
+              font-weight: 400;
+              color: $text-secondary;
+            }
+
+            .hours-value {
+              font-size: 26px;
+              line-height: 1.26;
+              font-weight: 600;
+              color: $text-primary;
+            }
+          }
+
+          .hours-separator {
+            width: 1px;
+            height: 40px;
+            background-color: $border-color;
+            flex-shrink: 0;
+          }
+        }
+      }
+
+      .content-row.second-row {
+        flex-direction: column;
+        gap: 20px;
+
+        .calendar-section {
+          flex: 1;
+        }
+
+        .daily-details-section {
+          width: 100%;
+          min-width: auto;
+          height: auto;
+          border-radius: $border-radius;
+          background: $primary-bg;
+
+          .daily-details-header {
+            padding: 24px 24px 16px 24px;
+
+            h3 {
+              font-size: 18px;
+              line-height: 1.4;
+              font-weight: 600;
+              color: $text-primary;
+              margin: 0;
+            }
+          }
+
+          .daily-summary {
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid $border-color;
+
+            .summary-text {
+              font-size: 14px;
+              line-height: 1.5;
+              color: $text-primary;
+
+              .summary-label {
+                font-weight: 400;
+              }
+
+              .summary-value {
+                font-weight: 600;
+              }
+            }
+
+            .summary-separator {
+              width: 1px;
+              height: 16px;
+              background-color: $border-color;
+              flex-shrink: 0;
+            }
+          }
+
+          .daily-table {
+            margin: 16px 24px 16px;
+            border: 1px solid $border-color;
+            border-radius: $border-radius;
+            overflow: hidden;
+            background: white;
+            display: flex;
+            flex-direction: column;
+
+            .table-header {
+              padding: 14px 24px;
+              border-bottom: 1px solid $border-color;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              background: white;
+
+              .header-label {
+                font-size: 14px;
+                line-height: 1.5;
+                font-weight: 400;
+                color: $text-secondary;
+              }
+            }
+
+            .no-data-message {
+              height: 100%;
+              min-height: 120px;
+              padding: 0 24px;
+
+              p {
+                font-size: 12px;
+              }
+            }
+
+            .attendance-list {
+              flex: 1;
+              overflow-y: auto;
+              
+              .attendance-item {
+                padding: 14px 24px;
+                border-bottom: 1px solid $border-color;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                &:last-child {
+                  border-bottom: none;
+                }
+
+                .attendance-type {
+                  font-size: 14px;
+                  line-height: 1.5;
+                  font-weight: 400;
+                  color: $text-primary;
+                }
+
+                .attendance-time {
+                  font-size: 14px;
+                  line-height: 1.5;
+                  font-weight: 400;
+                  color: $text-primary;
+                }
+              }
+
+              .hours-item {
+                padding: 10px 24px;
+                background: $selected-bg;
+                border-bottom: 1px solid $border-color;
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+
+                .hours-text {
+                  font-size: 14px;
+                  line-height: 1.5;
+                  color: $text-primary;
+
+                  .hours-label {
+                    font-weight: 400;
+                  }
+
+                  .hours-value {
+                    font-weight: 600;
+                  }
+                }
+
+                &.active-session {
+                  background: #E8F5E8;
+
+                  .hours-text {
+                    color: $today-color;
+
+                    .hours-label {
+                      font-weight: 400;
+                    }
+
+                    .hours-value {
+                      font-weight: 600;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .attendance-container {
+    padding: 12px;
+    gap: 16px;
+
+    .attendance-header {
+      .header-left {
+        h1 {
+          font-size: 20px;
+          line-height: 1.26;
+        }
+
+        .subtitle-text {
+          font-size: 13px;
+          line-height: 1.4;
+        }
+      }
+    }
+
+    .main-content-row {
+      gap: 16px;
+
+      .content-row.first-row {
+        gap: 16px;
+
+        .check-in-card {
+          height: 100px;
+
+          .check-in-image {
+            width: 100px;
+            height: 100px;
+          }
+
+          .check-in-content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+            justify-content: center;
+
+            .date-time-info {
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+              width: 100%;
+
+              .date-text {
+                font-size: 13px;
+              }
+
+              .time-text {
+                font-size: 20px;
+              }
+            }
+
+            .check-in-btn {
+              width: 120px;
+              height: 40px;
+              padding: 12px 16px;
+              gap: 6px;
+              align-self: flex-start;
+
+              span {
+                font-size: 13px;
+                white-space: nowrap;
+              }
+
+              .checkout-icon {
+                width: 14px;
+                height: 14px;
+                margin-left: 6px;
+              }
+            }
+
+            .loading-button {
+              width: 120px;
+              height: 40px;
+              padding: 12px 16px;
+              gap: 6px;
+              align-self: flex-start;
+
+              .loading-spinner {
+                width: 14px;
+                height: 14px;
+              }
+
+              span {
+                font-size: 13px;
+              }
+            }
+          }
+        }
+
+        .hours-card {
+          padding: 16px;
+          gap: 12px;
+
+          .hours-item {
+            .hours-label {
+              font-size: 13px;
+            }
+
+            .hours-value {
+              font-size: 22px;
+            }
+          }
+
+          .hours-separator {
+            height: 36px;
+          }
+        }
+      }
+
+      .content-row.second-row {
+        gap: 16px;
+
+        .daily-details-section {
+          .daily-details-header {
+            padding: 20px 20px 16px 20px;
+
+            h3 {
+              font-size: 16px;
+            }
+          }
+
+          .daily-summary {
+            padding: 12px 20px;
+            gap: 16px;
+
+            .summary-text {
+              font-size: 13px;
+
+              .summary-label {
+                font-weight: 400;
+              }
+
+              .summary-value {
+                font-weight: 600;
+              }
+            }
+          }
+
+          .daily-table {
+            margin: 16px 20px 12px;
+            border: 1px solid $border-color;
+            border-radius: $border-radius;
+            overflow: hidden;
+            background: white;
+            display: flex;
+            flex-direction: column;
+
+            .table-header {
+              padding: 12px 20px;
+              border-bottom: 1px solid $border-color;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              background: white;
+
+              .header-label {
+                font-size: 13px;
+              }
+            }
+
+            .no-data-message {
+              height: 100%;
+              min-height: 150px;
+              padding: 0 20px;
+
+              p {
+                font-size: 13px;
+              }
+            }
+
+            .attendance-list {
+              flex: 1;
+              overflow-y: auto;
+              
+              .attendance-item {
+                padding: 12px 20px;
+
+                .attendance-type,
+                .attendance-time {
+                  font-size: 13px;
+                }
+              }
+
+              .hours-item {
+                padding: 8px 20px;
+                justify-content: flex-start;
+
+                .hours-text {
+                  font-size: 13px;
+
+                  .hours-label {
+                    font-weight: 400;
+                  }
+
+                  .hours-value {
+                    font-weight: 600;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

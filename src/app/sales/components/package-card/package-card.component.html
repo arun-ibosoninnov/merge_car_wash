@@ -1,0 +1,60 @@
+<div class="package-card">
+  <!-- Package Header with Gradient Background -->
+  <div class="package-header" [ngClass]="package.theme_color">
+    <div class="package-info">
+      <div class="package-status">
+        <span class="status-badge active">Active</span>
+      </div>
+      <h3 class="package-name">{{ package.package_name }}</h3>
+    </div>
+  </div>
+
+  <!-- Package Content -->
+  <div class="package-content">
+    <!-- Wash Type Toggle -->
+    <div class="wash-type-toggle">
+      <div class="toggle-container">
+        <div class="toggle-item active">Single</div>
+        <div class="toggle-item">Unlimited</div>
+      </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div class="pricing-section">
+      <div class="pricing-row">
+        <div class="price-info">
+          <span class="price-label">LIST PRICE</span>
+          <div class="price-values">
+            <span class="original-price" *ngIf="package.single_strikeoff_price && package.single_strikeoff_price !== '0.00'">${{ package.single_strikeoff_price }}</span>
+            <span class="current-price">${{ package.single_list_price }}</span>
+          </div>
+        </div>
+        <div class="price-info">
+          <span class="price-label">FAMILY PLAN PRICE</span>
+          <div class="price-values">
+            <span class="original-price" *ngIf="package.monthly_strikeoff_price && package.monthly_strikeoff_price !== '0.00'">${{ package.monthly_strikeoff_price }}</span>
+            <span class="current-price" *ngIf="package.family_plan && package.monthly_list_price !== '0.00'">${{ package.monthly_list_price }}</span>
+            <span class="current-price" *ngIf="!package.family_plan || package.monthly_list_price === '0.00'">-</span>
+          </div>
+        </div>
+      </div>
+      <p class="license-note" *ngIf="package.license_plate_needed">*License plate required for this wash.</p>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+      <h4 class="features-title">What this includes</h4>
+      <div class="features-list">
+        <div class="feature-item" *ngFor="let feature of package.features">
+          <img src="/assets/images/circle-check-filled.svg" alt="Check" class="feature-check">
+          <span class="feature-text">{{ feature }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Select Package Button -->
+    <button class="select-package-btn" (click)="onSelectPackage()">
+      Select Package
+    </button>
+  </div>
+</div>

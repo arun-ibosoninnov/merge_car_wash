@@ -43,6 +43,7 @@ export interface UserData {
   profileImage: string;
   is_remember: boolean;
   date: Date;
+  role?: string;
 }
 
 export interface SavedUser extends UserData {

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { BehaviorSubject, Observable, throwError, of } from 'rxjs';
+import { catchError, switchMap } from 'rxjs/operators';
 import { ApiService } from './api.service';
 import { MessageService } from 'primeng/api';
 import { LoggerService } from './logger.service';
@@ -51,14 +51,7 @@ export class PackageService {
       })
     ).subscribe((res: ApiResponse<{ packages: Package[] }>) => {
       if (res.status && res.data) {
-        console.log('packages', res.data.packages);
-        const packages = res.data.packages.map((p: Package) => ({
-          ...p,
-          locations_str: p.locations?.map(l => l.name).join(', '),
-          locations_tooltip: p.locations?.map(l => `• ${l.name}`).join('<br>'),
-          features_tooltip: p.features?.map(f => `• ${f}`).join('<br>'),
-          status_str: p.package_status ? 'Active' : 'Inactive'
-        }));
+        const packages = this.processPackages(res.data.packages);
         this.logger.info('Packages loaded successfully', { count: packages.length }, 'PackageService');
         this.packagesSubject.next(packages);
       }
@@ -130,5 +123,51 @@ export class PackageService {
         return throwError(() => err);
       })
     );
+  }
+
+  /**
+   * Fetches packages by location ID for sales component
+   * @param locationId - The location ID to fetch packages for
+   * @returns Observable of processed packages
+   */
+  getPackagesByLocation(locationId: string): Observable<Package[]> {
+    this.logger.debug('Fetching packages by location', { locationId }, 'PackageService');
+    
+    return this.apiService.get<Package[]>(`package/view-by-location/${locationId}`).pipe(
+      catchError(err => {
+        this.logger.error('Failed to fetch packages by location', err, 'PackageService');
+        this.messageService.add({ 
+          severity: 'error', 
+          summary: 'Error', 
+          detail: err.error?.message || 'Failed to fetch packages for this location.' 
+        });
+        return throwError(() => err);
+      }),
+      switchMap((response: ApiResponse<Package[]>) => {
+        if (response.status && response.data) {
+          const packages = this.processPackages(response.data);
+          this.logger.info('Packages loaded successfully by location', { count: packages.length }, 'PackageService');
+          return of(packages);
+        } else {
+          this.logger.warn('No packages found for location', { locationId }, 'PackageService');
+          return of([]);
+        }
+      })
+    );
+  }
+
+  /**
+   * Processes packages to add computed properties
+   * @param packages - Raw packages from API
+   * @returns Processed packages with additional properties
+   */
+  private processPackages(packages: Package[]): Package[] {
+    return packages.map((pkg: Package) => ({
+      ...pkg,
+      locations_str: pkg.locations?.map(l => l.name).join(', ') || '',
+      locations_tooltip: pkg.locations?.map(l => `• ${l.name}`).join('<br>') || '',
+      features_tooltip: pkg.features?.map(f => `• ${f}`).join('<br>') || '',
+      status_str: pkg.package_status ? 'Active' : 'Inactive'
+    }));
   }
 }
