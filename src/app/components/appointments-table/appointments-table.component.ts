@@ -9,7 +9,6 @@ import { PaginatorModule } from 'primeng/paginator';
 import { DropdownModule } from 'primeng/dropdown';
 import { OverlayPanelModule, OverlayPanel } from 'primeng/overlaypanel';
 import { CheckboxModule } from 'primeng/checkbox';
-import { ActivatedRoute, Router } from '@angular/router';
 import { AppointmentService } from '../../services/appointment.service';
 import { Appointment, GetAppointmentsParams } from '../../models/appointment.model';
 import { AppointmentDetailsModalComponent } from '../appointment-details-modal/appointment-details-modal.component';
@@ -56,6 +55,7 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
   @Input() currentLocation: string = '';
   @Input() selectedLocationLabels: string[] = [];
   @Input() activeNav: 'today' | 'upcoming' | 'past' = 'today';
+  @Input() isAdminUser: boolean = false;
   @Output() addNewAppointment = new EventEmitter<void>();
   @Output() createAnotherAppointment = new EventEmitter<void>();
 
@@ -126,7 +126,7 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
         image: 'assets/images/package/Illustrations.svg',
         title: 'No appointments to show',
         description: 'Start adding appointments to track all order appointments here.',
-        showAddButton: true
+        showAddButton: this.isAdminUser
       };
     }
   }
@@ -173,57 +173,37 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
   private packageSubscription: Subscription | null = null;
   private employeeSubscription: Subscription | null = null;
   private locationSubscription: Subscription | null = null;
-  private routeSubscription: Subscription = new Subscription();
 
   constructor(
     private appointmentService: AppointmentService,
     private profileService: ProfileService,
     private packageService: PackageService,
-    private apiService: ApiService,
-    private route: ActivatedRoute,
-    private router: Router
+    private apiService: ApiService
   ) {}
 
   ngOnInit(): void {
-    console.log('🏁 AppointmentsTable ngOnInit - Initial load');
     this.loadAppointments();
-
-    // Check for appointmentId in URL parameters
-    this.routeSubscription = this.route.queryParams.subscribe(params => {
-      if (params['appointmentId']) {
-        console.log('🔍 Appointment ID found in URL:', params['appointmentId']);
-        this.loadAppointmentById(params['appointmentId']);
-      }
-    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    // Reload appointments when filters, search, location, or nav changes
-    console.log('🔄 AppointmentsTable ngOnChanges triggered:', changes);
-    
-    if (changes['activeFilters']) {
-      console.log('📝 Active filters changed:', {
-        previousValue: changes['activeFilters'].previousValue,
-        currentValue: changes['activeFilters'].currentValue
-      });
+    const shouldReload = changes['activeFilters'] || 
+                        changes['searchTerm'] || 
+                        changes['currentLocation'] || 
+                        changes['selectedLocationLabels'] || 
+                        changes['activeNav'];
+
+    if (shouldReload) {
+      this.resetFiltersAndReload();
     }
-    
-    if (changes['activeNav']) {
-      console.log('📅 Active navigation changed:', {
-        previousValue: changes['activeNav'].previousValue,
-        currentValue: changes['activeNav'].currentValue
-      });
-    }
-    
-    if (changes['activeFilters'] || changes['searchTerm'] || changes['currentLocation'] || changes['selectedLocationLabels'] || changes['activeNav']) {
-      console.log('🚀 Reloading appointments due to filter/search/nav changes...');
-      this.currentPage = 0; // Reset to first page when filters change
-      this.appliedServiceFilter = []; // Clear service filter when other filters change
-      this.appliedStatusFilter = []; // Clear status filter when other filters change
-      this.appliedEmployeeFilter = []; // Clear employee filter when other filters change
-      this.appliedLocationFilter = []; // Clear location filter when other filters change
-      this.loadAppointments();
-    }
+  }
+
+  private resetFiltersAndReload(): void {
+    this.currentPage = 0;
+    this.appliedServiceFilter = [];
+    this.appliedStatusFilter = [];
+    this.appliedEmployeeFilter = [];
+    this.appliedLocationFilter = [];
+    this.loadAppointments();
   }
 
   @HostListener('document:click', ['$event'])
@@ -269,78 +249,42 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
   }
 
   private addDateFilter(params: any): void {
-    const today = new Date();
-    const todayStr = today.toISOString().split('T')[0]; // YYYY-MM-DD format
+    const todayStr = new Date().toISOString().split('T')[0];
     
     switch (this.activeNav) {
       case 'today':
-        // Filter for appointments scheduled for today
         params.start_date = todayStr;
         params.end_date = todayStr;
-        console.log('📅 Today filter applied:', { start_date: todayStr, end_date: todayStr });
         break;
       case 'upcoming':
-        // Filter for appointments scheduled after today
         params.start_date = todayStr;
-        console.log('📅 Upcoming filter applied: from', todayStr);
         break;
       case 'past':
-        // Filter for appointments scheduled before today
         params.end_date = todayStr;
-        console.log('📅 Past filter applied: until', todayStr);
-        break;
-      default:
-        // No date filter applied
-        console.log('📅 No date filter applied');
         break;
     }
   }
 
   private addLocationFilter(params: any): void {
     try {
-      // Get current locations from the profile service
       const currentLocations = (this.profileService.locations$ as any).source?.value || [];
-      
-      // Find the selected location by ID and get its branch name
       const selectedLocation = currentLocations.find((loc: any) => loc.id === this.currentLocation);
       
-      if (selectedLocation && selectedLocation.branch) {
+      if (selectedLocation?.branch) {
         params.branch = selectedLocation.branch;
-        console.log('📍 Location filter applied:', {
-          locationId: this.currentLocation,
-          branchName: selectedLocation.branch
-        });
-      } else {
-        console.warn('⚠️ Could not find location branch name for ID:', this.currentLocation);
-        // If locations are not loaded yet, try to load them and retry
-        if (currentLocations.length === 0) {
-          console.log('🔄 Locations not loaded yet, loading locations...');
-          this.profileService.loadLocations();
-        }
+      } else if (currentLocations.length === 0) {
+        this.profileService.loadLocations();
       }
     } catch (error) {
-      console.error('❌ Error applying location filter:', error);
+      // Silently handle location filter errors
     }
   }
 
   private mapFiltersToApiParams(params: any): void {
     if (!this.activeFilters) return;
 
-    console.log('🎯 Mapping filters to API params:', this.activeFilters);
-
-    // Get current data from observables to map IDs to names
-    let currentLocations: any[] = [];
-    let currentPackages: any[] = [];
-    
-    try {
-      currentLocations = (this.profileService.locations$ as any).source?.value || [];
-      currentPackages = (this.packageService.packages$ as any).source?.value || [];
-    } catch (error) {
-      console.warn('⚠️ Could not access service data for filter mapping:', error);
-    }
-    
-    console.log('📍 Available locations for mapping:', currentLocations);
-    console.log('📦 Available packages for mapping:', currentPackages);
+    const currentLocations = this.getCurrentLocations();
+    const currentPackages = this.getCurrentPackages();
 
     // Map appointment statuses
     if (this.activeFilters.statuses.length > 0) {
@@ -349,34 +293,22 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
 
     // Map employee IDs to names
     if (this.activeFilters.employees.length > 0) {
-      console.log('👥 Selected employee IDs:', this.activeFilters.employees);
       this.mapEmployeeIdsToNames(this.activeFilters.employees).then(employeeNames => {
-        // if (employeeNames.length > 0) {
-          params.employee_name = employeeNames.join(',');
-          console.log('👥 Mapped employee names:', employeeNames);
-          
-          // Re-call the API with the updated params including employee names
-          this.callAppointmentAPI(params);
-        // }
-      }).catch(error => {
-        console.error('❌ Error mapping employee IDs to names:', error);
-        // Continue with the API call without employee filter
+        params.employee_name = employeeNames.join(',');
+        this.callAppointmentAPI(params);
+      }).catch(() => {
         this.callAppointmentAPI(params);
       });
-      
-      // Return early to wait for employee name mapping
       return;
     }
 
-    // Map location IDs to branch names (from modal filters)
+    // Map location IDs to branch names
     if (this.activeFilters.locations.length > 0) {
       const selectedLocationNames = currentLocations
         .filter((loc: any) => this.activeFilters!.locations.includes(loc.id))
         .map((loc: any) => loc.branch);
       if (selectedLocationNames.length > 0) {
-        // Modal location filters override dropdown location filter
         params.branch = selectedLocationNames.join(',');
-        console.log('📍 Modal location filters override dropdown filter:', selectedLocationNames);
       }
     }
 
@@ -385,38 +317,44 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
       const selectedPackageNames = currentPackages
         .filter((pkg: any) => this.activeFilters!.services.includes(pkg.id))
         .map((pkg: any) => pkg.package_name);
-      console.log('🎪 Selected package IDs:', this.activeFilters.services);
-      console.log('🎪 Mapped package names:', selectedPackageNames);
       if (selectedPackageNames.length > 0) {
         params.package_name = selectedPackageNames.join(',');
       }
     }
 
-    console.log('🚀 Final API parameters after mapping:', params);
-    
-    // If no employees to map, call API directly
     this.callAppointmentAPI(params);
+  }
+
+  private getCurrentLocations(): any[] {
+    try {
+      return (this.profileService.locations$ as any).source?.value || [];
+    } catch {
+      return [];
+    }
+  }
+
+  private getCurrentPackages(): any[] {
+    try {
+      return (this.packageService.packages$ as any).source?.value || [];
+    } catch {
+      return [];
+    }
   }
 
   private async mapEmployeeIdsToNames(employeeIds: string[]): Promise<string[]> {
     try {
-      // Get all locations to fetch employees from each location
-      const currentLocations = (this.profileService.locations$ as any).source?.value || [];
+      const currentLocations = this.getCurrentLocations();
       
       if (currentLocations.length === 0) {
-        console.warn('⚠️ No locations available for employee mapping');
         return [];
       }
 
-      // Create API requests for each location to get employees
       const employeeRequests = currentLocations.map((location: any) => 
         this.apiService.getEmployeesByLocation(location.id)
       );
 
-      // Execute all requests in parallel
       const responses = await firstValueFrom(forkJoin(employeeRequests));
       
-      // Combine all employees from all locations
       const allEmployees: any[] = [];
       if (responses && Array.isArray(responses)) {
         responses.forEach((response: any) => {
@@ -426,59 +364,48 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
         });
       }
 
-      // Map selected employee IDs to their names
-      const selectedEmployeeNames = allEmployees
+      return allEmployees
         .filter(employee => employeeIds.includes(employee.id))
-        .map(employee => employee.first_name + ' ' + employee.last_name);
-
-      console.log('👥 All employees:', allEmployees);
-      console.log('👥 Selected employee names:', selectedEmployeeNames);
-
-      return selectedEmployeeNames;
-    } catch (error) {
-      console.error('❌ Error fetching employees for mapping:', error);
+        .map(employee => `${employee.first_name} ${employee.last_name}`);
+    } catch {
       return [];
     }
   }
 
   private callAppointmentAPI(params: any): void {
-    console.log('📡 Loading appointments with params:', params);
-
     this.appointmentService.getAppointments(params).subscribe({
       next: (response) => {
-        console.log('✅ API Response received:', response);
-        console.log('📊 Appointments data:', response.data?.appointments);
-        console.log('📈 Total records:', response.data?.pagination?.total);
-        
-        if (response.data && response.data.appointments) {
-          this.originalAppointments = response.data.appointments; // Store original data
-          this.applyServiceFilter(); // Apply any existing service filter
-          this.applyStatusFilter(); // Apply any existing status filter
-          this.applyEmployeeFilter(); // Apply any existing employee filter
-          this.applyLocationFilter(); // Apply any existing location filter
+        if (response.data?.appointments) {
+          this.originalAppointments = response.data.appointments;
+          this.applyAllFilters();
           this.totalRecords = response.data?.pagination?.total || 0;
-          console.log('🔄 Table updated with', this.appointments.length, 'appointments');
           
-          // Apply client-side sorting if there's an active sort
           if (this.currentSortField && this.currentSortOrder) {
             this.performClientSideSort();
           }
         } else {
-          console.warn('⚠️ No appointments data in response');
-          this.originalAppointments = [];
-          this.appointments = [];
-          this.totalRecords = 0;
+          this.resetAppointmentsData();
         }
         this.loading = false;
       },
-      error: (error) => {
-        console.error('❌ Error fetching appointments:', error);
-        this.originalAppointments = [];
-        this.appointments = [];
-        this.totalRecords = 0;
-        this.loading = false; // Ensure loader stops on error
+      error: () => {
+        this.resetAppointmentsData();
+        this.loading = false;
       }
     });
+  }
+
+  private applyAllFilters(): void {
+    this.applyServiceFilter();
+    this.applyStatusFilter();
+    this.applyEmployeeFilter();
+    this.applyLocationFilter();
+  }
+
+  private resetAppointmentsData(): void {
+    this.originalAppointments = [];
+    this.appointments = [];
+    this.totalRecords = 0;
   }
 
   toggleDropdown(event: Event, appointment: Appointment): void {
@@ -713,31 +640,9 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
     });
   }
 
-  // Load appointment by ID and open details modal
-  private loadAppointmentById(appointmentId: string): void {
-    console.log('📋 Loading appointment details for ID:', appointmentId);
-    this.appointmentService.getAppointmentById(appointmentId).subscribe({
-      next: (appointment) => {
-        console.log('✅ Appointment loaded successfully:', appointment);
-        this.selectedAppointmentForModal = appointment.data;
-        this.isModalVisible = true;
-      },
-      error: (error) => {
-        console.error('❌ Error loading appointment:', error);
-        // Optionally show an error message to the user
-      }
-    });
-  }
-
   closeModal(): void {
     this.isModalVisible = false;
     this.selectedAppointmentForModal = null;
-    // Remove appointmentId from URL when modal is closed
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { appointmentId: null },
-      queryParamsHandling: 'merge'
-    });
   }
 
   // Pagination methods
@@ -1008,7 +913,6 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
     if (this.locationSubscription) {
       this.locationSubscription.unsubscribe();
     }
-    this.routeSubscription.unsubscribe();
   }
 
   clearServiceFilter(): void {

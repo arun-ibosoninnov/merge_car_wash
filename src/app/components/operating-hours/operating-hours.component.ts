@@ -42,7 +42,7 @@ export class OperatingHoursComponent implements OnChanges, OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['locationDetails'] && this.locationDetails && this.locationDetails.hours) {
-      const daysOrder = ['sunday','monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday',];
+      const daysOrder = ['Sunday','Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',];
       
       this.days = daysOrder.map(dayName => {
         const hourData = this.locationDetails.hours.find((h: any) => h.day === dayName);

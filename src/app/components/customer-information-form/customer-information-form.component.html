@@ -48,13 +48,10 @@
                 <button 
                     class="btn btn-primary btn-medium" 
                     (click)="Continue()"
-                    [disabled]="(requiresValidation && !isFormValid) || isProcessing || isDisabled"
-                    [class.disabled]="(requiresValidation && !isFormValid) || isProcessing || isDisabled">
+                    [disabled]="(requiresValidation && !isFormValid) || isProcessing"
+                    [class.disabled]="(requiresValidation && !isFormValid) || isProcessing">
                     <span *ngIf="isProcessing">...</span>
-                    <span *ngIf="!isProcessing">
-                      <ng-container *ngIf="currentStep === 4; else continueText">Confirm</ng-container>
-                      <ng-template #continueText>Continue</ng-template>
-                    </span>
+                    <span *ngIf="!isProcessing">{{ (currentStep === 4 || shouldCreateCustomer) ? 'Confirm' : 'Continue' }}</span>
                 </button>
             </div>
         </div>

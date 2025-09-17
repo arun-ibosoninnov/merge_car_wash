@@ -26,10 +26,7 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   min-height: 700px;
   position: relative;
-  @media (max-width: 1369px) {
-    min-height: 555px;
-    height: 555px;
-  }
+  
   @media (max-width: 768px) {
     width: 100%;
     overflow: hidden;
@@ -403,11 +400,6 @@
       overflow: auto;
       padding-right: 10px;
       margin-right: -10px;
-
-
-      @media (max-width: 1369px) {
-        max-height: 320px;
-      }
 }
 .form-contain{
   display: flex

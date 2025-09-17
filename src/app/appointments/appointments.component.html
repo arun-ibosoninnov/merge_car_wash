@@ -9,7 +9,7 @@
             <p class="p5">Track and manage your appointments</p>
           </div>
           <div>
-            <button class="btn btn-primary btn-medium" (click)="openScheduleAppointmentModal()">
+            <button *ngIf="isAdminUser" class="btn btn-primary btn-medium" (click)="openScheduleAppointmentModal()">
               <img src="/assets/images/package/plus.svg" alt="">
               Add Appointment
             </button>
@@ -70,6 +70,7 @@
             [activeFilters]="activeFilters"
             [searchTerm]="searchTerm"
             [activeNav]="activeNav"
+            [isAdminUser]="isAdminUser"
             (addNewAppointment)="openScheduleAppointmentModal()"
             (createAnotherAppointment)="openScheduleAppointmentModal()">
           </app-appointments-table>
@@ -91,8 +92,9 @@
     </div>  
 </div>
 
-<!-- Schedule Appointment Modal -->
+<!-- Schedule Appointment Modal - Only for Admin Users -->
 <app-schedule-appointment-modal 
+  *ngIf="isAdminUser"
   [isVisible]="showScheduleAppointmentModal"
   (close)="closeScheduleAppointmentModal()">
 </app-schedule-appointment-modal>    

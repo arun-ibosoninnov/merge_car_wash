@@ -148,7 +148,6 @@ export class AppointmentFormComponent implements OnInit, OnChanges {
     if (field?.errors && field.touched) {
       if (field.errors['required']) return `${this.getFieldLabel(fieldName)} is required`;
       if (field.errors['pastDateTime']) return 'Please select a future date and time';
-      if (field.errors['availabilityError']) return field.errors['availabilityError'];
     }
     return '';
   }
@@ -177,100 +176,5 @@ export class AppointmentFormComponent implements OnInit, OnChanges {
     }
     
     return null;
-  }
-
-  checkAvailability(): Promise<boolean> {
-    return new Promise((resolve) => {
-      if (!this.appointmentForm.valid) {
-        resolve(false);
-        return;
-      }
-
-      const formData = this.appointmentForm.value;
-      
-      // Convert duration to the format expected by API
-      const durationMap: { [key: string]: string } = {
-        '30m': '30 minutes',
-        '1h': '1 hour',
-        '1h30m': '1 hour 30 minutes',
-        '2h': '2 hours'
-      };
-
-      const payload = {
-        location_id: formData.location,
-        employee_id: formData.staff,
-        appointment_time: formData.date ? new Date(formData.date).toISOString() : '',
-        duration: durationMap[formData.duration] || formData.duration
-      };
-
-      this.apiService.checkAvailability(payload).subscribe({
-        next: (response) => {
-          if (response.data) {
-            // Availability check passed
-            this.clearAvailabilityErrors();
-            resolve(true);
-          } else {
-            // Handle availability errors
-            this.handleAvailabilityError(response.message || 'Availability check failed');
-            resolve(false);
-          }
-        },
-        error: (error) => {
-          console.error('Availability check error:', error);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: 'Failed to check availability. Please try again.'
-          });
-          resolve(false);
-        }
-      });
-    });
-  }
-
-  private handleAvailabilityError(message: string): void {
-    let errorMessage = '';
-    let targetField = '';
-
-    if (message.includes('Employee is not available at this time')) {
-      errorMessage = 'Employee has already assigned to another carwash';
-      targetField = 'staff';
-    } else if (message.includes('Its not a working day for Shop')) {
-      errorMessage = 'Please choose another working day';
-      targetField = 'date';
-    } else if (message.includes('Out of working hours')) {
-      errorMessage = 'Please choose another working time';
-      targetField = 'date';
-    } else {
-      errorMessage = message;
-      targetField = 'date';
-    }
-
-    // Set error on the appropriate field
-    const field = this.appointmentForm.get(targetField);
-    if (field) {
-      field.setErrors({ availabilityError: errorMessage });
-      field.markAsTouched();
-    }
-
-    // Show general error message
-    this.messageService.add({
-      severity: 'error',
-      summary: 'Availability Error',
-      detail: errorMessage
-    });
-  }
-
-  private clearAvailabilityErrors(): void {
-    // Clear any existing availability errors
-    const fields = ['location', 'staff', 'date', 'duration'];
-    fields.forEach(fieldName => {
-      const field = this.appointmentForm.get(fieldName);
-      if (field?.errors?.['availabilityError']) {
-        const errors = { ...field.errors };
-        delete errors['availabilityError'];
-        field.setErrors(Object.keys(errors).length > 0 ? errors : null);
-      }
-    });
   }
 }

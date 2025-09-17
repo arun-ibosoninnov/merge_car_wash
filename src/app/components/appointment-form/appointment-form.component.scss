@@ -15,9 +15,7 @@ form{
   gap: 20px;
   grid-template-columns: 1fr 1fr;
 }
-.row > * {
-  min-width: 0;  /* 👈 allows grid items to shrink */
-}
+
 .form-field {
   display: flex;
   flex-direction: column;

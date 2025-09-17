@@ -53,14 +53,15 @@
             </div>
             
             <!-- Status Chip -->
-            <div class="status-chip" [ngClass]="appointment.appointment_status">
-              <span class="status-text">{{ appointment.appointment_status }}</span>
+            <div class="status-chip" [ngClass]="getStatusClass(appointment)">
+              <span class="status-text">{{ getStatusText(appointment) }}</span>
             </div>
           </div>
 
           <!-- Details Section -->
           <div class="details-section">
-            <div class="price-text">{{ getFormattedPrice(appointment) }}
+            <div class="price-text">{{ getFormattedPrice(appointment) }}{{ getWashTypeDisplay(appointment.wash_type) }}</div>
+            
             <!-- Info Grid -->
             <div class="info-grid">
               <div class="info-row">
@@ -104,14 +105,12 @@
         </div>
 
         <!-- View Appointment Button -->
-        <div>
-          <button class="btn btn-primary btn-small mt-24" (click)="onViewAppointment(appointment.id)">
-            <span>View Appointment</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3.33 8h9.34M10 4.67L13.33 8L10 11.33" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
+        <button class="btn btn-primary btn-small mt-24" (click)="onViewAppointment(appointment.id)">
+          <span>View Appointment</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3.33 8h9.34M10 4.67L13.33 8L10 11.33" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
       </div>
     </div>
   </div>

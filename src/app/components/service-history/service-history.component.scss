@@ -132,7 +132,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  text-transform: capitalize;
 }
 
 /* Download Button */
@@ -180,10 +179,6 @@
   font-size: 20px;
   line-height: 1.5em;
   color: #15172E;
-  span{
-    font-size: 14px;
-    color:#717683;
-  }
 }
 
 /* Info Grid */
@@ -197,7 +192,7 @@
 .info-row {
   display: flex;
   justify-content: stretch;
-  align-items: flex-start;
+  align-items: stretch;
   align-self: stretch;
   gap: 12px;
 }

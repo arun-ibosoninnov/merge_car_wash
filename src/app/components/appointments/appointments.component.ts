@@ -1,9 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
-
-
 
 export interface Appointment {
   id: string;
@@ -17,8 +14,6 @@ export interface Appointment {
   created_at: string;
   wash_type: string;
   current_period_end: string;
-  appointment_status: string;
-  single_list_price: string;
 }
 
 export interface AppointmentApiResponse {
@@ -48,10 +43,7 @@ export class AppointmentsComponent implements OnInit {
   loading = false;
   error: string | null = null;
 
-  constructor(
-    private apiService: ApiService,
-    private router: Router
-  ) { }
+  constructor(private apiService: ApiService) { }
 
   ngOnInit(): void {
     if (this.customerId) {
@@ -90,7 +82,6 @@ export class AppointmentsComponent implements OnInit {
   onViewAppointment(appointmentId: string): void {
     console.log('Viewing appointment:', appointmentId);
     // Implement view appointment logic here
-    this.router.navigate(['/appointments'], { queryParams: { appointmentId: appointmentId } });
   }
 
   getStatusClass(appointment: Appointment): string {
@@ -106,7 +97,7 @@ export class AppointmentsComponent implements OnInit {
   }
 
   getFormattedPrice(appointment: Appointment): string {
-    const price = parseFloat(appointment.single_list_price);
+    const price = parseFloat(appointment.final_price);
     return `$${price.toFixed(2)}`;
   }
 
@@ -138,7 +129,7 @@ export class AppointmentsComponent implements OnInit {
       case 'one_time':
         return '/wash';
       default:
-        return '/wash';
+        return '';
     }
   }
 

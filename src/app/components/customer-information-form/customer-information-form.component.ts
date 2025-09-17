@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { VehicleListComponent } from '../vehicle-list/vehicle-list.component';
 
@@ -10,14 +10,12 @@ import { VehicleListComponent } from '../vehicle-list/vehicle-list.component';
   imports: [CommonModule, VehicleListComponent]
 })
 export class CustomerInformationFormComponent {
-  @ViewChild('addVehicleComponent', { static: false }) addVehicleComponent!: VehicleListComponent;
-  
   @Output() onContinue = new EventEmitter<void>();
   @Output() createCustomer = new EventEmitter<void>();
   @Output() addNewVehicle = new EventEmitter<void>();
   @Output() vehicleFormDataChange = new EventEmitter<any>();
   @Output() cancelAddVehicle = new EventEmitter<void>();
-  @Output() saveNewVehicle = new EventEmitter<VehicleListComponent | null>();
+  @Output() saveNewVehicle = new EventEmitter<void>();
   @Output() onBack = new EventEmitter<void>();
   @Output() onCancel = new EventEmitter<void>();
   
@@ -27,7 +25,6 @@ export class CustomerInformationFormComponent {
   @Input() hasExistingVehicles: boolean = false;
   @Input() isAddingNewVehicle: boolean = false;
   @Input() currentStep: number = 0;
-  @Input() isDisabled: boolean = false;
   
   isFormValid: boolean = false;
   isProcessing: boolean = false;
@@ -71,14 +68,7 @@ export class CustomerInformationFormComponent {
   }
 
   onSaveNewVehicle(): void {
-    // Instead of just emitting, handle the vehicle creation here
-    if (this.addVehicleComponent) {
-      // You'll need to get the customer ID from the parent component
-      // For now, emit the addVehicleComponent reference
-      this.saveNewVehicle.emit(this.addVehicleComponent);
-    } else {
-      this.saveNewVehicle.emit(undefined);
-    }
+    this.saveNewVehicle.emit();
   }
 
   onBackClick(): void {

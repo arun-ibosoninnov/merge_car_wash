@@ -9,7 +9,7 @@
     <div class="form-row">
       <!-- State Field -->
       <div class="form-field">
-        <label class="field-label">State<span class="required">*</span></label>
+        <label class="field-label">State <span class="required">*</span></label>
         <div class="select-wrapper p-custom-select">
           <p-select 
             class="form-control" 
@@ -28,7 +28,7 @@
       
       <!-- License Plate Field -->
       <div class="form-field">
-        <label class="field-label">License Plate<span class="required">*</span></label>
+        <label class="field-label">License Plate <span class="required">*</span></label>
         <div class="input-wrapper">
           <input 
             type="text" 
@@ -41,7 +41,7 @@
             (click)="onFetchVehicle()" 
             [ngClass]="{'disabled': !licensePlate || isLoading}"
             [disabled]="!canFetch || isLoading">
-            <svg *ngIf="!isLoading" width="15" height="15" viewBox="0 0 15 15" fill="none">
+            <svg *ngIf="!isLoading" width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M4.17 6.67L15.83 6.67M15.83 6.67L11.67 2.5M15.83 6.67L11.67 10.83" 
                     stroke="white" 
                     stroke-width="1.5" 
