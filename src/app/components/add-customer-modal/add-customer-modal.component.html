@@ -1,0 +1,199 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 class="modal-title">Add Customer</h2>
+        <button class="close-button" (click)="onClose()" type="button" [disabled]="isSubmitting">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Form Content -->
+    <div class="modal-body">
+      <form [formGroup]="customerForm" (ngSubmit)="onSubmit()">
+        
+        <!-- First Row: First Name & Last Name -->
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">First Name<span class="required">*</span></label>
+            <div class="input-container">
+              <input 
+                type="text" 
+                class="form-input"
+                [class.error]="getFieldError('firstName')"
+                formControlName="firstName"
+                placeholder="e.g. John"
+                [disabled]="isSubmitting">
+            </div>
+            <div class="error-message" *ngIf="getFieldError('firstName')">
+              {{ getFieldError('firstName') }}
+            </div>
+            <div class="error-message" *ngIf="customerForm.get('firstName')?.errors?.['standardName']">
+              {{ customerForm.get('firstName')?.errors?.['standardName']?.message }}
+            </div>
+          </div>
+          
+          <div class="form-field">
+            <label class="field-label">Last Name<span class="required">*</span></label>
+            <div class="input-container">
+              <input 
+                type="text" 
+                class="form-input"
+                [class.error]="getFieldError('lastName')"
+                formControlName="lastName"
+                placeholder="e.g. Smith"
+                [disabled]="isSubmitting">
+            </div>
+            <div class="error-message" *ngIf="getFieldError('lastName')">
+              {{ getFieldError('lastName') }}
+            </div>
+            <div class="error-message" *ngIf="customerForm.get('lastName')?.errors?.['standardName']">
+              {{ customerForm.get('lastName')?.errors?.['standardName']?.message }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Second Row: Phone & Email -->
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">Phone<span class="required">*</span></label>
+            <div class="input-container">
+              <input 
+                type="tel" 
+                class="form-input"
+                [class.error]="getFieldError('phone')"
+                formControlName="phone"
+                placeholder="e.g. +1 (000) 000 0000"
+                [disabled]="isSubmitting"
+                (keyup)="onPhoneKeyup()">
+            </div>
+            <div class="error-message" *ngIf="getFieldError('phone')">
+                Invalid phone number.
+            </div>
+          </div>
+          
+          <div class="form-field">
+            <label class="field-label">Email<span class="required">*</span></label>
+            <div class="input-container">
+              <input 
+                type="email" 
+                class="form-input"
+                [class.error]="getFieldError('email')"
+                formControlName="email"
+                placeholder="e.g. johnsmith@example.com"
+                [disabled]="isSubmitting">
+            </div>
+            <div class="error-message" *ngIf="getFieldError('email')">
+              {{ getFieldError('email') }}
+            </div>
+            <div class="error-message" *ngIf="customerForm.get('email')?.errors?.['strictEmail']">
+              Please enter a valid email address.
+            </div>
+            <div class="error-message" *ngIf="duplicateCustomerError">
+              {{ duplicateCustomerError }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Third Row: License Plate & Customer Type -->
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label">License Plate<span class="required">*</span></label>
+            <div class="input-container">
+              <input 
+                type="text" 
+                class="form-input"
+                [class.error]="getFieldError('licensePlate')"
+                formControlName="licensePlate"
+                placeholder="e.g. ABC-123"
+                [disabled]="isSubmitting">
+            </div>
+            
+            <div class="error-message" *ngIf="customerForm.get('licensePlate')?.errors?.['usaLicensePlate']">
+              Invalid license plate.
+            </div>
+          </div>
+          
+          <div class="form-field country-select">
+            <label class="field-label">Customer Type<span class="required">*</span></label>
+            <div class="input-container">
+              <p-dropdown 
+                [options]="customerTypeOptions"
+                formControlName="customerType"
+                placeholder="Select an option"
+                [disabled]="isSubmitting"
+                [class.error]="getFieldError('customerType')"
+                optionLabel="label"
+                optionValue="value"
+                [showClear]="false"
+                styleClass="form-control w-100"
+                appendTo="body"
+                [autoDisplayFirst]="false"
+                panelStyleClass="dropdown-panel-up">
+              </p-dropdown>
+            </div>
+            <div class="error-message" *ngIf="getFieldError('customerType')">
+              {{ getFieldError('customerType') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Fourth Row: Location -->
+        <!-- <div class="form-row">
+          <div class="form-field country-select">
+            <label class="field-label">Location<span class="required">*</span></label>
+            <div class="input-container">
+              <p-dropdown 
+                [options]="locationOptions"
+                formControlName="locationId"
+                placeholder="Select a location"
+                [disabled]="isSubmitting || isLoadingLocations"
+                [class.error]="getFieldError('locationId')"
+                optionLabel="label"
+                optionValue="value"
+                [showClear]="false"
+                styleClass="form-control w-100"
+                appendTo="body"
+                [autoDisplayFirst]="false"
+                panelStyleClass="dropdown-panel-up">
+                <ng-template pTemplate="header" *ngIf="isLoadingLocations">
+                  <div class="loading-locations">
+                    <span>Loading locations...</span>
+                  </div>
+                </ng-template>
+              </p-dropdown>
+            </div>
+            <div class="error-message" *ngIf="getFieldError('locationId')">
+              {{ getFieldError('locationId') }}
+            </div>
+          </div>
+        </div> -->
+
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <div class="footer-buttons">
+        <button class="btn btn-tertiary " type="button" (click)="onClose()" [disabled]="isSubmitting">
+          Cancel
+        </button>
+        <div class="action-buttons">
+          <button class="btn btn-secondary btn-medium" type="button" (click)="onClear()" [disabled]="isSubmitting">
+            Clear
+          </button>
+          <button class="btn btn-primary btn-medium" type="button" (click)="onSubmit()" [ngClass]="{'disabled': isSubmitting || customerForm.invalid}" [disabled]="isSubmitting || customerForm.invalid">
+            <span *ngIf="!isSubmitting">Create Customer</span>
+            <span *ngIf="isSubmitting">Creating...</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div> 

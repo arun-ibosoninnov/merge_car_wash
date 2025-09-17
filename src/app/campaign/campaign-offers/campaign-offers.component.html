@@ -1,0 +1,66 @@
+<div class="offers-container">
+  <!-- Title Section -->
+  <div class="title-section">
+    <h3 class="section-title">Offers</h3>
+    <button class="add-offer-btn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 1V15M1 8H15" stroke="#1B5BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Add Offer</span>
+    </button>
+  </div>
+
+  <!-- Offers List -->
+  <div class="offers-list">
+    <div *ngFor="let offer of offers" class="offer-card">
+      <div class="offer-header">
+        <div class="offer-info">
+          <h4 class="offer-name">{{ offer.name }}</h4>
+          <span [ngClass]="getStatusClass(offer.status)" class="offer-status">
+            {{ getStatusDisplay(offer.status) }}
+          </span>
+        </div>
+        <button class="offer-actions">
+          <svg width="16" height="16" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.33203 8.50008C7.33203 8.67689 7.40227 8.84646 7.52729 8.97149C7.65232 9.09651 7.82189 9.16675 7.9987 9.16675C8.17551 9.16675 8.34508 9.09651 8.4701 8.97149C8.59513 8.84646 8.66536 8.67689 8.66536 8.50008C8.66536 8.32327 8.59513 8.1537 8.4701 8.02868C8.34508 7.90365 8.17551 7.83341 7.9987 7.83341C7.82189 7.83341 7.65232 7.90365 7.52729 8.02868C7.40227 8.1537 7.33203 8.32327 7.33203 8.50008Z" stroke="#555963" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.33203 13.1667C7.33203 13.3436 7.40227 13.5131 7.52729 13.6382C7.65232 13.7632 7.82189 13.8334 7.9987 13.8334C8.17551 13.8334 8.34508 13.7632 8.4701 13.6382C8.59513 13.5131 8.66536 13.3436 8.66536 13.1667C8.66536 12.9899 8.59513 12.8204 8.4701 12.6953C8.34508 12.5703 8.17551 12.5001 7.9987 12.5001C7.82189 12.5001 7.65232 12.5703 7.52729 12.6953C7.40227 12.8204 7.33203 12.9899 7.33203 13.1667Z" stroke="#555963" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.33203 3.83341C7.33203 4.01023 7.40227 4.17979 7.52729 4.30482C7.65232 4.42984 7.82189 4.50008 7.9987 4.50008C8.17551 4.50008 8.34508 4.42984 8.4701 4.30482C8.59513 4.17979 8.66536 4.01023 8.66536 3.83341C8.66536 3.6566 8.59513 3.48703 8.4701 3.36201C8.34508 3.23699 8.17551 3.16675 7.9987 3.16675C7.82189 3.16675 7.65232 3.23699 7.52729 3.36201C7.40227 3.48703 7.33203 3.6566 7.33203 3.83341Z" stroke="#555963" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      
+      <p class="offer-description">{{ offer.description }}</p>
+      
+      <div class="offer-details">
+        <div class="offer-detail-item">
+          <span class="detail-label">Discount</span>
+          <span class="detail-value discount-value">{{ offer.discount }}</span>
+        </div>
+        <div class="offer-detail-item">
+          <span class="detail-label">Promo Code</span>
+          <span class="detail-value promo-code">{{ offer.promoCode }}</span>
+        </div>
+        <div class="offer-detail-item">
+          <span class="detail-label">Valid Until</span>
+          <span class="detail-value">{{ offer.validUntil }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="offers.length === 0" class="empty-state">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 8C18.745 8 8 18.745 8 32s10.745 24 24 24 24-10.745 24-24S45.255 8 32 8zm0 40c-8.837 0-16-7.163-16-16s7.163-16 16-16 16 7.163 16 16-7.163 16-16 16z" fill="#E9EAEC"/>
+      <path d="M32 20v24M20 32h24" stroke="#A7ABB3" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <h4 class="empty-title">No offers yet</h4>
+    <p class="empty-description">Create your first offer to get started with this campaign.</p>
+    <button class="create-offer-btn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 1V15M1 8H15" stroke="#1B5BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Create Offer
+    </button>
+  </div>
+</div>

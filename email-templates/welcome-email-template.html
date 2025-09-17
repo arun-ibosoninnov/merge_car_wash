@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to {{shopName}} Car Wash</title>
+    
+</head>
+<body style="margin: 0; padding: 0; width: 100% !important; min-width: 100%; height: 100%; background-color: #ffffff; font-family: Arial, sans-serif; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">
+    <div class="email-container" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; box-sizing: border-box;">
+        <!-- Header -->
+        <div class="header" style="background-color: #ffffff; border-bottom: 1px solid #E9EAEC; padding: 32px 0px; margin-left: 20px; margin-right: 20px;">
+            <div class="logo-section" style="display: table; width: 100%;">
+                <div class="logo" style="display: table-cell; vertical-align: middle;">
+                    <img src="{{logo_url}}{{logo}}" alt="{{shopName}} Wash" style="-ms-interpolation-mode: bicubic; border: 0; height: 24px; width: auto; line-height: 100%; outline: none; text-decoration: none;" />
+                </div>
+                <a href="#" class="domain" style="display: table-cell; vertical-align: middle; text-align: right; font-family: Arial, sans-serif; font-size: 10px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: #717683;">{{shopName}}.com</a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content" style="padding: 0 20px;">
+            <h1 class="main-title" style="font-family: Arial, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.4; color: #15172E; margin: 0 0 20px 0; text-align: left; margin-top: 32px;">Welcome to the <span style="color: #079271;">{{shopName}} Car Wash!</span></h1>
+            
+            <div class="greeting" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; color: #555963; margin: 0 0 8px 0;">Hi {{employeeName}},</div>
+            <div class="welcome-text" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; color: #555963; margin: 0 0 24px 0;">
+                Welcome to the {{shopName}} Car Wash team! An account has been created for you in our CRM. Please find your login credentials below.
+            </div>
+
+            <div class="section-header" style="display: table; width: 100%; margin-bottom: 20px;">
+                <div class="section-icon" style="display: table-cell; vertical-align: middle; width: 20px;">
+                    <img src="{{S3_BASE_URL}}/booking-icon.png" alt="Login Details" style="-ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none;" />
+                </div>
+                <div class="section-title" style="display: table-cell; vertical-align: middle; font-family: Arial, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; color: #15172E; padding-left: 8px;">Login details</div>
+            </div>
+            
+            <!-- Login Details Section -->
+            <div class="login-section" style="background-color: #ffffff; border: 1px solid #E9EAEC; border-radius: 10px; padding: 20px 16px; margin: 24px 0;box-sizing: border-box;">
+                
+                
+                <div class="credentials" style="margin-bottom: 20px;">
+                    <div class="credential-item" style="margin-bottom: 20px;">
+                        <div class="credential-label" style="display: table; width: 100%; margin-bottom: 6px;">
+                            <div class="credential-icon" style="display: table-cell; vertical-align: middle; width: 16px;">
+                                <img src="{{S3_BASE_URL}}/mail.png" alt="Email" style="-ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none;" />
+                            </div>
+                            <div class="credential-text" style="display: table-cell; vertical-align: middle; font-family: Arial, sans-serif; font-size: 13px; font-weight: 400; line-height: 1.4; color: #717683; padding-left: 4px;">Email</div>
+                        </div>
+                        <a href="#" class="credential-value" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; line-height: 1.4; color: #15172E; margin: 0;">{{email}}</a>
+                    </div>
+                    
+                    <div class="credential-item" style="margin-bottom: 20px;">
+                        <div class="credential-label" style="display: table; width: 100%; margin-bottom: 6px;">
+                            <div class="credential-icon" style="display: table-cell; vertical-align: middle; width: 16px;">
+                                <img src="{{S3_BASE_URL}}/lock.png" alt="Password" style="-ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none;" />
+                            </div>
+                            <div class="credential-text" style="display: table-cell; vertical-align: middle; font-family: Arial, sans-serif; font-size: 13px; font-weight: 400; line-height: 1.4; color: #717683; padding-left: 4px;">Password</div>
+                        </div>
+                        <div class="credential-value" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; line-height: 1.4; color: #15172E; margin: 0;">{{tempPassword}}</div>
+                    </div>
+                </div>
+                
+                <div class="divider" style="border-top: 1px solid #E9EAEC; margin: 20px 0;"></div>
+                
+                <div class="info-section" style="display: table; width: 100%; margin-bottom: 20px;">
+                    <div class="info-icon" style="display: table-cell; vertical-align: top; width: 20px; padding-top: 0.5px;">
+                        <img src="{{S3_BASE_URL}}/info-icon.png" alt="Information" style="-ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none;" />
+                    </div>
+                    <div class="info-text" style="display: table-cell; vertical-align: top; font-family: Arial, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.3; color: #15172E; padding-left: 8px;">
+                        We recommend you log in and change your password at your earliest convenience
+                    </div>
+                </div>
+                
+                <a href="{{loginUrl}}" class="login-button" style="display: block; width: 100%; background-color: #0CF0BB; color: #023126; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; padding: 12px 20px; border-radius: 6px; border: none; cursor: pointer;box-sizing: border-box;">Login to CRM</a>
+            </div>
+            
+            <!-- Signature -->
+            <div class="signature" style="margin: 24px 0;">
+                <div class="signature-text" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; color: #555963; margin: 0 0 8px 0;">Best regards,</div>
+                <div class="signature-name" style="font-family: Arial, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.44; color: #15172E; margin: 0;">{{shopName}} Car Wash Team</div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer" style="background-color: #FAFAFA; padding: 12px 20px;">
+            <div class="footer-top" style="display: table; width: 100%;">
+                <div class="way-logo" style="display: table-cell; vertical-align: middle;">
+                    <img src="{{S3_BASE_URL}}/way-logo.png" alt="Way.com" style="-ms-interpolation-mode: bicubic; border: 0; height: 20px; width: auto; line-height: 100%; outline: none; text-decoration: none;" />
+                </div>
+                <div class="powered-by" style="display: table-cell; vertical-align: middle; text-align: right; font-family: Arial, sans-serif; font-size: 10px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: #000000;">Powered by Way.com</div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom" style="background-color: #F3F5F9; padding: 32px 20px;">
+            <div class="footer-content" style="text-align: left;">
+                <div class="contact-info" style="margin-bottom: 15px;">
+                    <span class="contact-item" style="display: inline-block; font-family: Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; color: #717683;">Phone: <a href="tel:408-598-3338" style="color: #717683; text-decoration: underline;">408-598-3338</a></span>
+                    <span class="contact-divider" style="display: inline-block; width: 1px; height: 9px; background-color: #A7ABB3; margin: 0 8px; vertical-align: middle;"></span>
+                    <span class="contact-item" style="display: inline-block; font-family: Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; color: #717683;">Email: <a href="mailto:support@{{shopName}}.com" style="color: #717683; text-decoration: underline;">support@{{shopName}}.com</a></span>
+                </div>
+                
+                <div class="terms" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; color: #717683; text-align: left; margin-bottom: 32px; text-decoration: underline;">Terms and Conditions</div>
+                
+                <div class="social-icons" style="display: table; margin: 0 0 32px 0;">
+                    <div class="social-icon" style="display: table-cell; vertical-align: middle; padding: 0 18px 0 0;">
+                        <a href="#">
+                        <img src="{{S3_BASE_URL}}/insta-icon.png" alt="Facebook" style="-ms-interpolation-mode: bicubic; border: 0; width: 20px; height: 20px; line-height: 100%; outline: none; text-decoration: none;" />
+                        </a>
+                    </div>
+                    <div class="social-icon" style="display: table-cell; vertical-align: middle; padding: 0 18px 0 0;">
+                        <a href="#">
+                        <img src="{{S3_BASE_URL}}/facebook.png" alt="Twitter" style="-ms-interpolation-mode: bicubic; border: 0; width: 20px; height: 20px; line-height: 100%; outline: none; text-decoration: none;" />
+                    </a>
+                    </div>
+                    <div class="social-icon" style="display: table-cell; vertical-align: middle; padding: 0 18px 0 0;">
+                        <a href="#">
+                        <img src="{{S3_BASE_URL}}/youtube.png" alt="YouTube" style="-ms-interpolation-mode: bicubic; border: 0; width: 20px; height: 20px; line-height: 100%; outline: none; text-decoration: none;" />
+                        </a>
+                    </div>
+                    <div class="social-icon" style="display: table-cell; vertical-align: middle; padding: 0 18px 0 0;">
+                        <a href="#">
+                        <img src="{{S3_BASE_URL}}/linkdin.png" alt="LinkedIn" style="-ms-interpolation-mode: bicubic; border: 0; width: 20px; height: 20px; line-height: 100%; outline: none; text-decoration: none;" />
+                        </a>
+                    </div>
+                    <div class="social-icon" style="display: table-cell; vertical-align: middle; padding: 0 18px 0 0;">
+                        <a href="#">
+                        <img src="{{S3_BASE_URL}}/x.png" alt="Instagram" style="-ms-interpolation-mode: bicubic; border: 0; width: 20px; height: 20px; line-height: 100%; outline: none; text-decoration: none;" />
+                        </a>
+                    </div>
+                </div>
+                <div class="divider" style="margin: 0; border-top: 1px solid #A7ABB3; margin-bottom: 32px;"></div>
+                
+                <div class="copyright" style="font-family: Arial, sans-serif; font-size: 12px; font-weight: 400; line-height: 1.4; color: #717683; text-align: left; margin: 0 0 8px 0;">© 2025 {{shopName}} Car Wash. All rights reserved.</div>
+                <div class="address" style="font-family: Arial, sans-serif; font-size: 12px; font-weight: 400; line-height: 1.4; color: #717683; text-align: left; margin: 0;">371 7th Ave, New York, NY 10001</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+@import 'styles';
+
+.login-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  width: 100vw;
+
+  @media (max-width: 1279px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+
+  .login-layout__image{
+    width: 35vw;
+    height: 100vh;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    position: relative;
+
+    @media (max-width: 1279px) {
+      height: auto;
+    }
+    
+    picture{
+      width: 100%;
+     height: 100%;
+    }
+
+    @media (max-width: 1279px) {
+      width: 100vw;
+      padding: 20px;
+    }
+
+    .bg-image{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+      border-radius: 20px;
+
+      @media (max-width: 1279px) {
+        object-position: center;
+      }
+    }
+  }
+  .login-layout__content{
+    width: 65vw;
+
+    @media (max-width: 1279px) {
+      width: 100vw;
+      padding: 20px;
+      margin: 20px 0px;
+    }
+  }
+}
+.logo-login{
+  position: fixed;
+  top: 0;
+  left: 0px;
+  width: 65vw;
+  display: flex;
+  justify-self: unset;
+  justify-content: center;
+  height: 70px;
+  padding-top: 20px;
+  background-color: white;
+  z-index: 99;
+
+  @media (max-width: 1279px) {
+    width: 100vw;
+  }
+}
+.footer-links {
+  display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 32px;
+    position: fixed;
+    left: 0;
+    margin: auto;
+    bottom: 10px;
+    width: 65vw;
+
+    @media (max-width: 1279px) {
+      position: relative;
+      width: 100vw;
+      padding-bottom: 20px;
+      padding-top: 20px;
+    }
+
+
+}
+.dashboard-image{
+  position: absolute;
+    width: 100%;
+    right: 10px;
+    top: 10px;
+    height: 78vh !important;
+    width: auto !important;
+
+    @media (max-width: 1369px) {
+      height: 75vh !important;
+    }
+
+    @media (max-width: 1279px) {
+      display: none;
+    }
+}
+.dashboard-image-mobile{
+  position: absolute;
+      width: 100%;
+      right: 0px;
+      bottom: 31px;
+      width: auto !important;
+      left: 30px;
+      margin: auto;
+
+      @media (max-width: 1279px) {
+        display: none;
+      }
+}

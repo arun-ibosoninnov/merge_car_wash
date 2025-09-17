@@ -1,0 +1,16 @@
+<div class="history-entry">
+  <div class="entry-header">
+    <div class="date">{{ date }}</div>
+    <button *ngIf="downloadable" class="link download" (click)="onDownloadInvoice()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 3v7m0 0l3-3m-3 3L5 7" stroke="#003FE0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Download Invoice</span>
+    </button>
+  </div>
+  <div class="line-item" *ngFor="let i of items"><span>{{ i.label }}</span><span>{{ i.amount }}</span></div>
+  <div class="divider"></div>
+  <div class="line-item total"><span>{{ totalLabel }}</span><span>{{ totalAmount }}</span></div>
+</div>
+
+

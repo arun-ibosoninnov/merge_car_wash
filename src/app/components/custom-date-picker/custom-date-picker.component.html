@@ -1,0 +1,93 @@
+<div class="custom-date-picker">
+  <!-- Input field -->
+  <div class="date-picker-input" (click)="togglePicker()" [class.disabled]="disabled">
+    <div class="input-content">
+      <span class="display-value">{{ getDisplayValue() }}</span>
+      <div class="calendar-icon">
+        <svg width="9" height="6" viewBox="0 0 9 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1.25L4.5 4.75L8 1.25" stroke="#717683" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          
+      </div>
+    </div>
+  </div>
+
+  <!-- Dropdown content -->
+  <div class="date-picker-dropdown" *ngIf="isOpen" [@slideInOut]>
+    <div class="dropdown-content">
+      <!-- Calendar Section -->
+      <div class="calendar-section">
+        <div class="calendar-header">
+          <div class="calendar-nav">
+            <button class="nav-btn" (click)="previousMonth()">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 15L7.5 10L12.5 5" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <span class="current-month">{{ getCurrentMonthYear() }}</span>
+            <button class="nav-btn" (click)="nextMonth()">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.5 15L12.5 10L7.5 5" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="calendar-body">
+          <!-- Day headers -->
+          <div class="calendar-days">
+            <div class="day-header" *ngFor="let day of weekDays">{{ day }}</div>
+          </div>
+
+          <!-- Calendar grid -->
+          <div class="calendar-grid">
+            <div 
+              class="calendar-day" 
+              *ngFor="let day of calendarDays" 
+              [class.other-month]="!day.isCurrentMonth"
+              [class.selected]="isSelectedDate(day.date)"
+              [class.today]="isToday(day.date)"
+              [class.past-date]="isDateDisabled(day.date)"
+              (click)="onDateSelect(day.date)"
+              [class.disabled]="!day.isCurrentMonth || isDateDisabled(day.date)">
+              {{ day.dayNumber }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+             <!-- Time Picker Section -->
+       <div class="time-picker-section">
+        <div class="time-picker-header">
+          <h3>Start Time</h3>
+        </div>
+        <div class="time-slots-container">
+          <div class="time-slots-scroll">
+            <div 
+              class="time-slot" 
+              *ngFor="let slot of timeSlots"
+              [class.selected]="isTimeSlotSelected(slot)"
+              [class.available]="slot.available && !isTimeSlotDisabled(slot)"
+              [class.unavailable]="!slot.available"
+              [class.past-time]="isTimeSlotDisabled(slot)"
+              (click)="onTimeSelect(slot)">
+              {{ slot.displayTime }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer buttons -->
+    <div class="dropdown-footer">
+      <div class="footer-buttons">
+        <button class="btn btn-outline" (click)="clearSelection()">
+          Clear
+        </button>
+        <button class="btn btn-primary" (click)="applySelection()">
+          Apply
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

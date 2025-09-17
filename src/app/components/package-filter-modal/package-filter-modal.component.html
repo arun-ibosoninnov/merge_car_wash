@@ -1,0 +1,127 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onClose()">
+  <div class="filter-modal" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 class="modal-title">Filters</h2>
+        <button class="close-button" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3L3 9M3 3L9 9" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Content -->
+    <div class="filter-content">
+      <div class="filter-sections">
+        <!-- Car Wash Type Section -->
+        <div class="filter-section">
+          <h3 class="section-title">Car Wash Type</h3>
+          <div class="options-container">
+            <div class="option-row">
+              <div class="checkbox-group" *ngFor="let option of carWashTypeOptions">
+                <div class="p-field-checkbox">
+                  <p-checkbox 
+                    [inputId]="'carwash-' + option.value"
+                    [value]="option.value"
+                    [(ngModel)]="selectedCarWashTypes"
+                    [binary]="false"
+                  ></p-checkbox>
+                  <label [for]="'carwash-' + option.value" class="checkbox-label">{{ option.label }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Section -->
+        <div class="filter-section">
+          <h3 class="section-title">Status</h3>
+          <div class="options-container">
+            <div class="option-row">
+              <div class="checkbox-group" *ngFor="let option of statusOptions">
+                <div class="p-field-checkbox">
+                  <p-checkbox 
+                    [inputId]="'status-' + option.value"
+                    [value]="option.value"
+                    [(ngModel)]="selectedStatuses"
+                    [binary]="false"
+                  ></p-checkbox>
+                  <label [for]="'status-' + option.value" class="checkbox-label">{{ option.label }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Section -->
+        <div class="filter-section">
+          <h3 class="section-title">Location</h3>
+          <div class="options-container">
+            <div class="locations-grid">
+              <div class="location-row" *ngFor="let option of locationOptions; let i = index">
+                <div class="p-field-checkbox">
+                  <p-checkbox 
+                    [inputId]="'location-' + option.value"
+                    [value]="option.value"
+                    [(ngModel)]="selectedLocations"
+                    [binary]="false"
+                  ></p-checkbox>
+                  <label [for]="'location-' + option.value" class="checkbox-label">{{ option.label }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sort By Section -->
+        <div class="filter-section">
+          <h3 class="section-title">Sort By</h3>
+          <div class="sort-options">
+            <div class="sort-grid">
+              <div class="sort-row" *ngFor="let option of sortByOptions; let i = index">
+                <div class="p-field-radiobutton">
+                  <p-radioButton 
+                    [inputId]="'sort-' + option.value"
+                    [value]="option.value"
+                    [(ngModel)]="selectedSortBy"
+                    name="sortBy"
+                  ></p-radioButton>
+                  <label [for]="'sort-' + option.value" class="radio-label">{{ option.label }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button 
+        class="btn btn-tertiary btn-medium" 
+        [class.disabled]="!hasActiveFilters()"
+        (click)="onClearFilters()"
+        [disabled]="!hasActiveFilters()"
+      >
+        Clear Filters
+      </button>
+      <div class="action-buttons">
+        <button class="btn btn-secondary btn-medium hide-in-mobile" (click)="onCancel()">
+          Cancel
+        </button>
+        <button 
+          class="btn btn-primary btn-medium" 
+          [class.disabled]="!hasActiveFilters()"
+          (click)="onApplyFilters()"
+          [disabled]="!hasActiveFilters()"
+        >
+          Apply Filters
+        </button>
+      </div>
+    </div>
+  </div>
+</div> 

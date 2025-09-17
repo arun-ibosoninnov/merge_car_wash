@@ -1,0 +1,397 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #D3D5D9;
+  width: 570px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.modal-overlay.closing {
+  animation: fadeOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modal-content.closing {
+  animation: slideOutDown 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modal-header {
+  padding: 24px 24px 0 24px;
+  background: white;
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 30px;
+
+    .header-spacer {
+      flex: 1;
+    }
+
+    .close-button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      color: #555963;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &:hover {
+        background: #F9FAFB;
+        transform: scale(1.1);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+
+      svg {
+        width: 12px;
+        height: 12px;
+      }
+    }
+  }
+}
+
+.modal-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+// Loading and Error States
+.loading-state,
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  gap: 16px;
+  min-height: 200px;
+
+  p {
+    font-size: 16px;
+    color: #555963;
+    margin: 0;
+  }
+}
+
+.loading-state {
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #E5E7EB;
+    border-top: 3px solid #3B82F6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+.error-state {
+  svg {
+    width: 48px;
+    height: 48px;
+    color: #EF4444;
+  }
+
+  .retry-button {
+    background: #3B82F6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background: #2563EB;
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+
+  .profile-photo {
+    .photo-container {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #E5E7EB;
+
+      .photo-placeholder {
+        font-size: 24px;
+        font-weight: 600;
+        color: #555963;
+        text-align: center;
+        line-height: 1;
+      }
+
+      .photo-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  .employee-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    width: 190px;
+
+    .employee-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #555963;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .employee-details {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #555963;
+
+      .employee-id {
+        font-weight: 400;
+      }
+
+      .separator {
+        width: 0;
+        height: 13px;
+        background: #E9EAEC;
+      }
+
+      .employee-role {
+        font-weight: 400;
+      }
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 3.5px;
+      padding: 3.5px 8px;
+      border-radius: 140px;
+      font-size: 12px;
+      font-weight: 500;
+      height: 23px;
+      justify-content: center;
+
+      &.status-active {
+        background: #CAF1D8;
+        color: #188A42;
+
+        svg {
+          stroke: #188A42;
+        }
+      }
+
+      &.status-inactive {
+        background: #FEE2E2;
+        color: #991B1B;
+
+        svg {
+          stroke: #991B1B;
+        }
+      }
+
+      svg {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  }
+}
+
+// Divider to match Figma design
+.divider {
+  height: 1px;
+  background: #F3F5F9;
+  width: 100%;
+  margin: 0 0 32px 0;
+}
+
+// Ensure proper layout for profile content
+.profile-content {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+}
+
+// Override styles removed - using correct Figma layout
+
+.info-sections {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  width: 100%;
+}
+
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+
+  .section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #A7ABB3;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .section-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .info-item {
+      .info-value {
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: #555963;
+        line-height: 1.5;
+      }
+    }
+  }
+}
+
+.contact-section {
+  flex: 1;
+}
+
+.location-date-section {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  flex: 1;
+}
+
+.location-section,
+.date-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 16px;
+  }
+
+  .modal-content {
+    width: 100%;
+    max-height: 95vh;
+  }
+
+  .modal-body {
+    padding: 20px;
+    gap: 24px;
+  }
+
+  .info-sections {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .profile-section {
+    .employee-info {
+      .employee-name {
+        font-size: 20px;
+      }
+    }
+  }
+}

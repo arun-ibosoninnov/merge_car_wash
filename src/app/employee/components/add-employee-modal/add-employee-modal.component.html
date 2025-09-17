@@ -1,0 +1,335 @@
+<div *ngIf="isVisible" class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 class="modal-title">Add Employee</h2>
+        <button class="close-button" (click)="onClose()" [disabled]="isSubmitting">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <!-- Profile Photo Section -->
+      <div class="profile-photo-section">
+        <h3 class="section-title">Profile Photo</h3>
+        <div class="photo-upload-area">
+          <div class="photo-preview" [class.has-photo]="profilePhotoPreview">
+            <div *ngIf="!profilePhotoPreview" class="photo-placeholder">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <img *ngIf="profilePhotoPreview" [src]="profilePhotoPreview" alt="Profile Photo" class="photo-image">
+          </div>
+          <label for="photo-upload" class="upload-link">{{ profilePhotoPreview ? 'Edit photo' : 'Upload a photo' }}</label>
+          <input 
+            type="file" 
+            id="photo-upload" 
+            accept="image/*" 
+            (change)="onFileSelected($event)"
+            style="display: none;"
+          >
+        </div>
+      </div>
+
+      <!-- Form Fields -->
+      <form [formGroup]="employeeForm" class="employee-form">
+        <!-- Personal Information -->
+        <div class="form-section">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="firstName" class="field-label">First Name <span class="required">*</span></label>
+              <div class="input-container">
+                <input 
+                  type="text" 
+                  id="firstName" 
+                  formControlName="firstName"
+                  placeholder="e.g. John"
+                  class="form-input"
+                  [class.error]="getFieldError('firstName')"
+                  [disabled]="isSubmitting">
+              </div>
+              <div class="error-message" *ngIf="getFieldError('firstName')">
+                {{ getFieldError('firstName') }}
+              </div>
+              <div class="error-message" *ngIf="employeeForm.get('firstName')?.errors?.['standardName']">
+                {{ employeeForm.get('firstName')?.errors?.['standardName']?.message }}
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="lastName" class="field-label">Last Name <span class="required">*</span></label>
+              <div class="input-container">
+                <input 
+                  type="text" 
+                  id="lastName" 
+                  formControlName="lastName"
+                  placeholder="e.g. Doe"
+                  class="form-input"
+                  [class.error]="getFieldError('lastName')"
+                  [disabled]="isSubmitting">
+              </div>
+              <div class="error-message" *ngIf="getFieldError('lastName')">
+                {{ getFieldError('lastName') }}
+              </div>
+              <div class="error-message" *ngIf="employeeForm.get('lastName')?.errors?.['standardName']">
+                {{ employeeForm.get('lastName')?.errors?.['standardName']?.message }}
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email" class="field-label">Email <span class="required">*</span></label>
+              <div class="input-container">
+                <input 
+                  type="email" 
+                  id="email" 
+                  formControlName="email"
+                  placeholder="e.g. johndoe@example.com"
+                  class="form-input"
+                  [class.error]="getFieldError('email')"
+                  [disabled]="isSubmitting">
+              </div>
+              <div class="error-message" *ngIf="getFieldError('email')">
+                {{ getFieldError('email') }}
+              </div>
+              <div class="error-message" *ngIf="employeeForm.get('email')?.errors?.['strictEmail']">
+                Please enter a valid email address.
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="phoneNumber" class="field-label">Phone Number <span class="required">*</span></label>
+              <div class="input-container">
+                <input 
+                  type="tel" 
+                  id="phoneNumber" 
+                  formControlName="phoneNumber"
+                  placeholder="e.g. +1 (123) 456 7890"
+                  class="form-input"
+                  [class.error]="getFieldError('phoneNumber')"
+                  [disabled]="isSubmitting"
+                  (keyup)="onPhoneKeyup()">
+              </div>
+              <div class="error-message" *ngIf="getFieldError('phoneNumber')">
+                {{ getFieldError('phoneNumber') }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Employment Details -->
+        <div class="form-section">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="employeeId" class="field-label">Employee ID</label>
+              <div class="input-container">
+                <input 
+                  type="text" 
+                  id="employeeId" 
+                  formControlName="employeeId"
+                  placeholder="EMP#143"
+                  class="form-input"
+                  readonly
+                  [disabled]="isSubmitting">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="role" class="field-label">Role/Designation <span class="required">*</span></label>
+              <div class="input-container">
+                <input 
+                  type="text" 
+                  id="role" 
+                  formControlName="role"
+                  placeholder="e.g. Detailing Specialist"
+                  class="form-input"
+                  [class.error]="getFieldError('role')"
+                  [disabled]="isSubmitting">
+              </div>
+              <div class="error-message" *ngIf="getFieldError('role')">
+                {{ getFieldError('role') }}
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="location" class="field-label">Location <span class="required">*</span></label>
+              <div class="input-container">
+                <p-dropdown 
+                  [options]="locations"
+                  formControlName="location"
+                  placeholder="Select a location"
+                  [disabled]="isLoadingLocations || isSubmitting"
+                  [class.error]="getFieldError('location')"
+                  optionLabel="label"
+                  optionValue="value"
+                  [showClear]="false"
+                  styleClass="form-control w-100"
+                  appendTo="body"
+                  [autoDisplayFirst]="false"
+                  panelStyleClass="dropdown-panel-up">
+                  <ng-template pTemplate="header" *ngIf="isLoadingLocations">
+                    <div class="loading-locations">
+                      <span>Loading locations...</span>
+                    </div>
+                  </ng-template>
+                </p-dropdown>
+              </div>
+              <div class="error-message" *ngIf="getFieldError('location')">
+                {{ getFieldError('location') }}
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="startDate" class="field-label">Start Date <span class="required">*</span></label>
+              <div class="input-container">
+                <p-calendar 
+                  formControlName="startDate"
+                  placeholder="dd-mm-yyyy"
+                  [disabled]="isSubmitting"
+                  [showIcon]="true"
+                  icon="pi pi-calendar">
+                </p-calendar>
+              </div>
+              <div class="error-message" *ngIf="getFieldError('startDate')">
+                {{ getFieldError('startDate') }}
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field full-width">
+              <label for="status" class="field-label">Status <span class="required">*</span></label>
+              <div class="input-container">
+                <p-dropdown 
+                  [options]="statuses"
+                  formControlName="status"
+                  placeholder="Select a status"
+                  [class.error]="getFieldError('status')"
+                  [disabled]="isSubmitting"
+                  optionLabel="label"
+                  optionValue="value"
+                  [showClear]="false"
+                  styleClass="form-control w-100"
+                  appendTo="body"
+                  [autoDisplayFirst]="false"
+                  panelStyleClass="dropdown-panel-up">
+                </p-dropdown>
+              </div>
+              <div class="error-message" *ngIf="getFieldError('status')">
+                {{ getFieldError('status') }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set Login Credentials -->
+        <div class="form-section">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="username" class="field-label">User Name <span class="required">*</span></label>
+                             <div class="input-container">
+                 <input 
+                   type="email" 
+                   id="username" 
+                   formControlName="username"
+                   placeholder="e.g. johndoe@example.com"
+                   class="form-input"
+                   autocomplete="off"
+                   [class.error]="getFieldError('username')"
+                   [disabled]="isSubmitting">
+               </div>
+              <div class="error-message" *ngIf="getFieldError('username')">
+                {{ getFieldError('username') }}
+              </div>
+              <div class="error-message" *ngIf="employeeForm.get('username')?.errors?.['strictEmail']">
+                Please enter a valid email address.
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="password" class="field-label">Password <span class="required">*</span></label>
+                             <div class="input-container">
+                 <input 
+                   type="password" 
+                   id="password" 
+                   formControlName="password"
+                   placeholder="e.g. +1 (123) 456 7890"
+                   class="form-input"
+                   autocomplete="new-password"
+                   [class.error]="getFieldError('password')"
+                   [disabled]="isSubmitting">
+               </div>
+              <div class="error-message" *ngIf="getFieldError('password')">
+                {{ getFieldError('password') }}
+              </div>
+            </div>
+          </div>
+                     <div class="form-row">
+             <div class="form-field full-width">
+               <label for="inviteLink" class="field-label">Invite Link</label>
+               <div class="input-container">
+                 <input 
+                   type="text" 
+                   id="inviteLink" 
+                   formControlName="inviteLink"
+                   class="form-input"
+                   readonly
+                   [disabled]="isSubmitting">
+                 <button 
+                   type="button" 
+                   class="copy-link-btn" 
+                   (click)="copyInviteLink()"
+                   [disabled]="isSubmitting">
+                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>
+                   </svg>
+                   Copy link
+                 </button>
+               </div>
+             </div>
+           </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <div class="footer-buttons">
+        <div class="action-buttons">
+          <button type="button" class="btn btn-tertiary" (click)="onClose()" [disabled]="isSubmitting">
+            Cancel
+          </button>
+          <button 
+            type="button" 
+            class="btn btn-primary btn-medium" 
+            [class.disabled]="employeeForm.invalid || isSubmitting"
+            [disabled]="employeeForm.invalid || isSubmitting"
+            (click)="onSave()"
+          >
+            <span *ngIf="!isSubmitting">Save</span>
+            <span *ngIf="isSubmitting" class="loading-content">
+              <svg class="spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="31.416" stroke-dashoffset="31.416">
+                  <animate attributeName="stroke-dasharray" dur="2s" values="0 31.416;15.708 15.708;0 31.416" repeatCount="indefinite"/>
+                  <animate attributeName="stroke-dashoffset" dur="2s" values="0;-15.708;-31.416" repeatCount="indefinite"/>
+                </circle>
+              </svg>
+              Saving...
+            </span>
+          </button>
+        </div>
+      </div>
+      <!-- API Error Message -->
+      <div class="api-error-message" *ngIf="apiErrorMessage">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <path d="M15 9L9 15M9 9L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>{{ apiErrorMessage }}</span>
+      </div>
+    </div>
+  </div>
+</div>

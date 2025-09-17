@@ -1,0 +1,96 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onClose()">
+  <div class="add-shift-modal" (click)="onModalClick($event)">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h2 class="modal-title">Add Shift</h2>
+      <button class="close-button" (click)="onClose()" [disabled]="isSubmitting">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3L3 9M3 3L9 9" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="modal-content">
+      <!-- Shift Name Input -->
+      <div class="shift-name-section">
+        <label class="input-label">Shift Name<span class="required-asterisk">*</span></label>
+        <input 
+          type="text" 
+          [(ngModel)]="shiftForm.shift_name"
+          placeholder="Enter shift name"
+          class="shift-name-input"
+          [disabled]="isSubmitting"
+        >
+      </div>
+
+      <!-- Divider -->
+      <div class="divider"></div>
+
+      <!-- Daily Schedule Section -->
+      <div class="daily-schedule-section">
+        <!-- Schedule Headers -->
+        <div class="schedule-headers">
+          <div class="header-cell days-header">Days</div>
+          <div class="header-cell status-header">Status</div>
+          <div class="header-cell time-header">Time</div>
+        </div>
+
+        <!-- Schedule Rows -->
+        <div class="schedule-rows">
+          <div class="schedule-row" *ngFor="let day of shiftForm.days; let i = index">
+            <div class="day-cell">{{ day.day }}</div>
+            <div class="status-cell">
+              <select 
+                [value]="day.status"
+                (change)="onDayStatusChange(i, $any($event.target).value)"
+                class="status-select"
+                [disabled]="isSubmitting"
+              >
+                <option value="Working">Working</option>
+                <option value="Day off">Day off</option>
+              </select>
+            </div>
+            <div class="time-range-cell">
+              <select 
+                [value]="day.startTime"
+                (change)="onDayStartTimeChange(i, $any($event.target).value)"
+                class="time-select"
+                [disabled]="day.status === 'Day off' || isSubmitting"
+              >
+                <option *ngFor="let time of timeOptions" [value]="time">{{ time }}</option>
+              </select>
+              <span class="time-separator">–</span>
+              <select 
+                [value]="day.endTime"
+                (change)="onDayEndTimeChange(i, $any($event.target).value)"
+                class="time-select"
+                [disabled]="day.status === 'Day off' || isSubmitting"
+              >
+                <option *ngFor="let time of timeOptions" [value]="time">{{ time }}</option>
+              </select>
+            </div>
+            <div class="day-divider" *ngIf="i < shiftForm.days.length - 1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <div class="footer-buttons">
+        <button class="btn-secondary" (click)="onCancel()" [disabled]="isSubmitting">
+          Cancel
+        </button>
+        <button class="btn-primary" (click)="onSave()" [disabled]="isSubmitting || !shiftForm.shift_name.trim()">
+          <span *ngIf="!isSubmitting">Save</span>
+          <span *ngIf="isSubmitting">Saving...</span>
+        </button>
+      </div>
+      <!-- Error Message Display -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+    </div>
+  </div>
+</div>

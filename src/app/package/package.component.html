@@ -1,0 +1,58 @@
+<div class="app-container">
+    <app-side-nav></app-side-nav>
+    <div class="main-content">
+        <app-header></app-header>
+        <div class="package-header">
+            <div class="setting">
+                <div class="h7">Packages</div>
+                <p class="p5">View and manage car wash packages</p>
+            </div>
+            <div class="package-header-actions">
+                <button class="btn btn-primary btn-medium" (click)="openModal()">
+                    <img src="assets/images/package/plus.svg" alt="Add Package" />
+                    Add Package
+                </button>
+            </div>
+            
+        </div>
+        <div class="package-cards-container">
+            <app-package-cards
+                [title]="'Total Packages'"
+                [count]="totalPackagesCount"
+                [cardClass]="'card-1'"
+            ></app-package-cards>
+            <app-package-cards
+                [title]="'Active Packages'"
+                [count]="activePackagesCount"
+                [cardClass]="'card-2'"
+            ></app-package-cards>
+            <app-package-cards
+                [title]="'Inactive Packages'"
+                [count]="inactivePackagesCount"
+                [cardClass]="'card-3'"
+            ></app-package-cards>
+        </div>
+        <app-package-filters  
+            (viewChanged)="onViewChanged($event)"
+            (filtersApplied)="onFiltersApplied($event)"
+            (filtersCleared)="onFiltersCleared()"
+            (tableSorted)="onTableSorted($event)"
+            (searchChanged)="onSearchChanged($event)"
+        ></app-package-filters>
+        <div class="package-content" >
+            <app-package-grid *ngIf="currentView === 'grid'" [packages]="packages" (edit)="openModal($event)" (delete)="openDeleteModal($event)" (duplicate)="duplicatePackage($event)"></app-package-grid>
+            <app-package-table *ngIf="currentView === 'list' && emptyStateConfig.showAddButton === false" [packages]="packages" (edit)="openModal($event)" (delete)="openDeleteModal($event)" (duplicate)="duplicatePackage($event)"></app-package-table>
+        </div>
+    
+        <app-empty-package 
+            *ngIf="packages.length === 0" 
+            [title]="emptyStateConfig.title"
+            [description]="emptyStateConfig.description"
+            [showAddButton]="emptyStateConfig.showAddButton"
+            (addPackage)="openModal()">
+        </app-empty-package>
+       
+    </div>
+</div>
+<app-add-package-modal *ngIf="showModal" (close)="closeModal()" [packageData]="selectedPackage"></app-add-package-modal>
+<app-delete-package-modal *ngIf="showDeleteModal" (close)="closeDeleteModal()" (confirm)="deletePackage($event)" [package]="packageToDelete"></app-delete-package-modal>

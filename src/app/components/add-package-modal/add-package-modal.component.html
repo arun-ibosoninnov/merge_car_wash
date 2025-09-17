@@ -1,0 +1,252 @@
+<div class="modal-overlay" (click)="closeModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">{{ packageData && !packageData.isDuplicate ? 'Edit Package' : 'Add Package' }}</h2>
+      <button class="close-button" (click)="closeModal()">&times;</button>
+    </div>
+    <form [formGroup]="packageForm" (ngSubmit)="savePackage()">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="packageName">Package Name <span class="required">*</span></label>
+            <input type="text" id="packageName" placeholder="e.g. Basic Wash" formControlName="package_name" />
+            <div class="error-message" *ngIf="packageForm.get('package_name')?.invalid && (packageForm.get('package_name')?.dirty || packageForm.get('package_name')?.touched || submitted)">
+              <span *ngIf="packageForm.get('package_name')?.errors?.['required']">Package name is required</span>
+            </div>
+          </div>
+          <div class="form-group status-group">
+            <label>Status</label>
+            <div class="status-toggle">
+              <label class="switch">
+                <input type="checkbox" formControlName="package_status" />
+                <span class="slider round"></span>
+              </label>
+              <span>Active</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Type of Package <span class="required">*</span></label>
+          <div class="radio-button-group" [class.has-error]="packageForm.get('package_type')?.invalid && (packageForm.get('package_type')?.dirty || packageForm.get('package_type')?.touched || submitted)">
+            <div class="radio-option">
+              <p-radioButton name="package_type" value="car_wash" formControlName="package_type"></p-radioButton>
+              <label>Car Wash</label>
+            </div>
+            <div class="radio-option">
+              <p-radioButton name="package_type" value="detailing" formControlName="package_type"></p-radioButton>
+              <label>Detailing</label>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="packageForm.get('package_type')?.invalid && (packageForm.get('package_type')?.dirty || packageForm.get('package_type')?.touched || submitted)">
+            <span *ngIf="packageForm.get('package_type')?.errors?.['required']">Please select a package type</span>
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="isCarWashPackage()">
+          <label>Type of Wash <span class="required">*</span></label>
+          <div class="wash-type" [class.has-error]="packageForm.get('wash_types')?.invalid && (packageForm.get('wash_types')?.dirty || packageForm.get('wash_types')?.touched || submitted)">
+            <div class="p-field-checkbox">
+              <p-checkbox value="single_wash" formControlName="wash_types"></p-checkbox>
+              <label>Single Wash</label>
+            </div>
+            <div class="p-field-checkbox">
+              <p-checkbox value="monthly_membership" formControlName="wash_types"></p-checkbox>
+              <label>Unlimited Wash</label>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="packageForm.get('wash_types')?.invalid && (packageForm.get('wash_types')?.dirty || packageForm.get('wash_types')?.touched || submitted)">
+            <span *ngIf="packageForm.get('wash_types')?.errors?.['required']">Please select at least one wash type</span>
+          </div>
+        </div>
+
+        <!-- Detailing List Price Section -->
+        <div class="detailing-options" *ngIf="isDetailingPackage()">
+         
+          <div class="form-row">
+            <div class="form-group">
+              <label for="detailingListPrice">List Price <span class="required">*</span></label>
+              <input type="number" class="form-control" id="detailingListPrice" placeholder="e.g. $200" formControlName="single_list_price" />
+              <div class="error-message" *ngIf="packageForm.get('single_list_price')?.invalid && (packageForm.get('single_list_price')?.dirty || packageForm.get('single_list_price')?.touched || submitted)">
+                <span *ngIf="packageForm.get('single_list_price')?.errors?.['required']">List price is required for detailing package</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="detailingStrikeOffPrice">Strike-off Price</label>
+              <input type="number" class="form-control" id="detailingStrikeOffPrice" placeholder="e.g. $250" formControlName="single_strikeoff_price" />
+            </div>
+          </div>
+        </div>
+
+        <div class="single-wash-options" *ngIf="isSingleWashSelected()">
+          <p class="options-title">Single Wash Options <span class="required">*</span></p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="listPrice">List Price <span class="required">*</span></label>
+              <input type="number" class="form-control" id="listPrice" placeholder="e.g. $10" formControlName="single_list_price" />
+              <div class="error-message" *ngIf="packageForm.get('single_list_price')?.invalid && (packageForm.get('single_list_price')?.dirty || packageForm.get('single_list_price')?.touched || submitted)">
+                <span *ngIf="packageForm.get('single_list_price')?.errors?.['required']">List price is required for single wash</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="strikeOffPrice">Strike-off Price</label>
+              <input type="number" class="form-control" id="strikeOffPrice" placeholder="e.g. $15" formControlName="single_strikeoff_price" />
+            </div>
+          </div>
+        </div>
+
+        <div class="monthly-membership-options" *ngIf="isMonthlyMembershipSelected()">
+          <p class="options-title">Monthly Membership Options <span class="required">*</span></p>
+          <div class="form-row">
+            <div class="form-group">
+              <div class="wash-count">
+                <label>Wash count </label>
+                <p-select 
+                  [options]="washCountPeriodOptions" 
+                  formControlName="wash_count_period"
+                  placeholder="Select period"
+                  optionLabel="label" 
+                  optionValue="value"
+                  class="form-control-pselect"
+                 >
+                </p-select>
+                <span *ngIf="!isWashCountPeriodUnlimited()">=</span>
+                <input *ngIf="!isWashCountPeriodUnlimited()" type="text" class="form-control" placeholder="e.g. 2" value="3" formControlName="wash_count_frequency" />
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="monthlyListPrice">List Price/mo <span class="required">*</span></label>
+              <input type="number" class="form-control" id="monthlyListPrice" placeholder="e.g. $10" formControlName="monthly_list_price" />
+              <div class="error-message" *ngIf="packageForm.get('monthly_list_price')?.invalid && (packageForm.get('monthly_list_price')?.dirty || packageForm.get('monthly_list_price')?.touched || submitted)">
+                <span *ngIf="packageForm.get('monthly_list_price')?.errors?.['required']">List price is required for monthly membership</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="monthlyStrikeOffPrice">Strike-off Price/mo</label>
+              <input type="number" class="form-control" id="monthlyStrikeOffPrice" placeholder="e.g. $15" formControlName="monthly_strikeoff_price" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="isCarWashPackage()">
+          <label>Family Plan Applicable? <span class="required">*</span></label>
+          <div class="radio-button-group" [class.has-error]="packageForm.get('family_plan')?.invalid && (packageForm.get('family_plan')?.dirty || packageForm.get('family_plan')?.touched || submitted)">
+            <div class="radio-option">
+              <p-radioButton name="family_plan" value="yes" formControlName="family_plan"></p-radioButton>
+              <label for="familyPlanYes">Yes</label>
+            </div>
+            <div class="radio-option">
+              <p-radioButton name="family_plan" value="no" formControlName="family_plan"></p-radioButton>
+              <label for="familyPlanNo">No</label>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="packageForm.get('family_plan')?.invalid && (packageForm.get('family_plan')?.dirty || packageForm.get('family_plan')?.touched || submitted)">
+            <span *ngIf="packageForm.get('family_plan')?.errors?.['required']">Please select family plan option</span>
+          </div>
+        </div>
+
+        <div class="family-plan-options single-wash-options" *ngIf="isFamilyPlanSelected()">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="familyVehiclesCount">No of Vehicles Allowed <span class="required">*</span></label>
+              <p-select 
+                [options]="vehicleCountOptions" 
+                formControlName="family_vehicles_count"
+                placeholder="Select number of vehicles"
+                optionLabel="label" 
+                optionValue="value"
+                [class.error]="packageForm.get('family_vehicles_count')?.invalid && (packageForm.get('family_vehicles_count')?.dirty || packageForm.get('family_vehicles_count')?.touched || submitted)">
+              </p-select>
+              <div class="error-message" *ngIf="packageForm.get('family_vehicles_count')?.invalid && (packageForm.get('family_vehicles_count')?.dirty || packageForm.get('family_vehicles_count')?.touched || submitted)">
+                <span *ngIf="packageForm.get('family_vehicles_count')?.errors?.['required']">Number of vehicles is required</span>
+                <span *ngIf="packageForm.get('family_vehicles_count')?.errors?.['min']">Number of vehicles must be at least 1</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="familyDiscount">Discount for Other Vehicles<span class="required">*</span></label>
+              <input type="text" id="familyDiscount" placeholder="e.g. $5" formControlName="family_discount" />
+              <div class="error-message" *ngIf="packageForm.get('family_discount')?.invalid && (packageForm.get('family_discount')?.dirty || packageForm.get('family_discount')?.touched || submitted)">
+                <span *ngIf="packageForm.get('family_discount')?.errors?.['required']">Discount is required</span>
+                <span *ngIf="packageForm.get('family_discount')?.errors?.['min']">Discount must be 0 or greater</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Location <span class="required">*</span></label>
+          <div class="location-checkboxes" [class.has-error]="packageForm.get('locations')?.invalid && (packageForm.get('locations')?.dirty || packageForm.get('locations')?.touched || submitted)">
+            <div class="p-field-checkbox" *ngFor="let location of locations">
+              <p-checkbox [value]="location" formControlName="locations"></p-checkbox>
+              <label>{{location.branch}}</label>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="packageForm.get('locations')?.invalid && (packageForm.get('locations')?.dirty || packageForm.get('locations')?.touched || submitted)">
+            <span *ngIf="packageForm.get('locations')?.errors?.['required']">Please select at least one location</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Package Features <span class="required">*</span></label>
+          <div class="features-search">
+            <input type="text" placeholder="Search for features.." [value]="searchTerm" (input)="onSearchFeatures($event)" />
+            <img src="assets/images/package/search.svg" alt="Search" />
+          </div>
+          <div class="features-checkboxes" [class.has-error]="packageForm.get('features')?.invalid && (packageForm.get('features')?.dirty || packageForm.get('features')?.touched || submitted)">
+            <div class="p-field-checkbox" *ngFor="let feature of getVisibleFeatures()">
+              <p-checkbox [value]="feature" formControlName="features"></p-checkbox>
+              <label>{{feature.name}}</label>
+            </div>
+          </div>
+          <button type="button" class="text-link" *ngIf="shouldShowToggleButton()" (click)="toggleShowAllFeatures()">
+            {{ showAllFeatures ? 'Show less' : 'Show all (' + getFilteredCount() + ')' }}
+          </button>
+          <div class="error-message" *ngIf="packageForm.get('features')?.invalid && (packageForm.get('features')?.dirty || packageForm.get('features')?.touched || submitted)">
+            <span *ngIf="packageForm.get('features')?.errors?.['required']">Please select at least one feature</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>License Plate Required? <span class="required">*</span></label>
+          <div class="radio-button-group" [class.has-error]="packageForm.get('license_plate_needed')?.invalid && (packageForm.get('license_plate_needed')?.dirty || packageForm.get('license_plate_needed')?.touched || submitted)">
+            <div class="p-field-radiobutton">
+              <p-radioButton name="license_plate_needed" value="yes" formControlName="license_plate_needed"></p-radioButton>
+              <label>Yes</label>
+            </div>
+            <div class="p-field-radiobutton">
+              <p-radioButton name="license_plate_needed" value="no" formControlName="license_plate_needed"></p-radioButton>
+              <label>No</label>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="packageForm.get('license_plate_needed')?.invalid && (packageForm.get('license_plate_needed')?.dirty || packageForm.get('license_plate_needed')?.touched || submitted)">
+            <span *ngIf="packageForm.get('license_plate_needed')?.errors?.['required']">Please select license plate requirement</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Theme color <span class="required">*</span></label>
+          <div class="color-picker">
+            <div class="color-option theme-1" [class.selected]="packageForm.get('theme_color')?.value === 'theme-1'" (click)="packageForm.get('theme_color')?.setValue('theme-1')"  ></div>
+            <div class="color-option theme-2" [class.selected]="packageForm.get('theme_color')?.value === 'theme-2'" (click)="packageForm.get('theme_color')?.setValue('theme-2')" ></div>
+            <div class="color-option theme-3" [class.selected]="packageForm.get('theme_color')?.value === 'theme-3'" (click)="packageForm.get('theme_color')?.setValue('theme-3')" ></div>
+            <div class="color-option theme-4" [class.selected]="packageForm.get('theme_color')?.value === 'theme-4'" (click)="packageForm.get('theme_color')?.setValue('theme-4')" ></div>
+            <div class="color-option theme-5" [class.selected]="packageForm.get('theme_color')?.value === 'theme-5'" (click)="packageForm.get('theme_color')?.setValue('theme-5')" ></div>
+            <div class="color-option theme-6" [class.selected]="packageForm.get('theme_color')?.value === 'theme-6'" (click)="packageForm.get('theme_color')?.setValue('theme-6')" ></div>
+            <div class="color-option theme-7" [class.selected]="packageForm.get('theme_color')?.value === 'theme-7'" (click)="packageForm.get('theme_color')?.setValue('theme-7')" ></div>
+            <div class="color-option theme-8" [class.selected]="packageForm.get('theme_color')?.value === 'theme-8'" (click)="packageForm.get('theme_color')?.setValue('theme-8')" ></div>
+            <div class="color-option theme-9" [class.selected]="packageForm.get('theme_color')?.value === 'theme-9'" (click)="packageForm.get('theme_color')?.setValue('theme-9')" ></div>
+            <div class="color-option theme-10" [class.selected]="packageForm.get('theme_color')?.value === 'theme-10'" (click)="packageForm.get('theme_color')?.setValue('theme-10')" ></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-tertiary btn-medium" [ngClass]="{'disabled': !hasFormChanges}" (click)="clearForm()">Clear</button>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary btn-medium" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-medium" [ngClass]="{'disabled':!packageForm.valid}"[disabled]="!packageForm.valid">{{ packageData && !packageData.isDuplicate ? 'Save' : 'Save ' }}</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

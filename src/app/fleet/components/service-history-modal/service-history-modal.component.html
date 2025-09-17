@@ -1,0 +1,61 @@
+<div class="modal-overlay" *ngIf="showModal()" (click)="onClose()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Header Section -->
+    <div class="modal-header">
+      <div class="header-content">
+        <div class="header-text">
+          <h2 class="modal-title">Service History</h2>
+          <p class="modal-subtitle">See the complete service history for {{ modalData()?.fleetName }}.</p>
+        </div>
+        <button class="close-button" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M1 1L11 11M1 11L11 1" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Content Section -->
+    <div class="modal-content">
+      <div class="history-grid">
+        <!-- Date Column -->
+        <div class="history-column">
+          <h3 class="column-header">Date</h3>
+          <div class="column-content">
+            <div class="history-item" *ngFor="let entry of modalData()?.history">
+              <span class="item-text">{{ entry.date }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Column -->
+        <div class="history-column">
+          <h3 class="column-header">Service</h3>
+          <div class="column-content">
+            <div class="history-item" *ngFor="let entry of modalData()?.history">
+              <span class="item-text">{{ entry.service }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes Column -->
+        <div class="history-column notes-column">
+          <h3 class="column-header">Notes</h3>
+          <div class="column-content">
+            <div class="history-item" *ngFor="let entry of modalData()?.history">
+              <span class="item-text">{{ entry.notes }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="modal-footer">
+      <div class="footer-buttons">
+        <button class="btn btn-secondary" (click)="onClose()">Close</button>
+        <button class="btn btn-primary" (click)="onOkay()">Okay</button>
+      </div>
+    </div>
+  </div>
+</div>

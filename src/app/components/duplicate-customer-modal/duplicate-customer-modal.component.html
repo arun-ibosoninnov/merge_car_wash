@@ -1,0 +1,75 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onCancel()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 class="modal-title">Duplicate Customer Found</h2>
+        <button class="close-button" (click)="onCancel()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M9 3L3 9M3 3l6 6" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="modal-content">
+      <div class="description-section">
+        <p class="description-text">
+          Someone with similar details already exists. You can update the existing record or create a new one with a different name.
+        </p>
+        <p class="review-text">
+          Please review the existing customer below before proceeding.
+        </p>
+      </div>
+
+      <!-- Customer Card -->
+      <div class="customer-card" *ngIf="existingCustomer">
+        <div class="customer-info">
+          <div class="avatar">
+            {{ existingCustomer.initials }}
+          </div>
+          <div class="customer-details">
+            <h3 class="customer-name">{{ existingCustomer.name }}</h3>
+            <div class="contact-info">
+              <div class="contact-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M2.67 2.67h10.67c.73 0 1.33.6 1.33 1.33v8c0 .73-.6 1.33-1.33 1.33H2.67c-.73 0-1.33-.6-1.33-1.33V4c0-.73.6-1.33 1.33-1.33z" stroke="#717683" stroke-width="1.25" fill="none"/>
+                  <path d="M14.67 4L8 8.67 1.33 4" stroke="#717683" stroke-width="1.25" fill="none"/>
+                </svg>
+                <span class="contact-text">{{ existingCustomer.email }}</span>
+              </div>
+              <div class="separator"></div>
+              <div class="contact-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M14.67 11.28v2.05c0 .55-.21 1.07-.59 1.45-.38.38-.9.59-1.45.59-7.18 0-13-5.82-13-13 0-.55.21-1.07.59-1.45.38-.38.9-.59 1.45-.59h2.05c.31 0 .61.13.82.36l1.48 1.48c.22.22.34.52.34.83v1.5c0 .41-.16.8-.45 1.09l-.63.63c.95 1.7 2.38 3.13 4.08 4.08l.63-.63c.29-.29.68-.45 1.09-.45h1.5c.31 0 .61.12.83.34l1.48 1.48c.23.21.36.51.36.82z" stroke="#717683" stroke-width="1.25" fill="none"/>
+                </svg>
+                <span class="contact-text">{{ existingCustomer.contact }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <div class="button-group">
+        <button class="btn btn-tertiary" (click)="onCancel()">
+          Cancel
+        </button>
+      </div>
+      <div class="action-buttons">
+        <button class="btn btn-secondary" (click)="onUpdateExisting()">
+          Update Existing
+        </button>
+        <button class="btn btn-primary" 
+                (click)="onCreateNew()"
+                [disabled]="isCreatingCustomer">
+          <span *ngIf="isCreatingCustomer">Creating...</span>
+          <span *ngIf="!isCreatingCustomer">Create New</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div> 

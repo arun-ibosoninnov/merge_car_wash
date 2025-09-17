@@ -1,0 +1,321 @@
+<div class="order-details-overlay" *ngIf="isOpen" (click)="onClose()">
+  <div class="order-details-panel" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="panel-header">
+      <div class="header-content">
+        <h2 class="panel-title">Order Details</h2>
+        <button class="close-button" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1L11 11M1 11L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      
+             <!-- Order ID and Status -->
+      <div class="order-info" *ngIf="order">
+        <div class="order-id-label">ORDER ID</div>
+        <div class="order-id-row">
+          <span class="order-id-number">#{{ order.orderId }}</span>
+          <span class="status-badge" [ngClass]="getStatusClass(order.status)">
+            {{ order.status.label }}
+          </span>
+          
+          <!-- Three-dot menu -->
+          <div class="order-actions" *ngIf="canShowActions()">
+            <button class="action-button" (click)="toggleDropdown($event)" [class.active]="showDropdown">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="8" cy="3" r="1.5" fill="#555A63"/>
+                <circle cx="8" cy="8" r="1.5" fill="#555A63"/>
+                <circle cx="8" cy="13" r="1.5" fill="#555A63"/>
+              </svg>
+            </button>
+            
+            <!-- Dropdown Menu -->
+            <div class="dropdown-menu" *ngIf="showDropdown" (click)="$event.stopPropagation()">
+              <div class="dropdown-item" [class.disabled]="!canCancelOrder()" (click)="canCancelOrder() ? onCancelOrder() : null">
+                <div class="dropdown-content">
+                  <span class="dropdown-text">Cancel Order</span>
+                  <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1.75 1.75L12.25 12.25" stroke="#DA1E28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12.25 1.75L1.75 12.25" stroke="#DA1E28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs (match customer-tab-view style) -->
+    <div class="odm-tab-view">
+      <div class="tab-arrow tab-arrow-left" (click)="scrollTabs('left')" [class.hidden]="!canScrollLeft">
+        <img src="assets/images/sidebar/chevron-left.svg" alt="Previous tabs" class="arrow-icon arrow-icon-left">
+      </div>
+      <div class="tab-arrow tab-arrow-right" (click)="scrollTabs('right')" [class.hidden]="!canScrollRight">
+        <img src="assets/images/customer/chevron-right.svg" alt="Next tabs" class="arrow-icon arrow-icon-right">
+      </div>
+      <div class="tab-navigation">
+        <div class="tab-list-container" #orderTabListContainer (scroll)="onTabScroll()">
+          <div class="tab-list">
+            <div *ngFor="let tab of tabs" class="tab-item" [class.active]="activeTab === tab.id" (click)="setActiveTab(tab.id)">
+              <div class="tab-content">
+                <img class="tab-icon" [src]="'assets/images/' + tab.icon + '.png'" [alt]="tab.label">
+                <span class="tab-label">{{ tab.label }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="panel-content">
+      <!-- Order Summary Tab -->
+      <div *ngIf="activeTab === 'order-summary' && order" class="content-area">
+        <h3 class="content-title">Order Summary</h3>
+        
+        <div class="summary-card">
+          <!-- Package Header -->
+          <div class="package-header-section">
+            <div class="package-title-row">
+              <span class="package-name">{{ order.washType }}</span>
+              <span class="package-price">{{ formatPrice() }}</span>
+            </div>
+            <div class="order-id-small">Order ID #{{ order.orderId }}</div>
+          </div>
+          
+          <div class="divider"></div>
+          
+          <!-- Purchase Info Grid -->
+          <div class="purchase-info-grid">
+            <!-- First Row -->
+            <div class="info-row-container">
+              <div class="info-column">
+                <span class="info-label">DATE OF PURCHASE</span>
+                <span class="info-value">{{ formatDate(order.dateTime) }}</span>
+              </div>
+              <div class="info-column">
+                <span class="info-label">SOURCE</span>
+                <span class="info-value">{{ order.source || 'Way.com' }}</span>
+              </div>
+            </div>
+            
+            <!-- Second Row -->
+            <div class="info-row-container">
+              <div class="info-column">
+                <span class="info-label">TRANSACTION TYPE</span>
+                <span class="info-value">{{ getTransactionType() }}</span>
+              </div>
+              <div class="info-column" *ngIf="isMembershipTransaction()">
+                <span class="info-label">WASH COUNT / LIMIT</span>
+                <span class="info-value">{{ order.washCount || 'Unlimited (2 redeemed)' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Info Tab -->
+      <div *ngIf="activeTab === 'customer-info' && order" class="content-area">
+        <h3 class="content-title">Customer Info</h3>
+        
+        <div class="customer-info-card">
+          <div class="customer-info-content">
+            <h4 class="customer-name">{{ order.customerName }}</h4>
+            <div class="customer-details">
+              <div class="customer-detail-group">
+                <span class="detail-label">PHONE NUMBER</span>
+                <span class="detail-value">{{ order.phone }}</span>
+              </div>
+              <div class="customer-detail-group">
+                <span class="detail-label">EMAIL</span>
+                <span class="detail-value">{{ order.email }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vehicle Details Tab -->
+      <div *ngIf="activeTab === 'vehicle-details' && order" class="content-area">
+        <ng-container *ngIf="familyPlanVehicles.length > 0; else regularVehicleDetails">
+          <!-- Header outside white background -->
+          <div class="family-plan-header">
+            <h3 class="content-title">Choose Vehicle</h3>
+            <button class="add-vehicle-btn" (click)="onAddVehicle()">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 3.33334V12.6667" stroke="#1366FB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.33334 8H12.6667" stroke="#1366FB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Add Vehicle
+            </button>
+          </div>
+
+          <!-- White background container -->
+          <div class="family-plan-content">
+            <div class="family-vehicles-list">
+              <app-vehicle-card
+                *ngFor="let v of familyPlanVehicles"
+                [vehicle]="{ id: v.id, name: getVehicleDisplayName(v), licensePlate: v.license_plate, vin: v.vin, isFamilyPlanVehicle: true }"
+                [isparentvehiclecrad]="true"
+                [selectable]="true"
+                [selected]="selectedVehicleId === v.id"
+                [selectionType]="'radio'"
+                [selectionName]="'familyVehicle'"
+                [showFamilyPlanStatus]="false"
+                (selectionChange)="selectVehicle(v.id)"
+                (editVehicle)="onEditFamilyVehicle(v)"
+                (deleteVehicle)="onDeleteFamilyVehicle(v)"
+              ></app-vehicle-card>
+            </div>
+
+            <div class="family-plan-footer">
+              <button type="button" class="btn-cancel" (click)="onCancelFamilyPlan()">Cancel</button>
+              <div class="footer-right">
+                <button type="button" class="btn-back" (click)="onBackFamilyPlan()">Back</button>
+                <button type="button" class="btn-select" [disabled]="!selectedVehicleId" (click)="onSelectVehicle()">Select Vehicle</button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Regular Vehicle Details -->
+        <ng-template #regularVehicleDetails>
+          <h3 class="content-title">Vehicle Details</h3>
+          
+          <!-- Edit Mode -->
+          <div *ngIf="isVehicleEditMode; else vehicleReadOnly" class="vehicle-details-card">
+            <div class="vehicle-details-content">
+              <!-- Form -->
+              <form class="vehicle-edit-form" (ngSubmit)="onSaveVehicleEdit()">
+                <!-- Row: State + License Plate (with fetch) -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label required">State</label>
+                    <div class="form-input-with-icon">
+                      <select class="form-input select" [(ngModel)]="vehicleForm.state" name="state">
+                        <option value="" disabled>Select state</option>
+                        <option *ngFor="let s of states" [ngValue]="s">{{ s }}</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label required">License Plate</label>
+                    <div class="form-input-with-icon">
+                      <input class="form-input" type="text" [(ngModel)]="vehicleForm.licensePlate" name="licensePlate" placeholder="ABC-12345" />
+                      <button type="button" class="mini-btn dark" (click)="onFetchVehicleDetails()" title="Fetch">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M3 7H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                          <path d="M8 4L11 7L8 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Fetch result note -->
+                <div class="fetch-result" *ngIf="vehicleFetchSuccess">
+                  <span class="success-icon"></span>
+                  <span>Details fetched</span>
+                </div>
+
+                <!-- Vehicle full-width (disabled look) -->
+                <div class="form-row single">
+                  <div class="form-group full">
+                    <label class="form-label">Vehicle</label>
+                    <input class="form-input readonly" type="text" [(ngModel)]="vehicleForm.vehicle" name="vehicle" placeholder="Vehicle" readonly />
+                  </div>
+                </div>
+
+                <!-- Row: Year + Make (disabled look) -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Year</label>
+                    <input class="form-input readonly" type="text" [(ngModel)]="vehicleForm.year" name="year" placeholder="Year" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Make</label>
+                    <input class="form-input readonly" type="text" [(ngModel)]="vehicleForm.make" name="make" placeholder="Make" readonly />
+                  </div>
+                </div>
+
+                <!-- Model full-width (disabled look) -->
+                <div class="form-row single">
+                  <div class="form-group full">
+                    <label class="form-label">Model</label>
+                    <input class="form-input readonly" type="text" [(ngModel)]="vehicleForm.model" name="model" placeholder="Model" readonly />
+                  </div>
+                </div>
+
+                <!-- Footer actions -->
+                <div class="vehicle-edit-footer between">
+                  <button type="button" class="link-cancel" (click)="onCancelVehicleEdit()">Cancel</button>
+                  <button type="submit" class="btn btn-primary" [disabled]="isSaveDisabled">Save</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Read-only Mode using reusable vehicle card -->
+          <ng-template #vehicleReadOnly>
+            <div class="vehicle-details-card">
+              <app-vehicle-card
+                *ngIf="vehicleCardData as v"
+                [vehicle]="v"
+                (editVehicle)="onVehicleEdit()"
+                (deleteVehicle)="onVehicleDelete()">
+              </app-vehicle-card>
+            </div>
+          </ng-template>
+        </ng-template>
+      </div>
+
+      <!-- Payment Tab -->
+      <div *ngIf="activeTab === 'payment' && order" class="content-area">
+        <div class="payment-section">
+          <!-- Payment Info -->
+          <h3 class="content-title">Payment Info</h3>
+          <app-payment-info-card
+            [brandIcon]="'assets/images/master_card.png'"
+            [cardMask]="'XXX-3324'"
+            [dateTime]="order.dateTime"
+            [transactionId]="'#2536125712'"
+            [billingAddress]="'Sanger, Sanger, California, 93657'"
+            [contact]="order.email + ', ' + order.phone">
+          </app-payment-info-card>
+
+          <!-- Transaction History -->
+          <h3 class="content-title transaction-history-heading">Transaction History</h3>
+          <div class="transaction-history-card">
+            <div class="next-billing-banner" *ngIf="isMembershipTransaction()">
+              <div class="left">NEXT BILLING</div>
+              <div class="right">$162.00</div>
+              <div class="below">On June 12, 2025</div>
+            </div>
+
+            <ng-container *ngFor="let th of transactionHistories">
+              <app-payment-transaction-card
+                [date]="formatDate(th.payment_date)"
+                [items]="getTransactionItems(th)"
+                [totalAmount]="formatAmountCents(th.amount)"
+                [transactionData]="th"
+                (downloadInvoice)="onDownloadInvoice($event)">
+              </app-payment-transaction-card>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+<!-- Cancel Order Modal -->
+<app-cancel-order-modal
+  [order]="order"
+  [isOpen]="showCancelOrderModal"
+  (close)="closeCancelOrderModal()"
+  (confirm)="onCancelOrderConfirm($event)"
+></app-cancel-order-modal>

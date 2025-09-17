@@ -1,0 +1,278 @@
+@import 'styles';
+
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  // background-color: #f7f8fc;
+  padding: 80px 60px;
+  @media (max-width: 1369px) {
+    padding: 40px 20px;
+  }
+  @media (max-width: 768px) {
+    padding: 0px;
+  }
+  
+}
+
+.switch-account-container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+
+  @media (max-width: 1369px) {
+    gap: 5px;
+  }
+  @media (max-width: 768px) {
+    width: 100%;
+    margin-top: 70px;
+  }
+}
+
+.welcome-header h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: $text-primary;
+  text-align: center;
+  margin: 0;
+}
+
+.accounts-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.more-list{
+  overflow: auto;
+  height: 350px;
+  padding-right: 10px;
+}
+
+.account-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid $surface-tertiary;
+  border-radius: 12px;
+  background-color: $surface-primary;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.account-card.active,
+.account-card:hover {
+  background-color: #FAFAFA;
+}
+
+.account-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.account-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.account-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: $text-primary;
+  line-height: 1.4;
+}
+
+.account-email {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: $text-secondary;
+  line-height: 1.5;
+}
+
+.chevron-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.user-icon-container {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: $surface-oxford-blue-secondary;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.remove-account-link {
+ 
+  margin-top: -32px;
+
+    a{
+      text-decoration: underline!important;
+    }
+}
+
+.remove-account-link a {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-primary;
+    text-decoration: none;
+}
+
+.privacy-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: $surface-oxford-blue-primary;
+  border: 1px solid $surface-secondary;
+  border-radius: 10px;
+  width: 100%;
+  // margin-top: 2rem;
+}
+
+.lock-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.privacy-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.privacy-text p {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.privacy-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: $text-primary;
+  line-height: 1.4;
+}
+
+.privacy-text p:last-child {
+  font-size: 12px;
+  color: $text-secondary;
+  line-height: 1.5;
+}
+
+.login-form-container {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.selected-user-card {
+  display: flex;
+  // justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid $surface-tertiary;
+  border-radius: 12px;
+  background-color: $surface-primary;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  margin-bottom: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.password-input-container {
+  position: relative;
+  width: 100%;
+
+  input {
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+
+    &.error {
+      border-color: $text-negative-additional-red;
+    }
+  }
+
+  .password-toggle-icon {
+    position: absolute;
+    top: 49px;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+}
+
+.login-button {
+  padding: 0.75rem;
+  border-radius: 4px;
+  background-color: $text-negative-additional-blue;
+  color: $surface-primary;
+  border: none;
+  cursor: pointer;
+
+  &:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+.forgot-password-link {
+  // margin-top: 1rem;
+  text-align: right;
+
+  a {
+   
+    
+  }
+}
+.forgot-login-link{
+  text-align: center;
+  margin-top: 10px;
+  a{
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-primary;
+    text-decoration: none;
+  }
+}
+.error-message2{
+  font-size: 12px;
+  color: $text-negative-additional-red;
+  // margin-top: -1px;
+
+}

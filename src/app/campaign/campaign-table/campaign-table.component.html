@@ -1,0 +1,458 @@
+<div class="campaign-table-container">
+  <ng-container *ngIf="!loading; else campaignTableSkeleton">
+    <p-table [value]="campaigns" #dt [rows]="rows" [paginator]="false" responsiveLayout="scroll"
+             [globalFilterFields]="['campaign_name', 'campaign_type', 'status']" [customSort]="true" (sortFunction)="customSort($event)">
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="min-width: 250px;" pSortableColumn="campaign_name">
+            Name 
+            <img [src]="getSortIcon('campaign_name')" alt="sort" class="sort-icon" />
+            <p-sortIcon field="campaign_name" style="display: none;"></p-sortIcon>
+          </th>
+          <th style="min-width: 140px;">
+            Status 
+            <img class="filter-icon" 
+                 [class.filter-active]="hasStatusFilterValues" 
+                 [src]="hasStatusFilterValues ? 'assets/images/table/tabler_filter2.svg' : 'assets/images/package/tabler_filter.svg'" 
+                 alt="filter" 
+                 (click)="toggleStatusFilter($event)" />
+          </th>
+          <th style="min-width: 170px;">
+            Location 
+            <img class="filter-icon" 
+                 [class.filter-active]="hasLocationFilterValues" 
+                 [src]="hasLocationFilterValues ? 'assets/images/table/tabler_filter2.svg' : 'assets/images/package/tabler_filter.svg'" 
+                 alt="filter" 
+                 (click)="toggleLocationFilter($event)" />
+          </th>
+          <th style="min-width: 170px;">User Segment</th>
+          <th style="min-width: 160px;">Promo Code</th>
+          <th style="min-width: 150px;">Start Date</th>
+          <th style="min-width: 190px;">
+            Platforms 
+            <img class="filter-icon" 
+                 [class.filter-active]="hasTypeFilterValues" 
+                 [src]="hasTypeFilterValues ? 'assets/images/table/tabler_filter2.svg' : 'assets/images/package/tabler_filter.svg'" 
+                 alt="filter" 
+                 (click)="toggleTypeFilter($event)" />
+          </th>
+          <th style="min-width: 230px;">Performance</th>
+          <th style="min-width: 280px;">Goals</th>
+          <th style="min-width: 228px;">Actions</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-campaign>
+        <tr>
+          <td>
+            <div class="campaign-name-cell">
+              <span class="campaign-name p3 text-semibold clickable" (click)="onViewCampaignDetails(campaign)">{{ campaign.campaign_name }}</span>
+              <span class="created-date p7">Created on {{ campaign.created_at | date: 'd MMMM, y' }}</span>
+            </div>
+          </td>
+          <td>
+            <span [ngClass]="{
+              'status-active': campaign.status === 'active',
+              'status-scheduled': campaign.status === 'scheduled',
+              'status-stopped': campaign.status === 'stopped',
+              'status-completed': campaign.status === 'completed',
+              'status-draft': campaign.status === 'draft',
+              'status-archived': campaign.status === 'archived',
+              'status-paused': campaign.status === 'paused'
+            }">
+              {{ getStatusDisplay(campaign.status) }}
+            </span>
+          </td>
+          <td>
+            <div class="location-cell p5 text-underline" 
+                 [pTooltip]="getLocationTooltipText(campaign)" 
+                 tooltipPosition="bottom"
+                 [tooltipEvent]="isTouch ? 'focus' : 'hover'"
+                 tabindex="0"
+                 styleClass="custom-tooltip"
+                 [tooltipOptions]="{tooltipStyleClass: 'custom-tooltip', escape: false, appendTo: 'body'}">
+              {{ campaign.location }}
+            </div>
+          </td>
+          <td>
+            <div class="user-segment-cell p5">
+              {{ campaign.user_segment }}
+            </div>
+          </td>
+          <td>
+            <div class="promo-code-cell p5">
+              {{ campaign.promo_code }}
+            </div>
+          </td>
+          <td>
+            <div class="start-date-cell p5">
+              {{ campaign.start_date }}
+            </div>
+          </td>
+          <td>
+            <div class="platforms-cell">
+              <span *ngFor="let platform of campaign.platforms" 
+                    class="platform-tag">
+                {{ platform }}
+              </span>
+            </div>
+          </td>
+          <td>
+            <div class="performance-cell">
+              <div class="performance-item" *ngIf="campaign.performance.impressions !== '-'">
+                <svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.83333 4.5C4.83333 4.80942 4.95625 5.10617 5.17504 5.32496C5.39383 5.54375 5.69058 5.66667 6 5.66667C6.30942 5.66667 6.60617 5.54375 6.82496 5.32496C7.04375 5.10617 7.16667 4.80942 7.16667 4.5C7.16667 4.19058 7.04375 3.89383 6.82496 3.67504C6.60617 3.45625 6.30942 3.33333 6 3.33333C5.69058 3.33333 5.39383 3.45625 5.17504 3.67504C4.95625 3.89383 4.83333 4.19058 4.83333 4.5Z" stroke="#555963" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11.25 4.5C9.85 6.83333 8.1 8 6 8C3.9 8 2.15 6.83333 0.75 4.5C2.15 2.16667 3.9 1 6 1C8.1 1 9.85 2.16667 11.25 4.5Z" stroke="#555963" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                <span class="p5">{{ campaign.performance.impressions }}</span>
+              </div>
+              <div class="performance-item" *ngIf="campaign.performance.clicks !== '-'">
+                <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.41667 6.5C5.41667 6.65471 5.47812 6.80308 5.58752 6.91248C5.69692 7.02187 5.84529 7.08333 6 7.08333C6.15471 7.08333 6.30308 7.02187 6.41248 6.91248C6.52187 6.80308 6.58333 6.65471 6.58333 6.5C6.58333 6.34529 6.52187 6.19692 6.41248 6.08752C6.30308 5.97812 6.15471 5.91667 6 5.91667C5.84529 5.91667 5.69692 5.97812 5.58752 6.08752C5.47812 6.19692 5.41667 6.34529 5.41667 6.5Z" stroke="#555963" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3.08333 6.5C3.08333 7.27355 3.39062 8.01541 3.93761 8.56239C4.48459 9.10938 5.22645 9.41667 6 9.41667C6.77355 9.41667 7.51541 9.10938 8.06239 8.56239C8.60938 8.01541 8.91667 7.27355 8.91667 6.5C8.91667 5.72645 8.60938 4.98459 8.06239 4.43761C7.51541 3.89062 6.77355 3.58333 6 3.58333C5.22645 3.58333 4.48459 3.89062 3.93761 4.43761C3.39062 4.98459 3.08333 5.72645 3.08333 6.5Z" stroke="#555963" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M0.75 6.5C0.75 7.18944 0.885795 7.87213 1.14963 8.50909C1.41347 9.14605 1.80018 9.7248 2.28769 10.2123C2.7752 10.6998 3.35395 11.0865 3.99091 11.3504C4.62787 11.6142 5.31056 11.75 6 11.75C6.68944 11.75 7.37213 11.6142 8.00909 11.3504C8.64605 11.0865 9.2248 10.6998 9.71231 10.2123C10.1998 9.7248 10.5865 9.14605 10.8504 8.50909C11.1142 7.87213 11.25 7.18944 11.25 6.5C11.25 5.81056 11.1142 5.12787 10.8504 4.49091C10.5865 3.85395 10.1998 3.2752 9.71231 2.78769C9.2248 2.30018 8.64605 1.91347 8.00909 1.64963C7.37213 1.3858 6.68944 1.25 6 1.25C5.31056 1.25 4.62787 1.3858 3.99091 1.64963C3.35395 1.91347 2.7752 2.30018 2.28769 2.78769C1.80018 3.2752 1.41347 3.85395 1.14963 4.49091C0.885795 5.12787 0.75 5.81056 0.75 6.5Z" stroke="#555963" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                <span class="p5">{{ campaign.performance.clicks }}</span>
+              </div>
+              <div class="performance-item" *ngIf="campaign.performance.conversions !== '-'">
+                <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.25 6.5L5.41667 7.66667L7.75 5.33333M0.75 6.5C0.75 7.18944 0.885795 7.87213 1.14963 8.50909C1.41347 9.14605 1.80018 9.7248 2.28769 10.2123C2.7752 10.6998 3.35395 11.0865 3.99091 11.3504C4.62787 11.6142 5.31056 11.75 6 11.75C6.68944 11.75 7.37213 11.6142 8.00909 11.3504C8.64605 11.0865 9.2248 10.6998 9.71231 10.2123C10.1998 9.7248 10.5865 9.14605 10.8504 8.50909C11.1142 7.87213 11.25 7.18944 11.25 6.5C11.25 5.81056 11.1142 5.12787 10.8504 4.49091C10.5865 3.85395 10.1998 3.2752 9.71231 2.78769C9.2248 2.30018 8.64605 1.91347 8.00909 1.64963C7.37213 1.3858 6.68944 1.25 6 1.25C5.31056 1.25 4.62787 1.3858 3.99091 1.64963C3.35395 1.91347 2.7752 2.30018 2.28769 2.78769C1.80018 3.2752 1.41347 3.85395 1.14963 4.49091C0.885795 5.12787 0.75 5.81056 0.75 6.5Z" stroke="#555963" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                <span class="p5">{{ campaign.performance.conversions }}</span>
+              </div>
+              <div class="performance-item" *ngIf="campaign.performance.revenue !== '-'">
+                <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7.63333 4.75C7.52766 4.56669 7.37413 4.41558 7.18917 4.31282C7.00422 4.21007 6.7948 4.15955 6.58333 4.16667H5.41667C5.10725 4.16667 4.8105 4.28958 4.59171 4.50838C4.37292 4.72717 4.25 5.02391 4.25 5.33333C4.25 5.64275 4.37292 5.9395 4.59171 6.15829C4.8105 6.37708 5.10725 6.5 5.41667 6.5H6.58333C6.89275 6.5 7.1895 6.62292 7.40829 6.84171C7.62708 7.0605 7.75 7.35725 7.75 7.66667C7.75 7.97609 7.62708 8.27283 7.40829 8.49162C7.1895 8.71042 6.89275 8.83333 6.58333 8.83333H5.41667C5.2052 8.84045 4.99578 8.78993 4.81083 8.68718C4.62587 8.58442 4.47234 8.43331 4.36667 8.25M6 3.58333V9.41667M0.75 6.5C0.75 7.18944 0.885795 7.87213 1.14963 8.50909C1.41347 9.14605 1.80018 9.7248 2.28769 10.2123C2.7752 10.6998 3.35395 11.0865 3.99091 11.3504C4.62787 11.6142 5.31056 11.75 6 11.75C6.68944 11.75 7.37213 11.6142 8.00909 11.3504C8.64605 11.0865 9.2248 10.6998 9.71231 10.2123C10.1998 9.7248 10.5865 9.14605 10.8504 8.50909C11.1142 7.87213 11.25 7.18944 11.25 6.5C11.25 5.81056 11.1142 5.12787 10.8504 4.49091C10.5865 3.85395 10.1998 3.2752 9.71231 2.78769C9.2248 2.30018 8.64605 1.91347 8.00909 1.64963C7.37213 1.3858 6.68944 1.25 6 1.25C5.31056 1.25 4.62787 1.3858 3.99091 1.64963C3.35395 1.91347 2.7752 2.30018 2.28769 2.78769C1.80018 3.2752 1.41347 3.85395 1.14963 4.49091C0.885795 5.12787 0.75 5.81056 0.75 6.5Z" stroke="#555963" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                <span class="p5">{{ campaign.performance.revenue }}</span>
+              </div>
+              <div class="performance-item" *ngIf="campaign.performance.impressions === '-'">
+                <span class="p5">-</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="goals-cell">
+              <div class="goal-item" *ngIf="campaign.goals.car_wash_booked !== '-'">
+                <span class="p5">{{ campaign.goals.car_wash_booked }}</span>
+              </div>
+              <div class="goal-item" *ngIf="campaign.goals.subscription_purchased !== '-'">
+                <span class="p5">{{ campaign.goals.subscription_purchased }}</span>
+              </div>
+              <div class="goal-item" *ngIf="campaign.goals.offer_used !== '-'">
+                <span class="p5">{{ campaign.goals.offer_used }}</span>
+              </div>
+              <div class="goal-item" *ngIf="campaign.goals.more_goals !== '-'">
+                <span class="p5 text-underline" 
+                      [pTooltip]="getMoreGoalsTooltipText(campaign)" 
+                      tooltipPosition="bottom"
+                      [tooltipEvent]="isTouch ? 'focus' : 'hover'"
+                      tabindex="0"
+                      styleClass="custom-tooltip"
+                      [tooltipOptions]="{tooltipStyleClass: 'custom-tooltip', escape: false, appendTo: 'body'}">{{ campaign.goals.more_goals }}</span>
+              </div>
+              <div class="goal-item" *ngIf="campaign.goals.car_wash_booked === '-'">
+                <span class="p5">-</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button type="button" 
+                      class="action-btn pause-btn"
+                      [disabled]="campaign.status === 'completed' || campaign.status === 'archived'"
+                      (click)="onPauseCampaign(campaign)">
+                      <svg width="10" height="11" viewBox="0 0 10 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1.50004C1 1.32323 1.07024 1.15366 1.19526 1.02864C1.32029 0.903612 1.48986 0.833374 1.66667 0.833374H3C3.17681 0.833374 3.34638 0.903612 3.4714 1.02864C3.59643 1.15366 3.66667 1.32323 3.66667 1.50004V9.50004C3.66667 9.67685 3.59643 9.84642 3.4714 9.97145C3.34638 10.0965 3.17681 10.1667 3 10.1667H1.66667C1.48986 10.1667 1.32029 10.0965 1.19526 9.97145C1.07024 9.84642 1 9.67685 1 9.50004V1.50004Z" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6.33333 1.50004C6.33333 1.32323 6.40357 1.15366 6.5286 1.02864C6.65362 0.903612 6.82319 0.833374 7 0.833374H8.33333C8.51014 0.833374 8.67971 0.903612 8.80474 1.02864C8.92976 1.15366 9 1.32323 9 1.50004V9.50004C9 9.67685 8.92976 9.84642 8.80474 9.97145C8.67971 10.0965 8.51014 10.1667 8.33333 10.1667H7C6.82319 10.1667 6.65362 10.0965 6.5286 9.97145C6.40357 9.84642 6.33333 9.67685 6.33333 9.50004V1.50004Z" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        
+              </button>
+              <button type="button" 
+                      class="action-btn stop-btn"
+                      [disabled]="campaign.status === 'completed' || campaign.status === 'archived'"
+                      (click)="onStopCampaign(campaign)">
+                      <svg width="12" height="11" viewBox="0 0 12 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1.33203 2.16671C1.33203 1.81309 1.47251 1.47395 1.72256 1.2239C1.9726 0.97385 2.31174 0.833374 2.66536 0.833374H9.33203C9.68565 0.833374 10.0248 0.97385 10.2748 1.2239C10.5249 1.47395 10.6654 1.81309 10.6654 2.16671V8.83337C10.6654 9.187 10.5249 9.52613 10.2748 9.77618C10.0248 10.0262 9.68565 10.1667 9.33203 10.1667H2.66536C2.31174 10.1667 1.9726 10.0262 1.72256 9.77618C1.47251 9.52613 1.33203 9.187 1.33203 8.83337V2.16671Z" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        
+              </button>
+              <button type="button" 
+                      class="action-btn mark-complete-btn"
+                      [disabled]="campaign.status === 'completed' || campaign.status === 'archived'"
+                      (click)="onMarkComplete(campaign)">
+                      <svg width="10" height="11" viewBox="0 0 10 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 9.5V7.5M3.66667 9.5V5.5M6.33333 9.5V3.5M9 9.5V1.5" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        
+              </button>
+              <button type="button" 
+                      class="action-btn menu-btn"
+                      (click)="showActionMenu($event, campaign)">
+                      <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7.33203 8.50008C7.33203 8.67689 7.40227 8.84646 7.52729 8.97149C7.65232 9.09651 7.82189 9.16675 7.9987 9.16675C8.17551 9.16675 8.34508 9.09651 8.4701 8.97149C8.59513 8.84646 8.66536 8.67689 8.66536 8.50008C8.66536 8.32327 8.59513 8.1537 8.4701 8.02868C8.34508 7.90365 8.17551 7.83341 7.9987 7.83341C7.82189 7.83341 7.65232 7.90365 7.52729 8.02868C7.40227 8.1537 7.33203 8.32327 7.33203 8.50008Z" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7.33203 13.1667C7.33203 13.3436 7.40227 13.5131 7.52729 13.6382C7.65232 13.7632 7.82189 13.8334 7.9987 13.8334C8.17551 13.8334 8.34508 13.7632 8.4701 13.6382C8.59513 13.5131 8.66536 13.3436 8.66536 13.1667C8.66536 12.9899 8.59513 12.8204 8.4701 12.6953C8.34508 12.5703 8.17551 12.5001 7.9987 12.5001C7.82189 12.5001 7.65232 12.5703 7.52729 12.6953C7.40227 12.8204 7.33203 12.9899 7.33203 13.1667Z" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7.33203 3.83341C7.33203 4.01023 7.40227 4.17979 7.52729 4.30482C7.65232 4.42984 7.82189 4.50008 7.9987 4.50008C8.17551 4.50008 8.34508 4.42984 8.4701 4.30482C8.59513 4.17979 8.66536 4.01023 8.66536 3.83341C8.66536 3.6566 8.59513 3.48703 8.4701 3.36201C8.34508 3.23699 8.17551 3.16675 7.9987 3.16675C7.82189 3.16675 7.65232 3.23699 7.52729 3.36201C7.40227 3.48703 7.33203 3.6566 7.33203 3.83341Z" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="paginatorleft">
+      </ng-template>
+      <ng-template pTemplate="paginatorright">
+      </ng-template>
+    </p-table>
+  </ng-container>
+
+ 
+</div>
+ <!-- Pagination -->
+ <div class="pagination-container" *ngIf="campaigns.length > 0">
+  <!-- Left: Navigation Controls -->
+  <div class="pagination-navigation">
+    <p-paginator 
+      [rows]="rowsPerPage"
+      [totalRecords]="totalRecords"
+      [first]="currentPage * rowsPerPage"
+      [showCurrentPageReport]="false"
+      [showFirstLastIcon]="true"
+      [showPageLinks]="false"
+      [showJumpToPageDropdown]="false"
+      [showJumpToPageInput]="false"
+      (onPageChange)="onPageChange($event)">
+    </p-paginator>
+  </div>
+
+  <!-- Center: Items per page dropdown -->
+  <div class="pagination-center">
+    <div class="items-per-page">
+      <span class="items-per-page-label">Items per page</span>
+      <p-dropdown 
+        [options]="rowsPerPageOptions" 
+        [(ngModel)]="rowsPerPage"
+        optionLabel="label" 
+        optionValue="value"
+        [style]="{'width': '80px'}"
+        appendTo="body"
+        (onChange)="onRowsPerPageChange($event)">
+      </p-dropdown>
+    </div>
+  </div>
+
+  <!-- Right: Current page report -->
+  <div class="pagination-info">
+    <span class="current-page-report">
+      Items {{(currentPage * rowsPerPage) + 1}} - {{getEndItem()}} of {{totalRecords}}
+    </span>
+  </div>
+</div>
+<!-- Campaign Action Menu -->
+<p-overlayPanel #actionMenuPanel [style]="{width: '155px'}" styleClass="action-menu-panel">
+  <ng-template pTemplate>
+    <div class="action-menu-content">
+      <div class="action-menu-item" (click)="onViewCampaign(); actionMenuPanel.hide()">
+        <span>View</span>
+        <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.16797 0.75V3.08333C6.16797 3.23804 6.22943 3.38642 6.33882 3.49581C6.44822 3.60521 6.59659 3.66667 6.7513 3.66667H9.08464M6.16797 0.75H2.08464C1.77522 0.75 1.47847 0.872916 1.25968 1.09171C1.04089 1.3105 0.917969 1.60725 0.917969 1.91667V10.0833C0.917969 10.3928 1.04089 10.6895 1.25968 10.9083C1.47847 11.1271 1.77522 11.25 2.08464 11.25H7.91797C8.22739 11.25 8.52413 11.1271 8.74293 10.9083C8.96172 10.6895 9.08464 10.3928 9.08464 10.0833V3.66667M6.16797 0.75L9.08464 3.66667M3.2513 8.91667H6.7513M3.2513 6.58333H6.7513" stroke="#555963" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            
+      </div>
+      <div class="action-menu-item" (click)="onDuplicateCampaign(); actionMenuPanel.hide()">
+        <span>Duplicate</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.33203 3.66659V2.49992C8.33203 2.1905 8.20912 1.89375 7.99032 1.67496C7.77153 1.45617 7.47478 1.33325 7.16536 1.33325H2.4987C2.18928 1.33325 1.89253 1.45617 1.67374 1.67496C1.45495 1.89375 1.33203 2.1905 1.33203 2.49992V7.16659C1.33203 7.476 1.45495 7.77275 1.67374 7.99154C1.89253 8.21034 2.18928 8.33325 2.4987 8.33325H3.66536M3.66536 4.83325C3.66536 4.52383 3.78828 4.22709 4.00707 4.00829C4.22587 3.7895 4.52261 3.66659 4.83203 3.66659H9.4987C9.80812 3.66659 10.1049 3.7895 10.3237 4.00829C10.5424 4.22709 10.6654 4.52383 10.6654 4.83325V9.49992C10.6654 9.80934 10.5424 10.1061 10.3237 10.3249C10.1049 10.5437 9.80812 10.6666 9.4987 10.6666H4.83203C4.52261 10.6666 4.22587 10.5437 4.00707 10.3249C3.78828 10.1061 3.66536 9.80934 3.66536 9.49992V4.83325Z" stroke="#555963" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            
+      </div>
+      <div class="action-menu-item" (click)="onEditCampaign(); actionMenuPanel.hide()">
+        <span>Edit</span>
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.8737 1.79168L9.20703 4.12502M1.33203 9.66668H3.66536L9.79037 3.54168C10.0998 3.23226 10.2736 2.8126 10.2736 2.37501C10.2736 1.93743 10.0998 1.51777 9.79037 1.20835C9.48095 0.898928 9.06128 0.725098 8.6237 0.725098C8.18611 0.725098 7.76645 0.898928 7.45703 1.20835L1.33203 7.33335V9.66668Z" stroke="#555963" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            
+      </div>
+      <div class="action-menu-item archive-item" (click)="onArchiveCampaign(); actionMenuPanel.hide()">
+        <span>Archive</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.0833 3.66659C10.3928 3.66659 10.6895 3.54367 10.9083 3.32488C11.1271 3.10608 11.25 2.80934 11.25 2.49992C11.25 2.1905 11.1271 1.89375 10.9083 1.67496C10.6895 1.45617 10.3928 1.33325 10.0833 1.33325H1.91667C1.60725 1.33325 1.3105 1.45617 1.09171 1.67496C0.872916 1.89375 0.75 2.1905 0.75 2.49992C0.75 2.80934 0.872916 3.10608 1.09171 3.32488C1.3105 3.54367 1.60725 3.66659 1.91667 3.66659M10.0833 3.66659H1.91667M10.0833 3.66659V9.49992C10.0833 9.80934 9.96042 10.1061 9.74162 10.3249C9.52283 10.5437 9.22609 10.6666 8.91667 10.6666H3.08333C2.77391 10.6666 2.47717 10.5437 2.25838 10.3249C2.03958 10.1061 1.91667 9.80934 1.91667 9.49992V3.66659M4.83333 5.99992H7.16667" stroke="#DA1E28" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            
+      </div>
+    </div>
+  </ng-template>
+</p-overlayPanel>
+
+
+<!-- Type Filter Panel -->
+<p-overlayPanel #typeFilterPanel [style]="{width: '250px'}" styleClass="type-filter-panel" (onHide)="isTypeFilterOpen = false">
+  <ng-template pTemplate>
+    <div class="type-filter-content">
+      
+      <div class="filter-options">
+        <div *ngFor="let option of typeOptions" class="p-field-checkbox">
+          <p-checkbox [value]="option.value" [(ngModel)]="selectedTypes" [inputId]="option.value"></p-checkbox>
+          <label [for]="option.value" class="p5">{{option.label}}</label>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button type="button" label="Clear" style="padding-left: 0px;" 
+        class="btn btn-tertiary" 
+        [disabled]="!hasTypeFilterValues"
+        (click)="clearTypeFilter()" [ngClass]="{'disabled': !hasTypeFilterValues}">
+          Clear
+        </button>
+        <div class="right-buttons">
+          <button type="button" label="Cancel" class="btn btn-secondary btn-small" (click)="typeFilterPanel.hide()"> Cancel</button>
+          <button type="button" label="Apply" class="btn btn-primary btn-small" (click)="applyTypeFilter()" [disabled]="!selectedTypes || selectedTypes.length === 0" [ngClass]="{'disabled': !selectedTypes || selectedTypes.length === 0}"> Apply</button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</p-overlayPanel>
+
+<!-- Status Filter Panel -->
+<p-overlayPanel #statusFilterPanel [style]="{width: '250px'}" styleClass="status-filter-panel" (onHide)="isStatusFilterOpen = false">
+  <ng-template pTemplate>
+    <div class="status-filter-content">
+      
+      <div class="filter-options">
+        <div *ngFor="let option of statusOptions" class="p-field-checkbox">
+          <p-checkbox [value]="option.value" [(ngModel)]="selectedStatuses" [inputId]="option.value"></p-checkbox>
+          <label [for]="option.value" class="p5">{{option.label}}</label>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button type="button" label="Clear" style="padding-left: 0px;" 
+        class="btn btn-tertiary btn-small" 
+        [disabled]="!hasStatusFilterValues"
+        (click)="clearStatusFilter()" [ngClass]="{'disabled': !hasStatusFilterValues}">
+          Clear
+        </button>
+        <div class="right-buttons">
+          <button type="button" label="Cancel" class="btn btn-secondary btn-small" (click)="statusFilterPanel.hide()"> Cancel</button>
+          <button type="button" label="Apply" class="btn btn-primary btn-small" (click)="applyStatusFilter()" [disabled]="!selectedStatuses || selectedStatuses.length === 0" [ngClass]="{'disabled': !selectedStatuses || selectedStatuses.length === 0}"> Apply</button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</p-overlayPanel>
+
+<!-- Location Filter Panel -->
+<p-overlayPanel #locationFilterPanel [style]="{width: '250px'}" styleClass="location-filter-panel" (onHide)="isLocationFilterOpen = false">
+  <ng-template pTemplate>
+    <div class="location-filter-content">
+      
+      <div class="filter-options">
+        <div *ngFor="let option of locationOptions" class="p-field-checkbox">
+          <p-checkbox [value]="option.value" [(ngModel)]="selectedLocations" [inputId]="option.value"></p-checkbox>
+          <label [for]="option.value" class="p5">{{option.label}}</label>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button type="button" label="Clear" style="padding-left: 0px;" 
+        class="btn btn-tertiary" 
+        [disabled]="!hasLocationFilterValues"
+        (click)="clearLocationFilter()" [ngClass]="{'disabled': !hasLocationFilterValues}">
+          Clear
+        </button>
+        <div class="right-buttons">
+          <button type="button" label="Cancel" class="btn btn-secondary btn-small" (click)="locationFilterPanel.hide()"> Cancel</button>
+          <button type="button" label="Apply" class="btn btn-primary btn-small" (click)="applyLocationFilter()" [disabled]="!selectedLocations || selectedLocations.length === 0" [ngClass]="{'disabled': !selectedLocations || selectedLocations.length === 0}"> Apply</button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</p-overlayPanel>
+
+<!-- Duplicate Campaign Modal -->
+<app-duplicate-campaign-modal
+  *ngIf="showDuplicateModal"
+  [campaign]="currentCampaign"
+  (confirmDuplicate)="onConfirmDuplicate($event)"
+  (close)="onCloseDuplicateModal()">
+</app-duplicate-campaign-modal>
+
+<!-- Archive Campaign Modal -->
+<app-archive-campaign-modal
+  *ngIf="showArchiveModal"
+  [campaign]="currentCampaign"
+  (confirmArchive)="onConfirmArchive($event)"
+  (close)="onCloseArchiveModal()">
+</app-archive-campaign-modal>
+
+<!-- Pause Campaign Modal -->
+<app-pause-campaign-modal
+  *ngIf="showPauseModal"
+  [campaign]="currentCampaign"
+  (confirmPause)="onConfirmPause($event)"
+  (close)="onClosePauseModal()">
+</app-pause-campaign-modal>
+
+<!-- View Campaign Modal -->
+<app-view-campaign-modal
+  *ngIf="showViewModal"
+  [campaign]="currentCampaign"
+  [visible]="showViewModal"
+  (close)="onCloseViewModal()"
+  (edit)="onEditCampaign()">
+</app-view-campaign-modal>
+
+<!-- Skeleton Loading Template -->
+<ng-template #campaignTableSkeleton>
+  <div class="table-skeleton">
+    <div class="table-skeleton-header">
+      <div class="th" style="min-width: 250px;">Name</div>
+      <div class="th" style="min-width: 140px;">Status</div>
+      <div class="th" style="min-width: 170px;">Location</div>
+      <div class="th" style="min-width: 170px;">User Segment</div>
+      <div class="th" style="min-width: 160px;">Promo Code</div>
+      <div class="th" style="min-width: 150px;">Start Date</div>
+      <div class="th" style="min-width: 190px;">Platforms</div>
+      <div class="th" style="min-width: 200px;">Performance</div>
+      <div class="th" style="min-width: 200px;">Goals</div>
+      <div class="th" style="min-width: 228px;">Actions</div>
+    </div>
+    <div class="table-skeleton-body">
+      <div class="tr" *ngFor="let _ of skeletonRows">
+        <div class="td" style="min-width: 250px; display: flex; flex-direction: column; gap: 6px;">
+          <div class="shimmer-line w-180"></div>
+          <div class="shimmer-line w-140"></div>
+        </div>
+        <div class="td" style="min-width: 140px;"><div class="shimmer-pill w-80"></div></div>
+        <div class="td" style="min-width: 170px;"><div class="shimmer-line w-120"></div></div>
+        <div class="td" style="min-width: 170px;"><div class="shimmer-line w-100"></div></div>
+        <div class="td" style="min-width: 160px;"><div class="shimmer-line w-90"></div></div>
+        <div class="td" style="min-width: 150px;"><div class="shimmer-line w-80"></div></div>
+        <div class="td" style="min-width: 190px; display: flex; gap: 8px;">
+          <div class="shimmer-pill w-60"></div>
+          <div class="shimmer-pill w-80"></div>
+        </div>
+        <div class="td" style="min-width: 200px; display: flex; flex-direction: column; gap: 7px;">
+          <div class="shimmer-line w-150"></div>
+          <div class="shimmer-line w-120"></div>
+          <div class="shimmer-line w-140"></div>
+        </div>
+        <div class="td" style="min-width: 200px; display: flex; flex-direction: column; gap: 7px;">
+          <div class="shimmer-line w-160"></div>
+          <div class="shimmer-line w-180"></div>
+          <div class="shimmer-line w-140"></div>
+        </div>
+        <div class="td" style="min-width: 228px; display: flex; gap: 20px;">
+          <div class="shimmer-circle small"></div>
+          <div class="shimmer-circle small"></div>
+          <div class="shimmer-circle small"></div>
+          <div class="shimmer-circle small"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

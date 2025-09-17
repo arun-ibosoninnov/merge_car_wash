@@ -1,0 +1,166 @@
+<div class="vehicle-list-container" [class.edit-mode]="isEditMode">
+  <!-- Edit Vehicle Title -->
+  <div *ngIf="isEditMode" class="edit-header">
+    <h3 class="edit-title">Edit Vehicle</h3>
+  </div>
+  
+  <!-- Vehicle Lookup Section -->
+  <div class="lookup-section">
+    <div class="form-row">
+      <!-- State Field -->
+      <div class="form-field">
+        <label class="field-label">State<span class="required">*</span></label>
+        <div class="select-wrapper p-custom-select">
+          <p-select 
+            class="form-control" 
+            [(ngModel)]="selectedState" 
+            (onChange)="onInputChange()"
+            [options]="states" 
+            optionLabel="name" 
+            optionValue="code"
+            placeholder="Select State"
+            [filter]="true"
+            filterBy="name"
+            [showClear]="false">
+          </p-select>
+        </div>
+      </div>
+      
+      <!-- License Plate Field -->
+      <div class="form-field">
+        <label class="field-label">License Plate<span class="required">*</span></label>
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            class="form-input" 
+            placeholder="UFC-37216"
+            [(ngModel)]="licensePlate"
+            (input)="onInputChange()">
+          <button 
+            class="fetch-btn" 
+            (click)="onFetchVehicle()" 
+            [ngClass]="{'disabled': !licensePlate || isLoading}"
+            [disabled]="!canFetch || isLoading">
+            <svg *ngIf="!isLoading" width="15" height="15" viewBox="0 0 15 15" fill="none">
+              <path d="M4.17 6.67L15.83 6.67M15.83 6.67L11.67 2.5M15.83 6.67L11.67 10.83" 
+                    stroke="white" 
+                    stroke-width="1.5" 
+                    stroke-linecap="round" 
+                    stroke-linejoin="round"/>
+            </svg>
+            <div *ngIf="isLoading" class="loading-spinner"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+    <p class="fetch-vehicle-text p6" *ngIf="!isVehicleFetched && !vehicleData">Add the state & license plate number and click the arrow to fetch vehicle details.</p>
+
+    <!-- Success Message -->
+    <div class="details-fetched-text" *ngIf="isVehicleFetched && vehicleData">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="7" cy="7" r="6" fill="#079271"/>
+        <path d="M4.5 7L6.5 9L9.5 5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Details fetched</span>
+    </div>
+
+    <!-- Fetch Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      <span>{{ errorMessage }}</span>
+    </div>
+  </div>
+
+  <!-- Shimmer Loader - Shown during API call -->
+  <div *ngIf="isLoading" class="shimmer-container">
+    <div class="shimmer-field">
+      <div class="shimmer-label"></div>
+      <div class="shimmer-input"></div>
+    </div>
+    
+    <div class="shimmer-row">
+      <div class="shimmer-field">
+        <div class="shimmer-label"></div>
+        <div class="shimmer-input"></div>
+      </div>
+      <div class="shimmer-field">
+        <div class="shimmer-label"></div>
+        <div class="shimmer-input"></div>
+      </div>
+    </div>
+    
+    <div class="shimmer-row">
+      <div class="shimmer-field">
+        <div class="shimmer-label"></div>
+        <div class="shimmer-input"></div>
+      </div>
+      <div class="shimmer-field">
+        <div class="shimmer-label"></div>
+        <div class="shimmer-input"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicle Details Section - Only shown when vehicle is fetched -->
+  <div *ngIf="isVehicleFetched && vehicleData" class="vehicle-details">
+    <div class="form-field full-width">
+      <label class="field-label">Vehicle</label>
+      <input 
+        type="text" 
+        class="form-control disabled" 
+        readonly 
+        [value]="vehicleData.year + ' ' + vehicleData.make + ' ' + vehicleData.model"
+        placeholder="Vehicle details will appear here">
+    </div>
+    
+    <div class="form-row">
+      <div class="form-field">
+        <label class="field-label">Year</label>
+        <input 
+          type="text" 
+          class="form-control disabled" 
+          readonly 
+          [value]="vehicleData.year"
+          placeholder="Year">
+      </div>
+      <div class="form-field">
+        <label class="field-label">Make</label>
+        <input 
+          type="text" 
+          class="form-control disabled" 
+          readonly 
+          [value]="vehicleData.make"
+          placeholder="Make">
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-field">
+        <label class="field-label">Model</label>
+        <input 
+          type="text" 
+          class="form-control disabled" 
+          readonly 
+          [value]="vehicleData.model"
+          placeholder="Model">
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Mode Action Buttons -->
+  <div *ngIf="isEditMode" class="edit-actions">
+    <button 
+      type="button" 
+      class="btn btn-tertiary" 
+      (click)="onCancelEdit()">
+      Cancel
+    </button>
+    <button 
+      type="button" 
+      class="btn btn-outline" 
+      [class.disabled]="!canSave"
+      [disabled]="!canSave"
+      (click)="onSaveEdit()">
+      Save
+    </button>
+  </div>
+</div>

@@ -1,0 +1,250 @@
+<div class="customer-dashboard">
+  <div class="revenue-dashboard-header">
+    <div class="header-left">
+      <div class="title-section">
+        <div class="title-row">
+          <h2 class="revenue-title">Customer Dashboard</h2>
+        </div>
+        <p class="revenue-description">Analyze customer acquisition trends across services.</p>
+      </div>
+    </div>
+    <div class="header-right">
+      
+      <div class="dropdown-container">
+        <button class="today-dropdown" (click)="toggleLocationDropdown.emit(); $event.stopPropagation()">
+          <span>{{ selectedLocationLabel || 'All Locations' }}</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" 
+               [class.rotated]="isLocationDropdownOpen">
+            <path d="M5.28 7.38L10 12.1L14.72 7.38" stroke="#15172E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="dropdown-menu" *ngIf="isLocationDropdownOpen" (click)="$event.stopPropagation()">
+          <div class="dropdown-header">
+            <span class="dropdown-title">Location</span>
+          </div>
+          <div class="dropdown-options">
+            
+            <div class="radio-option" *ngFor="let option of locationOptions" (click)="selectLocation.emit(option.value)">
+              <div class="radio-button" [class.selected]="selectedLocation === option.value">
+                <div class="radio-inner" *ngIf="selectedLocation === option.value"></div>
+              </div>
+              <span class="radio-label" [class.selected]="selectedLocation === option.value">{{option.label}}</span>
+            </div>
+            <div class="radio-option" *ngIf="!locationOptions?.length">
+              <div class="radio-button selected">
+                <div class="radio-inner"></div>
+              </div>
+              <span class="radio-label selected">No Location</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown-container" style="margin-right: 10px;">
+          <button class="today-dropdown" (click)="toggleDropdown.emit(); $event.stopPropagation()">
+            <span>{{selectedPeriod}}</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" 
+                 [class.rotated]="isDropdownOpen">
+              <path d="M5.28 7.38L10 12.1L14.72 7.38" stroke="#15172E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu" *ngIf="isDropdownOpen" (click)="$event.stopPropagation()">
+            <div class="dropdown-header">
+              <span class="dropdown-title">Period</span>
+            </div>
+            <div class="dropdown-options">
+              <div class="radio-option" *ngFor="let option of periodOptions" (click)="selectPeriod.emit(option.value)">
+                <div class="radio-button" [class.selected]="selectedPeriod === option.value">
+                  <div class="radio-inner" *ngIf="selectedPeriod === option.value"></div>
+                </div>
+                <span class="radio-label" [class.selected]="selectedPeriod === option.value">{{option.label}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+
+  </div>
+
+
+
+<div  class="dashboard-content">
+  <div class="customer-dashboard-stats-container">
+    <div class="customer-stats-grid-top">
+      <app-customer-stats-card 
+        *ngFor="let stat of customerDashboardStats" 
+        [data]="stat">
+      </app-customer-stats-card>
+
+      <app-new-vs-returning-card 
+        [data]="newVsReturningData">
+      </app-new-vs-returning-card>
+    </div>
+
+    <div class="service-optin-stats-grid">
+      <app-service-optin-card 
+        *ngFor="let stat of serviceOptinStats" 
+        [data]="stat">
+      </app-service-optin-card>
+    </div>
+  </div>
+  <!-- Figma Empty State - Show when page loads and all data is empty -->
+<div *ngIf="customerStatsData?.is_customer_found === false" class="empty-state-container">
+  <div class="empty-state-content">
+    <div class="empty-state-illustration">
+      <img src="assets/images/empty-state-illustration.svg" alt="No data illustration" />
+    </div>
+    <div class="empty-state-text">
+      <h3 class="empty-state-title">Nothing to show!</h3>
+      <p class="empty-state-description">There is no customer data to display.</p>
+    </div>
+  </div>
+</div>
+
+  <div class="customer-charts-section" *ngIf="customerStatsData?.is_customer_found === true">
+    <div class="customer-charts-row">
+      <div class="customer-line-chart-card">
+        <div class="card-header">
+          <div class="header-content">
+            <h3 class="card-title">New vs Returning Customers Trend</h3>
+            <div class="info-icon" [pTooltip]="'Monthly breakdown of how many customers are new versus returning.'" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip', appendTo: 'body' }">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 0C3.134 0 0 3.134 0 7s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zm0 12.833c-3.225 0-5.833-2.608-5.833-5.833S3.775 1.167 7 1.167 12.833 3.775 12.833 7 10.225 12.833 7 12.833z" fill="#15172E"/>
+                <path d="M7 3.5c-.483 0-.875.392-.875.875S6.517 5.25 7 5.25s.875-.392.875-.875S7.483 3.5 7 3.5zM7 6.125c-.483 0-.875.392-.875.875v2.625c0 .483.392.875.875.875s.875-.392.875-.875V7c0-.483-.392-.875-.875-.875z" fill="#15172E"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <!-- Show chart and legend only when there is meaningful data -->
+        <div *ngIf="hasNewVsReturningTrendData()">
+          <div class="customer-line-chart-wrapper">
+            <p-chart 
+              type="line" 
+              [data]="newVsReturningTrendData" 
+              [options]="newVsReturningTrendOptions" 
+              class="customer-line-chart">
+            </p-chart>
+          </div>
+          <div class="customer-chart-legends">
+            <div class="customer-legend-group">
+              <div class="customer-legend-item">
+                <div class="customer-legend-line new-customers"></div>
+                <span class="customer-legend-label">New customers</span>
+              </div>
+              <div class="customer-legend-item">
+                <div class="customer-legend-line returning-customers"></div>
+                <span class="customer-legend-label">Returning customers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Show empty state when no data or all data is zero -->
+        <div *ngIf="isNewVsReturningTrendDataEmpty()">
+          <div class="no-data-message">
+            <p class="p5"> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.00032 5.9998V8.66647M8.00032 10.6665H8.00698M6.90898 2.3938L1.50498 11.4165C1.39358 11.6094 1.33463 11.8281 1.33399 12.0509C1.33335 12.2737 1.39105 12.4927 1.50135 12.6863C1.61164 12.8798 1.77069 13.0412 1.96268 13.1542C2.15466 13.2672 2.37289 13.328 2.59565 13.3305H13.405C13.6276 13.3279 13.8458 13.2671 14.0377 13.1541C14.2295 13.0411 14.3885 12.8799 14.4988 12.6865C14.6091 12.493 14.6668 12.2741 14.6663 12.0514C14.6657 11.8287 14.6069 11.61 14.4956 11.4171L9.09165 2.39313C8.97795 2.20547 8.81778 2.0503 8.62662 1.9426C8.43545 1.8349 8.21973 1.77832 8.00032 1.77832C7.7809 1.77832 7.56519 1.8349 7.37402 1.9426C7.18285 2.0503 7.02268 2.20547 6.90898 2.39313V2.3938Z" stroke="#717683" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                No data available for the selected period.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="customer-donut-chart-card">
+        <div class="card-header">
+          <div class="header-content">
+            <h3 class="card-title">Customer Visit Frequency</h3>
+            <div class="info-icon" [pTooltip]="'Breakdown of customers based on the number of times they\'ve visited.'" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip', appendTo: 'body' }">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 0C3.134 0 0 3.134 0 7s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zm0 12.833c-3.225 0-5.833-2.608-5.833-5.833S3.775 1.167 7 1.167 12.833 3.775 12.833 7 10.225 12.833 7 12.833z" fill="#15172E"/>
+                <path d="M7 3.5c-.483 0-.875.392-.875.875S6.517 5.25 7 5.25s.875-.392.875-.875S7.483 3.5 7 3.5zM7 6.125c-.483 0-.875.392-.875.875v2.625c0 .483.392.875.875.875s.875-.392.875-.875V7c0-.483-.392-.875-.875-.875z" fill="#15172E"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="customer-chart-container">
+          <!-- Show chart and legend only when there is meaningful data -->
+          <div *ngIf="hasVisitFrequencyData()">
+            <div class="customer-donut-chart-wrapper">
+              <p-chart 
+                type="doughnut" 
+                [data]="visitFrequencyData" 
+                [options]="visitFrequencyOptions" 
+                class="customer-donut-chart">
+              </p-chart>
+            </div>
+            <div class="customer-donut-legends">
+              <div class="customer-donut-legend-group">
+                <div class="customer-donut-legend-item" *ngFor="let label of visitFrequencyData?.labels; let i = index">
+                  <div class="customer-donut-legend-dot" [style.background-color]="visitFrequencyData?.datasets?.[0]?.backgroundColor?.[i]"></div>
+                  <span class="customer-donut-legend-label">{{ label }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Show empty state when no data or all data is zero -->
+          <div *ngIf="isVisitFrequencyDataEmpty()">
+            <div class="no-data-message">
+              <p class="p5"> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8.00032 5.9998V8.66647M8.00032 10.6665H8.00698M6.90898 2.3938L1.50498 11.4165C1.39358 11.6094 1.33463 11.8281 1.33399 12.0509C1.33335 12.2737 1.39105 12.4927 1.50135 12.6863C1.61164 12.8798 1.77069 13.0412 1.96268 13.1542C2.15466 13.2672 2.37289 13.328 2.59565 13.3305H13.405C13.6276 13.3279 13.8458 13.2671 14.0377 13.1541C14.2295 13.0411 14.3885 12.8799 14.4988 12.6865C14.6091 12.493 14.6668 12.2741 14.6663 12.0514C14.6657 11.8287 14.6069 11.61 14.4956 11.4171L9.09165 2.39313C8.97795 2.20547 8.81778 2.0503 8.62662 1.9426C8.43545 1.8349 8.21973 1.77832 8.00032 1.77832C7.7809 1.77832 7.56519 1.8349 7.37402 1.9426C7.18285 2.0503 7.02268 2.20547 6.90898 2.39313V2.3938Z" stroke="#717683" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  No data available for the selected period.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="monthly-acquisition-section" *ngIf="customerStatsData?.is_customer_found">
+    <div class="monthly-acquisition-card">
+      <div class="card-header">
+        <div class="header-content">
+          <h3 class="card-title">Monthly Customer Acquisition</h3>
+          <div class="info-icon" [pTooltip]="'Number of new vs returning customers each month.'" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip', appendTo: 'body' }">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 0C3.134 0 0 3.134 0 7s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zm0 12.833c-3.225 0-5.833-2.608-5.833-5.833S3.775 1.167 7 1.167 12.833 3.775 12.833 7 10.225 12.833 7 12.833z" fill="#15172E"/>
+              <path d="M7 3.5c-.483 0-.875.392-.875.875S6.517 5.25 7 5.25s.875-.392.875-.875S7.483 3.5 7 3.5zM7 6.125c-.483 0-.875.392-.875.875v2.625c0 .483.392.875.875.875s.875-.392.875-.875V7c0-.483-.392-.875-.875-.875z" fill="#15172E"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <!-- Show chart and legend only when there is meaningful data -->
+      <div *ngIf="hasMonthlyAcquisitionData()">
+        <div class="monthly-acquisition-chart-wrapper">
+          <p-chart 
+            type="bar" 
+            [data]="monthlyAcquisitionData" 
+            [options]="monthlyAcquisitionOptions" 
+            class="monthly-acquisition-chart">
+          </p-chart>
+        </div>
+        <div class="monthly-acquisition-legends">
+          <div class="monthly-acquisition-legend-group">
+            <div class="monthly-acquisition-legend-item">
+              <div class="monthly-acquisition-legend-box new-customers-bar"></div>
+              <span class="monthly-acquisition-legend-label">New customers</span>
+            </div>
+            <div class="monthly-acquisition-legend-item">
+              <div class="monthly-acquisition-legend-box returning-customers-bar"></div>
+              <span class="monthly-acquisition-legend-label">Returning customers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Show empty state when no data or all data is zero -->
+      <div *ngIf="isMonthlyAcquisitionDataEmpty()">
+        <div class="no-data-message">
+          <p class="p5"> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8.00032 5.9998V8.66647M8.00032 10.6665H8.00698M6.90898 2.3938L1.50498 11.4165C1.39358 11.6094 1.33463 11.8281 1.33399 12.0509C1.33335 12.2737 1.39105 12.4927 1.50135 12.6863C1.61164 12.8798 1.77069 13.0412 1.96268 13.1542C2.15466 13.2672 2.37289 13.328 2.59565 13.3305H13.405C13.6276 13.3279 13.8458 13.2671 14.0377 13.1541C14.2295 13.0411 14.3885 12.8799 14.4988 12.6865C14.6091 12.493 14.6668 12.2741 14.6663 12.0514C14.6657 11.8287 14.6069 11.61 14.4956 11.4171L9.09165 2.39313C8.97795 2.20547 8.81778 2.0503 8.62662 1.9426C8.43545 1.8349 8.21973 1.77832 8.00032 1.77832C7.7809 1.77832 7.56519 1.8349 7.37402 1.9426C7.18285 2.0503 7.02268 2.20547 6.90898 2.39313V2.3938Z" stroke="#717683" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              No data available for the selected period.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+

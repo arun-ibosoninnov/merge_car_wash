@@ -1,0 +1,80 @@
+@import 'styles';
+
+.location-management-container {
+    background-color: $surface-primary;
+    border-radius: 12px;
+    padding: 10px 0;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    margin-top: 24px;
+
+    @media (max-width: 768px) {
+        margin-top: 0px;
+    }
+}
+
+.location-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.location-item {
+    padding: 10.5px 17.5px;
+    font-size: 14px;
+    color: $text-tertiary;
+    font-weight: 500;
+    cursor: pointer;
+
+    &.active {
+        color: $text-primary;
+        font-weight: 600;
+        border-left: 3px solid $text-primary;
+        padding-left: 14.5px;
+    }
+}
+
+.mobile-location-tabs {
+    display: none;
+}
+
+@media (max-width: 880px) {
+    .location-list {
+        display: none;
+    }
+
+    .mobile-location-tabs {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        padding: 0 17.5px;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .tabs-container {
+        display: inline-flex;
+        gap: 8px;
+    }
+
+    .tab-item {
+        padding: 6px 12px;
+        background-color: $surface-secondary;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        line-height: 1.5;
+        color: $text-tertiary;
+        font-family: 'Inter', sans-serif;
+
+        &.active {
+            background-color: $text-primary;
+            color: $text-negative-primary;
+            border: 1px solid $brand-primary;
+        }
+    }
+}

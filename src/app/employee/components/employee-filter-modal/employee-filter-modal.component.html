@@ -1,0 +1,99 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onClose()">
+  <div class="filter-modal" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 class="modal-title">Filters</h2>
+        <button class="close-button" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3L3 9M3 3L9 9" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Content -->
+    <div class="filter-content">
+      <div class="filter-sections">
+        <!-- Location Section -->
+        <div class="filter-section">
+          <h3 class="section-title">Location</h3>
+          <div class="options-container">
+            <div class="locations-grid">
+              <div class="location-row" *ngFor="let location of locationOptions">
+                <div class="p-field-checkbox">
+                  <input 
+                    type="checkbox" 
+                    [id]="'location-' + location.value"
+                    [checked]="isLocationSelected(location.value)"
+                    (change)="onLocationChange(location.value, $any($event.target).checked)"
+                    class="checkbox-input"
+                  >
+                  <label [for]="'location-' + location.value" class="checkbox-label">{{ location.label }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Section -->
+        <div class="filter-section">
+          <h3 class="section-title">Status</h3>
+          <div class="options-container">
+            <div class="option-row">
+              <div class="checkbox-group">
+                <div class="p-field-checkbox">
+                  <input 
+                    type="checkbox" 
+                    id="status-active"
+                    [checked]="isStatusSelected('active')"
+                    (change)="onStatusChange('active', $any($event.target).checked)"
+                    class="checkbox-input"
+                  >
+                  <label for="status-active" class="checkbox-label">Active</label>
+                </div>
+              </div>
+              <div class="checkbox-group">
+                <div class="p-field-checkbox">
+                  <input 
+                    type="checkbox" 
+                    id="status-inactive"
+                    [checked]="isStatusSelected('inactive')"
+                    (change)="onStatusChange('inactive', $any($event.target).checked)"
+                    class="checkbox-input"
+                  >
+                  <label for="status-inactive" class="checkbox-label">Inactive</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button 
+        class="clear-button" 
+        [class.disabled]="!hasActiveFilters()"
+        (click)="onClearFilters()"
+        [disabled]="!hasActiveFilters()"
+      >
+        Clear Filters
+      </button>
+      <div class="action-buttons">
+        <button class="cancel-button" (click)="onClose()">
+          Cancel
+        </button>
+        <button 
+          class="apply-button" 
+          [class.disabled]="!hasActiveFilters()"
+          (click)="onApplyFilters()"
+          [disabled]="!hasActiveFilters()"
+        >
+          Apply Filters
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

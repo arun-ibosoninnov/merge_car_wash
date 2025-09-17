@@ -1,0 +1,56 @@
+<div class="operating-hours-container" [ngClass]="{'non-editing': !isEditing}">
+    <div class="copy-hours-section" *ngIf="isEditing">
+      <div>
+        <p class="title">Copy hours from another location</p>
+        <p class="description">Easily apply existing hours from any of your locations.</p>
+      </div>
+      <div class="actions">
+        <div class="dropdown">
+          <p-select [options]="locations" [(ngModel)]="selectedLocation" (onChange)="onLocationChange($event)" optionLabel="branch" placeholder="Select location"></p-select>
+        </div>
+        <button class="btn btn-outlined btn-small" [ngClass]="{'disabled': !selectedLocation}" [disabled]="!selectedLocation" (click)="applyHours()">Apply Hours</button>
+      </div>
+    </div>
+  
+    <div class="days-container">
+      <div class="day-row" *ngFor="let day of days">
+        <div class="day-name">{{ day.name }}</div>
+        <div class="status-toggle">
+          <label class="switch">
+            <input type="checkbox" [checked]="day.isOpen" (change)="day.isOpen = !day.isOpen; onToggleDay(day)">
+            <span class="slider round"></span>
+          </label>
+          <span class="status-label">{{ day.isOpen ? 'Open' : 'Closed' }}</span>
+        </div>
+        <div class="time-inputs" [class.disabled]="!day.isOpen">
+          <div class="dropdown">
+            <p-select 
+              [options]="times" 
+              [(ngModel)]="day.openTime" 
+              [disabled]="!day.isOpen" 
+              [placeholder]="day.isOpen ? 'Select time' : 'Closed'" 
+              (onChange)="onTimeChange()">
+            </p-select>
+          </div>
+          <div class="time-separator">-</div>
+          <div class="dropdown">
+            <p-select 
+              [options]="times" 
+              [(ngModel)]="day.closeTime" 
+              [disabled]="!day.isOpen" 
+              [placeholder]="day.isOpen ? 'Select time' : 'Closed'" 
+              (onChange)="onTimeChange()">
+            </p-select>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="form-actions" *ngIf="isEditing">
+      <button class="btn btn-secondary btn-medium" (click)="onCancel()">
+        Cancel
+      </button>
+      <button class="btn btn-primary btn-medium" [ngClass]="{'disabled': !isEditing || !isFormModified}" [disabled]="!isEditing || !isFormModified" (click)="onSave()">Save</button>
+    </div>
+  </div>
+  

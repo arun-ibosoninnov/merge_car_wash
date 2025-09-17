@@ -1,0 +1,97 @@
+@import 'styles';
+
+.captcha-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+  
+    canvas {
+      // border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+  
+    .refresh-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+  
+      img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+  
+  #captcha {
+    width: 100%;
+  }
+  
+  button {
+    margin-top: 10px;
+  }
+  .captcha-container {
+   
+
+    input {
+      flex-grow: 1;
+    }
+
+   
+
+    .refresh-btn {
+    background-color: $surface-primary;
+      cursor: pointer;
+      border: none;
+    }
+  }
+  .captcha-error{
+    margin-top: -8px!important;
+  }
+  .refresh-btn-container{
+    display: flex;
+    height: 39px;
+    width: 100%;
+    justify-content: center;
+    // height: 100%;
+    // grid-template-columns: 2fr 1fr;
+    border-radius: 6px;
+        border: 1px solid $stroke-border-secondary;
+        position: relative;
+        canvas{
+          margin-left: -10px;
+        }
+  .refresh-btn{
+    position: absolute;
+    right: 5px;
+    top: -5px;
+    cursor: pointer;
+    img{
+      width: 25px;
+      height: 25px;
+      vertical-align: bottom;
+    }
+  }
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+
+  label {
+    font-weight: 500;
+  }
+
+  input {
+    padding: 11px;
+    border-radius: 6px;
+    border: 1px solid $stroke-border-secondary;
+  }
+}
+.error-message {
+  color: $text-negative-additional-red;
+  font-size: 12px;
+  margin-top: 5px;
+}

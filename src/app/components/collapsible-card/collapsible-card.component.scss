@@ -1,0 +1,104 @@
+@import 'styles';
+
+.collapsible-card {
+  background-color: $surface-primary;
+  border: 1px solid $surface-tertiary;
+  border-radius: 12px;
+  margin-top: 24px;
+
+  @media (max-width: 768px) {
+    margin-top: 16px;
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  cursor: pointer;
+  border-bottom: 1px solid $surface-tertiary;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+
+  &.fixed-open {
+    cursor: default;
+  }
+}
+
+.collapsible-card.collapsed .card-header {
+  border-bottom: none;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: $text-primary;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.edit-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-negative-additional-blue;
+}
+
+.edit-icon {
+  width: 12px;
+  height: 12px;
+  margin-left: 3px;
+}
+
+.tertiary-button {
+  background-color: transparent;
+  border: 1px solid $surface-tertiary;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-primary;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $surface-secondary;
+  }
+}
+
+.collapse-button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.collapse-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.card-content {
+  padding: 24px;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+.collapsible-card.collapsed .card-content {
+  display: none;
+}

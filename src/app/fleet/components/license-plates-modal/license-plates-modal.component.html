@@ -1,0 +1,198 @@
+<!-- Modal Overlay -->
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h2 class="modal-title">{{ csvPreviewData ? csvPreviewData.fleetName : fleetName }}</h2>
+      <button class="close-btn" (click)="onClose()">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M9 3L3 9M3 3L9 9" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Description and Import Button -->
+    <div class="content-header">
+      <p class="description">
+        Here are the license plates of {{ csvPreviewData ? csvPreviewData.fleetName : fleetName }}'s fleet vehicles. You can edit the entries below.
+      </p>
+      <button class="import-btn" (click)="onImportLicensePlates()" *ngIf="!csvPreviewData">
+        <svg class="upload-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 2L8 10M8 2L5 5M8 2L11 5" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 10L14 10" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Import Licence Plate
+      </button>
+    </div>
+
+    <!-- License Plates Table Container -->
+    <div class="license-plates-container">
+      <!-- Loading State -->
+      <div *ngIf="loading()" class="loading-state">
+        <p>Loading license plates...</p>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="error()" class="error-state">
+        <p>{{ error() }}</p>
+      </div>
+
+      <!-- License Plates Table -->
+      <div *ngIf="!loading() && !error()" class="license-plates-table">
+        <!-- Table Header -->
+        <div class="table-header">
+          <div class="header-cell number-cell"></div>
+          <div class="header-cell checkbox-cell" *ngIf="isSelectionMode()">
+            <input 
+              type="checkbox" 
+              class="select-all-checkbox"
+              [checked]="getSelectedPlatesCount() === licensePlates().length && licensePlates().length > 0"
+              [indeterminate]="getSelectedPlatesCount() > 0 && getSelectedPlatesCount() < licensePlates().length"
+              (change)="getSelectedPlatesCount() === licensePlates().length ? deselectAllPlates() : selectAllPlates()"
+            />
+          </div>
+          <div class="header-cell content-cell">
+            <span class="header-text">License plates</span>
+          </div>
+        </div>
+
+        <!-- Table Rows -->
+        <div class="table-body" (click)="onDocumentClick()">
+          <div 
+            *ngFor="let plate of licensePlates(); let i = index" 
+            class="table-row"
+            [class.selected-row]="isPlateSelected(plate.id)"
+          >
+            <!-- Number Cell -->
+            <div class="number-cell">
+              <span class="number">{{ i + 1 }}</span>
+            </div>
+
+            <!-- Checkbox Cell (only in selection mode) -->
+            <div class="checkbox-cell" *ngIf="isSelectionMode()">
+              <input 
+                type="checkbox" 
+                class="plate-checkbox"
+                [checked]="isPlateSelected(plate.id)"
+                (change)="togglePlateSelection(plate.id)"
+              />
+            </div>
+
+            <!-- Content Cell -->
+            <div class="content-cell">
+              <!-- Preview Mode: Just display license plate -->
+              <span 
+                *ngIf="modalMode === 'preview'" 
+                class="license-plate"
+              >
+                {{ plate.license_plate }}
+              </span>
+
+              <!-- Edit Mode: Input field with Save/Cancel buttons -->
+              <div *ngIf="editingPlateId() === plate.id" class="edit-mode">
+                <input 
+                  type="text" 
+                  class="edit-input"
+                  [value]="editingValue()"
+                  (input)="onInputChange($event)"
+                  (keyup.enter)="saveEdit()"
+                  (keyup.escape)="cancelEdit()"
+                  [disabled]="updatingPlate()"
+                  #editInput
+                />
+                <div class="edit-actions">
+                  <button 
+                    class="cancel-btn" 
+                    (click)="cancelEdit()"
+                    [disabled]="updatingPlate()"
+                  >
+                    Cancel
+                  </button>
+                  <button 
+                    class="save-btn" 
+                    (click)="saveEdit()"
+                    [disabled]="updatingPlate() || !editingValue().trim()"
+                  >
+                    <span *ngIf="!updatingPlate()">Save</span>
+                    <span *ngIf="updatingPlate()">Saving...</span>
+                  </button>
+                </div>
+                <!-- Error message for update -->
+                <div *ngIf="updateError()" class="update-error">
+                  {{ updateError() }}
+                </div>
+              </div>
+
+              <!-- View Mode: License plate with three dots dropdown -->
+              <div *ngIf="editingPlateId() !== plate.id" class="view-mode">
+                <span class="license-plate">{{ plate.license_plate }}</span>
+                <div class="action-container" *ngIf="!isSelectionMode()">
+                  <button 
+                    class="action-btn"
+                    (click)="toggleDropdown(plate.id, $event)"
+                  >
+                    <svg class="dots-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="8" cy="3" r="1.5" fill="#15172E"/>
+                      <circle cx="8" cy="8" r="1.5" fill="#15172E"/>
+                      <circle cx="8" cy="13" r="1.5" fill="#15172E"/>
+                    </svg>
+                  </button>
+                  
+                  <!-- Dropdown Menu -->
+                  <div 
+                    *ngIf="showDropdown() && dropdownPlateId() === plate.id" 
+                    class="dropdown-menu"
+                  >
+                    <div class="dropdown-item" (click)="onSelect(plate.id)">
+                      <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <circle cx="7" cy="7" r="6" stroke="#555963" stroke-width="1"/>
+                        <path d="M5 7L6.5 8.5L9 6" stroke="#555963" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      Select
+                    </div>
+                    <div class="dropdown-item" (click)="onEdit(plate.id)">
+                      <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M11.5 1.5L12.5 2.5L4 11H3V10L11.5 1.5Z" stroke="#555963" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.5 3.5L10.5 4.5" stroke="#555963" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      Edit
+                    </div>
+                    <div class="dropdown-item delete" (click)="onDelete(plate.id)">
+                      <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M11.5 3.5L3.5 11.5M3.5 3.5L11.5 11.5" stroke="#DA1E28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      Delete
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Actions (when in selection mode) -->
+    <div *ngIf="isSelectionMode()" class="modal-footer">
+      <button 
+        class="cancel-btn" 
+        (click)="exitSelectionMode()"
+        [disabled]="deletingPlates()"
+      >
+        Cancel
+      </button>
+      <button 
+        class="delete-btn" 
+        (click)="onBulkAction('delete')" 
+        [disabled]="getSelectedPlatesCount() === 0 || deletingPlates()"
+      >
+        <span *ngIf="!deletingPlates()">Delete ({{ getSelectedPlatesCount() }})</span>
+        <span *ngIf="deletingPlates()">Deleting...</span>
+      </button>
+      <!-- Delete error message -->
+      <div *ngIf="deleteError()" class="delete-error">
+        {{ deleteError() }}
+      </div>
+    </div>
+  </div>
+</div>

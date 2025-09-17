@@ -1,0 +1,263 @@
+.offers-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #101223;
+  margin: 0;
+}
+
+.add-offer-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1B5BFF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #0D47A1;
+  }
+
+  svg {
+    stroke: #FFFFFF;
+  }
+}
+
+.offers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.offer-card {
+  background: #FFFFFF;
+  border: 1px solid #E9EAEC;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.offer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.offer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.offer-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #101223;
+  margin: 0;
+}
+
+.offer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  width: fit-content;
+
+  &.status-active {
+    background-color: #CAF1D8;
+    color: #188A42;
+  }
+
+  &.status-scheduled {
+    background-color: #E3F2FD;
+    color: #1976D2;
+  }
+
+  &.status-expired {
+    background-color: #FFEBEE;
+    color: #D32F2F;
+  }
+}
+
+.offer-actions {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #F8F9FA;
+  }
+}
+
+.offer-description {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555963;
+  margin: 0;
+}
+
+.offer-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.offer-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #A7ABB3;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555963;
+
+  &.discount-value {
+    color: #188A42;
+    font-weight: 600;
+  }
+
+  &.promo-code {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    background-color: #F8F9FA;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #E9EAEC;
+    width: fit-content;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  flex: 1;
+}
+
+.empty-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #101223;
+  margin: 0;
+}
+
+.empty-description {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #717683;
+  margin: 0;
+  max-width: 300px;
+}
+
+.create-offer-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1B5BFF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #0D47A1;
+  }
+
+  svg {
+    stroke: #FFFFFF;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .title-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .offer-details {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .offer-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

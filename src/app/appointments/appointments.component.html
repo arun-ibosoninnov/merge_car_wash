@@ -1,0 +1,98 @@
+<div class="app-container">
+    <app-side-nav></app-side-nav>
+    <div class="main-content">
+      <app-header></app-header>
+      <div class="appointments-header">
+        <div class="setting">
+          <div>
+            <div class="h7">Appointments</div>
+            <p class="p5">Track and manage your appointments</p>
+          </div>
+          <div>
+            <button class="btn btn-primary btn-medium" (click)="openScheduleAppointmentModal()">
+              <img src="/assets/images/package/plus.svg" alt="">
+              Add Appointment
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="appointments-cards-container">
+        <app-appointments-cards
+          [title]="'Today\'s Appointments'"
+          [count]="todaysAppointmentsCount"
+          [cardClass]="'card-1'"
+        ></app-appointments-cards>
+        <app-appointments-cards
+          [title]="'Completed Appointments'"
+          [count]="completedAppointmentsCount"
+          [cardClass]="'card-2'"
+        ></app-appointments-cards>
+        <app-appointments-cards
+          [title]="'Pending Appointments'"
+          [count]="pendingAppointmentsCount"
+          [cardClass]="'card-3'"
+        ></app-appointments-cards>
+      </div>
+
+      <!-- Appointments Toolbar -->
+      <app-appointments-toolbar
+        [selectedView]="currentView"
+        [selectedLocation]="currentLocation"
+        [activeFilters]="activeFilters"
+        (searchChanged)="onSearchChanged($event)"
+        (viewChanged)="onViewChanged($event)"
+        (locationChanged)="onLocationChanged($event)"
+        (filterClicked)="onFilterClicked()"
+        (filtersApplied)="onFiltersApplied($event)"
+        (filtersCleared)="onFiltersCleared()"
+        (locationSelectionFromModal)="onLocationSelectionFromModal($event)"
+      ></app-appointments-toolbar>
+
+      <!-- Figma-style link navigation (non-tab) -->
+      <nav class="appointments-link-nav" aria-label="Appointments navigation" *ngIf="currentView === 'list'">
+        <a
+          *ngFor="let link of navLinks"
+          href="javascript:void(0)"
+          class="appointments-link"
+          [class.active]="activeNav === link.value"
+          (click)="onNavSelect(link.value)"
+        >
+          {{ link.label }}
+        </a>
+      </nav>
+
+      <!-- Appointments View -->
+      <div class="appointments-view-section">
+        <!-- Show table when list view is selected -->
+        <div *ngIf="currentView === 'list'" class="appointments-table-section">
+          <app-appointments-table 
+            [activeFilters]="activeFilters"
+            [searchTerm]="searchTerm"
+            [activeNav]="activeNav"
+            (addNewAppointment)="openScheduleAppointmentModal()"
+            (createAnotherAppointment)="openScheduleAppointmentModal()">
+          </app-appointments-table>
+        </div>
+        
+        <!-- Show calendar when calendar view is selected -->
+        <div *ngIf="currentView === 'calendar'" class="appointments-calendar-section">
+          <app-appointments-calendar 
+            [activeFilters]="activeFilters"
+            [searchTerm]="searchTerm"
+            [selectedLocation]="currentLocation"
+            [selectedLocationLabels]="currentLocationLabels">
+          </app-appointments-calendar>
+        </div>
+      </div>
+
+      
+
+    </div>  
+</div>
+
+<!-- Schedule Appointment Modal -->
+<app-schedule-appointment-modal 
+  [isVisible]="showScheduleAppointmentModal"
+  (close)="closeScheduleAppointmentModal()">
+</app-schedule-appointment-modal>    

@@ -1,0 +1,70 @@
+<div class="package-card-grid"  *ngIf="package">
+    <div class="card-header-grid" [ngClass]="package.theme_color">
+        <div class="status-indicator-grid" [style.background]="package.package_status ? '#22C55E' : '#EF4444'">
+            <span class="status-text-grid">{{ package.status_str }}</span>
+        </div>
+        <div class="package-title-grid">{{ package.package_name }}</div>
+        <div class="package-subtitle-grid">created {{ package.created_at | date: 'dd.MM.yy' }}, last configured {{ package.updated_at | date: 'dd.MM.yy' }}</div>
+    </div>
+    <div class="card-tabs-grid" *ngIf="shouldShowTabs() || package.type === 'detailing'">
+        <div class="tab-grid" *ngIf="shouldShowSingleTab()"
+             [ngClass]="{'active-tab-grid': activeTab === 'single'}"
+             (click)="switchTab('single')">
+            Single
+        </div>
+        <div class="tab-grid" *ngIf="shouldShowSubscriptionTab()"
+             [ngClass]="{'active-tab-grid': activeTab === 'subscription'}"
+             (click)="switchTab('subscription')">
+             Unlimited
+        </div>
+        <div class="tab-grid active-tab-grid" *ngIf="package.type === 'detailing'">
+            Detailing
+        </div>
+    </div>
+    <div class="card-content-grid">
+        <div class="price-section-grid">
+            <div class="price-column-grid">
+                <div class="price-title-grid">{{ getPriceLabel() }}</div>
+                <div class="price-values-grid">
+                    
+                    <span class="original-price-grid" *ngIf="getStrikeoffPrice()">{{ getStrikeoffPrice() | currency }}</span>
+                    <span class="current-price-grid">{{ getCurrentPrice() | currency }}</span>
+                </div>
+            </div>
+            <div class="price-column-grid" >
+                <div class="price-title-grid">{{ getFamilyPriceLabel() }}</div>
+                <div class="price-values-grid">
+                    
+                    <span class="original-price-grid" *ngIf="package.family_plan && getFamilyStrikeoffPrice()">{{ getFamilyStrikeoffPrice() | currency }}</span>
+                    <span class="current-price-grid" *ngIf="package.family_plan">
+                        {{ getFamilyPlanPrice() ? (getFamilyPlanPrice() | currency) : '-' }}
+                    </span>
+                    <span class="current-price-grid" *ngIf="!package.family_plan">  
+                       -
+                    </span>
+                </div>
+            </div>
+            <div class="price-note-grid" *ngIf="package.license_plate_needed">*License plate required for this wash.</div>
+        </div>
+        
+        <div class="details-section-grid">
+            <div class="details-column-grid">
+                <div class="details-title-grid">What this includes</div>
+                <ul class="details-list-grid">
+                    <li *ngFor="let feature of package.features"><img src="assets/images/package/circle-check-filled.svg" alt="checked-icon" /> {{ feature }}</li>
+                </ul>
+            </div>
+            <div class="locations-column-grid">
+                <div class="details-title-grid">Available in locations</div>
+                <ul class="locations-list-grid">
+                    <li *ngFor="let location of package.locations">• {{ location.name }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer-grid">
+        <div class="footer-icon-grid"  [pTooltip]="'Delete  '" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip-card', appendTo: 'body' }" (click)="deletePackage()"><img src="assets/images/package/trash.svg" alt="delete" /></div>
+        <div class="footer-icon-grid" [pTooltip]="'Duplicate'" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip-card', appendTo: 'body' }" (click)="duplicatePackage()"><img src="assets/images/package/add.svg" alt="copy" /></div>
+        <div class="footer-icon-grid" [pTooltip]="'Edit'" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip-card', appendTo: 'body' }" (click)="editPackage()"><img src="assets/images/package/edit.svg" alt="edit" /></div>
+    </div>
+</div>

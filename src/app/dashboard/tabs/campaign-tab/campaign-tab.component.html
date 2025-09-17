@@ -1,0 +1,227 @@
+<div class="campaign-dashboard">
+  <div class="revenue-dashboard-header">
+    <div class="header-left">
+      <div class="title-section">
+        <div class="title-row">
+          <h2 class="revenue-title">Campaign Management</h2>
+        </div>
+        <p class="revenue-description">Track and optimize your marketing campaigns.</p>
+      </div>
+    </div>
+    <div class="header-right">
+      
+      <div class="dropdown-container">
+        <button class="today-dropdown" (click)="toggleLocationDropdown.emit(); $event.stopPropagation()">
+          <span>{{ selectedLocationLabel || 'All Locations' }}</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" 
+               [class.rotated]="isLocationDropdownOpen">
+            <path d="M5.28 7.38L10 12.1L14.72 7.38" stroke="#15172E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="dropdown-menu" *ngIf="isLocationDropdownOpen" (click)="$event.stopPropagation()">
+          <div class="dropdown-header">
+            <span class="dropdown-title">Location</span>
+          </div>
+          <div class="dropdown-options">
+            <div class="radio-option" *ngFor="let option of locationOptions" (click)="selectLocation.emit(option.value)">
+              <div class="radio-button" [class.selected]="selectedLocation === option.value">
+                <div class="radio-inner" *ngIf="selectedLocation === option.value"></div>
+              </div>
+              <span class="radio-label" [class.selected]="selectedLocation === option.value">{{option.label}}</span>
+            </div>
+            <div class="radio-option" *ngIf="!locationOptions?.length">
+              <div class="radio-button selected">
+                <div class="radio-inner"></div>
+              </div>
+              <span class="radio-label selected">No Location</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="dropdown-container">
+        <button class="today-dropdown" (click)="toggleCampaignDropdown.emit(); $event.stopPropagation()">
+          <span>{{selectedCampaignPeriod}}</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" 
+               [class.rotated]="isCampaignDropdownOpen">
+            <path d="M5.28 7.38L10 12.1L14.72 7.38" stroke="#15172E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        
+        <div class="dropdown-menu" *ngIf="isCampaignDropdownOpen" (click)="$event.stopPropagation()">
+          <div class="dropdown-header">
+            <span class="dropdown-title">Period</span>
+          </div>
+          <div class="dropdown-options">
+            <div class="radio-option" *ngFor="let option of periodOptions" (click)="selectCampaignPeriod.emit(option.value)">
+              <div class="radio-button" [class.selected]="selectedCampaignPeriod === option.value">
+                <div class="radio-inner" *ngIf="selectedCampaignPeriod === option.value"></div>
+              </div>
+              <span class="radio-label" [class.selected]="selectedCampaignPeriod === option.value">{{option.label}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Figma Empty State - Show when page loads and all data is empty -->
+<div *ngIf="shouldShowEmptyState()" class="empty-state-container">
+  <div class="empty-state-content">
+    <div class="empty-state-illustration">
+      <img src="assets/images/empty-state-illustration.svg" alt="No data illustration" />
+    </div>
+    <div class="empty-state-text">
+      <h3 class="empty-state-title">Nothing to show!</h3>
+      <p class="empty-state-description">There is no campaign data to display.</p>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!shouldShowEmptyState()" class="dashboard-content">
+  <div class="campaign-stats-container">
+    <div class="campaign-stats-grid">
+      <app-customer-stats-card 
+        *ngFor="let stat of campaignDashboardStats" 
+        [data]="stat">
+      </app-customer-stats-card>
+    </div>
+  </div>
+
+  <div class="campaign-filter-section">
+    <div class="campaign-filter-header">
+      <div class="filter-title-section">
+        <h3 class="filter-title">Overall Campaign Statistics</h3>
+      </div>
+      <div class="campaign-filter-controls">
+        <div class="campaign-filter-row">
+          
+          
+          <div class="dropdown-container">
+            <button class="filter-dropdown" (click)="toggleCampaignNameDropdown.emit(); $event.stopPropagation()">
+              <span>{{selectedCampaignName}}</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" 
+                   [class.rotated]="isCampaignNameDropdownOpen">
+                <path d="M5.28 7.38L10 12.1L14.72 7.38" stroke="#15172E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            
+            <div class="dropdown-menu" *ngIf="isCampaignNameDropdownOpen" (click)="$event.stopPropagation()">
+              <div class="dropdown-header">
+                <span class="dropdown-title">Campaign Name</span>
+              </div>
+              <div class="dropdown-options">
+                <div class="radio-option" *ngFor="let option of campaignNameOptions" (click)="selectCampaignName.emit(option.value)">
+                  <div class="radio-button" [class.selected]="selectedCampaignName === option.value">
+                    <div class="radio-inner" *ngIf="selectedCampaignName === option.value"></div>
+                  </div>
+                  <span class="radio-label" [class.selected]="selectedCampaignName === option.value">{{option.label}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown-container">
+            <button class="filter-dropdown" (click)="toggleCampaignTypeDropdown.emit(); $event.stopPropagation()">
+              <span>{{selectedCampaignType}}</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" 
+                   [class.rotated]="isCampaignTypeDropdownOpen">
+                <path d="M5.28 7.38L10 12.1L14.72 7.38" stroke="#15172E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            
+            <div class="dropdown-menu" *ngIf="isCampaignTypeDropdownOpen" (click)="$event.stopPropagation()">
+              <div class="dropdown-header">
+                <span class="dropdown-title">Campaign Type</span>
+              </div>
+              <div class="dropdown-options">
+                <div class="radio-option" *ngFor="let option of campaignTypeOptions" (click)="selectCampaignType.emit(option.value)">
+                  <div class="radio-button" [class.selected]="selectedCampaignType === option.value">
+                    <div class="radio-inner" *ngIf="selectedCampaignType === option.value"></div>
+                  </div>
+                  <span class="radio-label" [class.selected]="selectedCampaignType === option.value">{{option.label}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="campaign-bottom-stats">
+      <div class="campaign-bottom-stats-grid">
+        <app-campaign-bottom-card 
+          *ngFor="let stat of campaignBottomStats" 
+          [data]="stat">
+        </app-campaign-bottom-card>
+      </div>
+    </div>
+  </div>
+
+  <div class="campaign-charts-section">
+    <div class="campaign-charts-row">
+      <div class="campaign-trend-chart-card">
+        <div class="card-header">
+          <div class="header-content">
+            <h3 class="card-title">Campaign Performance Trend</h3>
+            <div class="info-icon" [pTooltip]="'Trend showing how the campaign performance changes over time.'" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip', appendTo: 'body' }">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 0C3.134 0 0 3.134 0 7s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zm0 12.833c-3.225 0-5.833-2.608-5.833-5.833S3.775 1.167 7 1.167 12.833 3.775 12.833 7 10.225 12.833 7 12.833z" fill="#15172E"/>
+                <path d="M7 3.5c-.483 0-.875.392-.875.875S6.517 5.25 7 5.25s.875-.392.875-.875S7.483 3.5 7 3.5zM7 6.125c-.483 0-.875.392-.875.875v2.625c0 .483.392.875.875.875s.875-.392.875-.875V7c0-.483-.392-.875-.875-.875z" fill="#15172E"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="campaign-trend-chart-wrapper">
+          <p-chart 
+            type="line" 
+            [data]="campaignPerformanceTrendData" 
+            [options]="campaignPerformanceTrendOptions" 
+            class="campaign-trend-chart">
+          </p-chart>
+        </div>
+      </div>
+
+      <div class="campaign-funnel-chart-card">
+        <div class="card-header">
+          <div class="header-content">
+            <h3 class="card-title">Campaign Funnel</h3>
+            <div class="info-icon" [pTooltip]="'Breakdown of campaign performance for each marketing type.'" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip', appendTo: 'body' }">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 0C3.134 0 0 3.134 0 7s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zm0 12.833c-3.225 0-5.833-2.608-5.833-5.833S3.775 1.167 7 1.167 12.833 3.775 12.833 7 10.225 12.833 7 12.833z" fill="#15172E"/>
+                <path d="M7 3.5c-.483 0-.875.392-.875.875S6.517 5.25 7 5.25s.875-.392.875-.875S7.483 3.5 7 3.5zM7 6.125c-.483 0-.875.392-.875.875v2.625c0 .483.392.875.875.875s.875-.392.875-.875V7c0-.483-.392-.875-.875-.875z" fill="#15172E"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="campaign-funnel-content">
+          <div class="funnel-metrics">
+            <div class="funnel-metric-item">
+              <div class="metric-label">Type of Campaign</div>
+              <div class="metric-value">Email</div>
+            </div>
+            <div class="funnel-metric-item">
+              <div class="metric-label">Open Rate</div>
+              <div class="metric-value">44%</div>
+            </div>
+            <div class="funnel-metric-item">
+              <div class="metric-label">Overall Conversion</div>
+              <div class="metric-value conversion-rate">8%</div>
+            </div>
+          </div>
+          
+          <div class="funnel-chart-wrapper">
+            <p-chart 
+              type="line" 
+              [data]="campaignFunnelData" 
+              [options]="campaignFunnelOptions" 
+              class="campaign-funnel-chart">
+            </p-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+

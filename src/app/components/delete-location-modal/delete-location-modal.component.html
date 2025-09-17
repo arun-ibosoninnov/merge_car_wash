@@ -1,0 +1,19 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Delete Location?</h2>
+      <button class="close-button" (click)="onClose()">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3L3 9M3 3L9 9" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>Are you sure you want to remove this location from your dashboard? This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-large" (click)="onClose()">Cancel</button>
+      <button class="btn btn-primary btn-large delete-btn" (click)="onConfirm()">Delete</button>
+    </div>
+  </div>
+</div> 

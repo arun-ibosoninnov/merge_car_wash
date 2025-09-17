@@ -1,0 +1,155 @@
+.service-optin-card {
+  border-radius: 10px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  border: 1px solid #E9EAEC;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  
+  @media (max-width: 768px) {
+    padding: 16px;
+    min-height: 100px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 12px;
+    min-height: 80px;
+  }
+}
+
+.card-content {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  gap: 20px;
+  
+  @media (max-width: 768px) {
+    gap: 16px;
+  }
+  
+  @media (max-width: 480px) {
+    gap: 12px;
+  }
+}
+
+.card-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  
+  @media (max-width: 768px) {
+    font-size: 13px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 12px;
+  }
+}
+
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  
+  &:hover {
+    opacity: 1;
+  }
+  
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+}
+
+.value-container {
+  margin: 12px 0 6px 0;
+}
+
+.card-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.26em;
+  
+  @media (max-width: 768px) {
+    font-size: 22px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 18px;
+  }
+}
+
+.sub-text-container {
+  margin-top: auto;
+}
+
+.sub-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4em;
+  opacity: 0.8;
+  
+  @media (max-width: 768px) {
+    font-size: 11px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 10px;
+  }
+}
+
+.icon-section {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  width: 169px;
+  height: 176px;
+  display: none;
+  
+  @media (max-width: 768px) {
+    width: 120px;
+    height: 130px;
+    right: 16px;
+    top: 8px;
+  }
+  
+  @media (max-width: 480px) {
+    width: 80px;
+    height: 90px;
+    right: 12px;
+    top: 6px;
+  }
+}

@@ -1,0 +1,62 @@
+<div class="customer-information-container">
+    <div class="title-container">
+        <h2 class="title"> {{title}} </h2>
+    <p *ngIf="hasExistingVehicles" class="add-vehicle-link" (click)="onAddNewVehicle()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 3.33333V12.6667M3.33333 8H12.6667" stroke="#326FD1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Add new vehicle
+    </p>
+    </div>
+    <!-- Show add new vehicle form when adding new vehicle -->
+     <div class="card-view" *ngIf="isAddingNewVehicle" >
+    <app-vehicle-list 
+    *ngIf="isAddingNewVehicle"
+    #addVehicleComponent
+    (formValidityChange)="onFormValidityChange($event)"
+    (formDataChange)="onVehicleFormDataChange($event)">
+  </app-vehicle-list>
+
+  <!-- Add vehicle action buttons when adding new vehicle -->
+  <div *ngIf="isAddingNewVehicle" class="add-vehicle-actions">
+    <button 
+      type="button" 
+      class="btn btn-tertiary btn-small" 
+      (click)="onCancelAddVehicle()">
+      Cancel
+    </button>
+    <button 
+      type="button" 
+      class="btn btn-secondary btn-small" 
+      [ngClass]="{'disabled': !step4FormValid}"
+      [disabled]="!step4FormValid"
+      (click)="onSaveNewVehicle()">
+      Save
+    </button>
+  </div>
+</div>
+    <div class="form-container">
+        <div class="form-content">
+           <ng-content></ng-content>
+        </div>
+        <div class="form-footer">
+          <div>
+            <button  class="btn btn-tertiary btn-medium" (click)="onCancelClick()">Cancel</button>
+          </div>
+            <div class="cta-buttons">
+                <button class="btn btn-secondary btn-medium" *ngIf="currentStep != 1" (click)="onBackClick()">Back</button>
+                <button 
+                    class="btn btn-primary btn-medium" 
+                    (click)="Continue()"
+                    [disabled]="(requiresValidation && !isFormValid) || isProcessing || isDisabled"
+                    [class.disabled]="(requiresValidation && !isFormValid) || isProcessing || isDisabled">
+                    <span *ngIf="isProcessing">...</span>
+                    <span *ngIf="!isProcessing">
+                      <ng-container *ngIf="currentStep === 4; else continueText">Confirm</ng-container>
+                      <ng-template #continueText>Continue</ng-template>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

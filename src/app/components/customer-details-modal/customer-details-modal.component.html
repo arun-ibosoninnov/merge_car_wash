@@ -1,0 +1,62 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onBackdropClick($event)">
+  <div class="customer-details-modal" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 class="modal-title">Customer Details</h2>
+        <button class="close-button" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3L3 9M3 3L9 9" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Customer Info Header -->
+    <div class="customer-header" *ngIf="customer">
+      <div class="customer-info-section">
+        <div class="customer-basic-info">
+          <div class="customer-avatar">
+            <span class="avatar-initials">{{ getInitials(customer.first_name || '') }}</span>
+          </div>
+          <div class="customer-details">
+            <h3 class="customer-name">{{ customer.first_name || 'Unknown Customer' }}</h3>
+            <div class="status-toggle">
+              <label class="switch">
+                <input type="checkbox" 
+                       [checked]="isCustomerActive" 
+                       (change)="onToggleChange($event)"
+                       [disabled]="isUpdatingStatus">
+                <span class="slider round"></span>
+              </label>
+              <span class="status-label">{{ customer.customer_status | titlecase }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab View -->
+    <div class="modal-content">
+      <app-customer-tab-view 
+        [customer]="customer"
+        (customerUpdated)="onCustomerUpdated()">
+      </app-customer-tab-view>
+    </div>
+  </div>
+
+  <!-- Status Change Modals -->
+  <app-customer-status-active-modal
+    [isVisible]="showActiveModal"
+    [isLoading]="isUpdatingStatus"
+    (close)="onActiveModalClose()"
+    (confirm)="onActiveModalConfirm()">
+  </app-customer-status-active-modal>
+
+  <app-customer-status-inactive-modal
+    [isVisible]="showInactiveModal"
+    [isLoading]="isUpdatingStatus"
+    (close)="onInactiveModalClose()"
+    (confirm)="onInactiveModalConfirm()">
+  </app-customer-status-inactive-modal>
+</div> 

@@ -1,0 +1,80 @@
+@import 'styles';
+
+
+.setting{
+    margin:0px 0px 20px 0px;
+    h1{
+        color: #15172E;
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        margin-top: 0px;
+    }
+    p{
+        color: #555963;
+        font-size: 14px;
+        font-weight: 500;
+        margin-top: 0px;
+        margin-bottom: 24px;
+
+        @media screen and (max-width: 880px) {
+            margin-bottom: 16px;
+        }
+    }
+    @media screen and (max-width: 880px) {
+        margin: 0px 0px 16px 0px;
+    }
+}
+
+.location-container {
+    display: flex;
+    gap: 20px; 
+    @media screen and (max-width: 880px) {
+        flex-direction: column;
+        gap: 0px;
+    }
+  }
+  
+  .location-container > *:first-child {
+    flex-basis: 220px;
+    @media screen and (max-width: 880px) {
+        flex-basis: 100%;
+    }
+  }
+  
+  .location-container > *:last-child {
+    flex: 4;
+  }
+  .help-support p{
+    color: #555963;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.4;
+    a{
+        color: #1B5BFF;
+        font-weight: 400;
+        text-decoration: underline;
+    }
+  }
+.add-location-button{
+  background-color: #101223;
+  color: #fff;
+  border-radius: 5px;
+  float: right;
+  right: -20px;
+  margin-top: -70px;
+  // margin-right: -20px;
+
+  @media screen and (max-width: 768px) {
+    position: relative;
+    margin-left: 0px;
+    margin-top: 0px;
+    right: 0px;
+    float: unset;
+  }
+}
+.delete-location-button{
+  color: $text-negative-additional-red;
+  margin-top: 20px;
+}

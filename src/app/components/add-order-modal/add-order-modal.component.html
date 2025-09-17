@@ -1,0 +1,365 @@
+<div class="add-order-overlay" *ngIf="isOpen" (click)="onClose()">
+  <div class="add-order-panel" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="title">Create Order</div>
+      <button class="close-btn" (click)="onClose()" aria-label="Close">
+        ✕
+      </button>
+    </div>
+
+    <!-- Stepper -->
+    <div class="odm-tab-view">
+      <div class="tab-navigation">
+        <div class="tab-arrow tab-arrow-left" (click)="scrollTabs('left', tabListContainer)" [class.hidden]="!canScrollLeft">
+          <img src="assets/images/sidebar/chevron-left.svg" alt="Previous tabs" class="arrow-icon arrow-icon-left">
+        </div>
+        <div class="tab-arrow tab-arrow-right" (click)="scrollTabs('right', tabListContainer)" [class.hidden]="!canScrollRight">
+          <img src="assets/images/customer/chevron-right.svg" alt="Next tabs" class="arrow-icon arrow-icon-right">
+        </div>
+        <div class="tab-list-container" #tabListContainer (scroll)="onTabScroll(tabListContainer)">
+          <div class="tab-list">
+            <div *ngFor="let t of stepTabs; let i = index" 
+                 class="tab-item" 
+                 [class.active]="activeTabId === t.id"
+                 [class.completed]="getTabState(t.id) === 'completed'"
+                 [class.disabled]="getTabState(t.id) === 'disabled'"
+                 [class.accessible]="getTabState(t.id) === 'accessible'"
+                 (click)="setActiveTab(t.id)">
+              <div class="tab-content">
+                <span class="tab-index" 
+                      [class.completed-icon]="getTabState(t.id) === 'completed'">
+                  <span *ngIf="getTabState(t.id) !== 'completed'">{{ i + 1 }}</span>
+                  <div *ngIf="getTabState(t.id) === 'completed'" class="checkmark-circle">
+                    <svg width="8" height="6" viewBox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 1L3 5L1 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </span>
+                <span class="tab-label">{{ t.label }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <!-- Select Car Wash Tab -->
+      <div *ngIf="activeTabId === 'select-car'" class="select-car-content">
+        <h3 class="section-title">{{ sectionTitle }}</h3>
+        <div class="white-pane">
+          <div class="scrollable-content">
+            <!-- Loading state -->
+            <div *ngIf="isLoadingPackages" class="loading-packages">
+              <div class="loading-spinner"></div>
+              <p>Loading car wash packages...</p>
+            </div>
+            
+            <!-- Packages list -->
+            <app-package-card
+              *ngFor="let tier of washTiers; trackBy: trackByTier"
+              [title]="tier.name"
+              [features]="tier.features"
+              [options]="tier.options"
+              [selectedOptionId]="selectedTierId === tier.id ? selectedOptionId : ''"
+              (selectionChange)="selectedTierId = tier.id; selectedOptionId = $event">
+            </app-package-card>
+            
+            <!-- No packages message -->
+            <div *ngIf="!isLoadingPackages && washTiers.length === 0" class="no-packages">
+              <p>No car wash packages available at the moment.</p>
+            </div>
+          </div>
+          <!-- Actions inside white pane -->
+          <div class="select-car-actions">
+            <button class="cancel" (click)="onClose()">Cancel</button>
+            <div class="footer-right">
+              <button class="continue" [disabled]="!selectedOptionId || isLoadingPackages" (click)="onContinue()">Continue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Info (header outside the white card) -->
+      <div *ngIf="activeTabId === 'customer-info'" class="customer-info-tab">
+        <div class="customer-header">
+          <h3 class="section-title">Customer Information</h3>
+        </div>
+        <div class="ci-full">
+          <div class="ci-content">
+            <form class="ci-grid" (ngSubmit)="$event.preventDefault()">
+              <app-custom-input
+                label="First Name"
+                placeholder="e.g. Emma"
+                type="text"
+                [required]="true"
+                [validationRules]="firstNameValidation"
+                [showValidation]="true"
+                [(value)]="customerForm.firstName">
+              </app-custom-input>
+              
+              <app-custom-input
+                label="Last Name"
+                placeholder="e.g. Jackson"
+                type="text"
+                [required]="true"
+                [(value)]="customerForm.lastName">
+              </app-custom-input>
+              
+              <app-custom-input
+                label="Phone Number"
+                placeholder="e.g. +1 (930) 947 2749"
+                type="tel"
+                [required]="true"
+                [validationRules]="phoneValidation"
+                [showValidation]="true"
+                [(value)]="customerForm.phone">
+              </app-custom-input>
+              
+              <app-custom-input
+                label="Email"
+                placeholder="e.g. emma.j@gmail.com"
+                type="email"
+                [required]="true"
+                [validationRules]="emailValidation"
+                [showValidation]="true"
+                [(value)]="customerForm.email">
+              </app-custom-input>
+            </form>
+          </div>
+          <div class="ci-actions">
+            <button class="cancel" (click)="onClose()">Cancel</button>
+            <div class="footer-right">
+              <button class="back" (click)="onBack()">Back</button>
+              <button class="continue" 
+                      [disabled]="!isCustomerFormValid || isCheckingCustomer || isCreatingCustomer" 
+                      (click)="onContinue()">
+                <span *ngIf="isCheckingCustomer">Checking...</span>
+                <span *ngIf="isCreatingCustomer">Creating...</span>
+                <span *ngIf="!isCheckingCustomer && !isCreatingCustomer">Continue</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Tab -->
+      <div *ngIf="activeTabId === 'payment'" class="payment-tab">
+        <!-- Order Creation Loader -->
+        <div *ngIf="isCreatingOrder" class="order-creation-loader">
+          <div class="loading-spinner"></div>
+          <p>Creating your order...</p>
+          <p class="loader-subtitle">Please wait while we prepare your payment</p>
+        </div>
+
+        <!-- Payment Content (hidden while creating order) -->
+        <div *ngIf="!isCreatingOrder" class="payment-header">
+          <h3 class="section-title">Payment Details</h3>
+          <button class="show-summary-btn">Show Summary</button>
+        </div>
+        <div *ngIf="!isCreatingOrder" class="ci-full">
+          <div class="ci-content">
+            <!-- Payment Method Selection -->
+            <div class="payment-methods">
+              <div class="payment-method" 
+                   [class.selected]="paymentForm.method === 'card'" 
+                   (click)="selectPaymentMethod('card')">
+                <div class="method-content">
+                  <div class="method-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                      <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+                  <div class="method-info">
+                    <div class="method-title">Card Payment</div>
+                    <div class="method-description">Enter card details to make payment</div>
+                  </div>
+                </div>
+                <div class="method-radio" [class.checked]="paymentForm.method === 'card'"></div>
+              </div>
+
+              <div class="payment-method" 
+                   [class.selected]="paymentForm.method === 'link'" 
+                   (click)="selectPaymentMethod('link')">
+                <div class="method-content">
+                  <div class="method-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="method-info">
+                    <div class="method-title">Payment Link</div>
+                    <div class="method-description">Send payment link to customer</div>
+                  </div>
+                </div>
+                <div class="method-radio" [class.checked]="paymentForm.method === 'link'"></div>
+              </div>
+            </div>
+
+            <!-- Card Payment Form - Only shown when card payment is selected -->
+            <div *ngIf="paymentForm.method === 'card'" class="card-payment-form">
+              <div class="form-field">
+                <div *ngIf="isStripeLoading" class="stripe-loading">
+                  <div class="loading-spinner"></div>
+                  <span>Loading payment form...</span>
+                </div>
+                <div id="card-element" class="stripe-card-element" [style.display]="isStripeLoading ? 'none' : 'block'"></div>
+                <div id="card-errors" class="stripe-error" role="alert"></div>
+              </div>
+            </div>
+
+            <!-- Phone Number Field - Only shown for payment link -->
+            <div *ngIf="paymentForm.method === 'link'" class="phone-section">
+              <label class="payment-label">Phone Number</label>
+              <div class="phone-input-wrapper">
+                <input type="tel" 
+                       class="payment-input" 
+                       [(ngModel)]="paymentForm.phoneNumber" 
+                       name="phoneNumber"
+                       placeholder="+1 (930) 947 2749">
+              </div>
+            </div>
+          </div>
+          <!-- Actions -->
+          <div class="ci-actions">
+            <button class="cancel" (click)="onClose()">Cancel</button>
+            <div class="footer-right">
+              <button class="back" (click)="onBack()">Back</button>
+              <button class="send-link" 
+                      [disabled]="!isPaymentFormValid() || isProcessingPayment" 
+                      (click)="paymentForm.method === 'card' ? processStripePayment() : onContinue()">
+                <span *ngIf="!isProcessingPayment">
+                  {{ paymentForm.method === 'card' ? 'Checkout' : 'Send Link' }}
+                </span>
+                <span *ngIf="isProcessingPayment">
+                  <div class="loading-spinner"></div>
+                  Processing...
+                </span>
+              </button>
+              
+              <!-- Debug button (temporary) -->
+              <button type="button" 
+                      style="margin-left: 10px; padding: 5px 10px; background: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; font-size: 12px;"
+                      (click)="debugPaymentValidation()">
+                Debug
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+
+      <!-- Vehicle Details Tab -->
+      <div *ngIf="activeTabId === 'vehicle-details'" class="vehicle-details-tab">
+        <div class="vehicle-header">
+          <h3 class="section-title">Vehicle Details</h3>
+          <span class="add-vehicle-link" 
+                (click)="onToggleFamilyPlan()">
+            + Add Vehicle{{ isFamilyPlanEnabled ? '' : ' (Family Plan)' }}
+          </span>
+        </div>
+        
+        <div class="vd-full">
+          <div class="vd-content">
+            <!-- Single Vehicle Form (for non-family plans) -->
+                           <div *ngIf="!isSelectedPackageFamilyPlan" class="single-vehicle-section">
+                 <div class="vehicle-slot-form">
+                   <div class="vehicle-slot-header">
+                     <h5>Add Vehicle</h5>
+                   </div>
+
+                   <app-add-vehicle-form
+                     [vehicleForm]="vehicleForm"
+                     [vehicleData]="vehicleData"
+                     [vehicleErrorMessage]="vehicleErrorMessage"
+                     [isLoadingVehicle]="isLoadingVehicle"
+                     [showBookingCheckbox]="false"
+                     [isBookingChecked]="true"
+                     [isBookingDisabled]="true"
+                     [showHeader]="false"
+                     (vehicleFormChange)="onVehicleFormChange($event)"
+                     (vehicleDataChange)="onVehicleDataChange($event)"
+                     (vehicleErrorMessageChange)="onVehicleErrorMessageChange($event)"
+                     (isLoadingVehicleChange)="onIsLoadingVehicleChange($event)"
+                     (bookingChange)="onBookingChange($event)">
+                   </app-add-vehicle-form>
+                 </div>
+               </div>
+
+            <!-- Family Plan Vehicle Management -->
+            <div *ngIf="isSelectedPackageFamilyPlan" class="family-plan-section">
+              <!-- Individual Vehicle Forms -->
+              <div *ngFor="let slot of familyVehicleSlots; let i = index; trackBy: trackByVehicleSlot" 
+                   class="vehicle-slot-form">
+                <div class="vehicle-slot-header">
+                  <h5>Vehicle {{ i + 1 }}</h5>
+                  <button *ngIf="familyVehicleSlots.length > 1" 
+                          class="remove-vehicle-btn"
+                          (click)="removeFamilyVehicle(i)">
+                    <img src="assets/images/vehicle/delete-icon.svg" alt="Remove vehicle" width="16" height="16">
+                  </button>
+                </div>
+                
+                <app-add-vehicle-form
+                  [vehicleForm]="getFamilyVehicleForm(i)"
+                  [vehicleData]="slot.vehicleData"
+                  [vehicleErrorMessage]="slot.errorMessage"
+                  [isLoadingVehicle]="slot.isLoading"
+                  [showBookingCheckbox]="true"
+                  [isBookingChecked]="slot.bookForWash"
+                  [isBookingDisabled]="false"
+                  [isRadioButton]="true"
+                  [showHeader]="false"
+                  (vehicleFormChange)="onFamilyVehicleFormChange($event, i)"
+                  (vehicleDataChange)="onFamilyVehicleDataChange($event, i)"
+                  (vehicleErrorMessageChange)="onFamilyVehicleErrorMessageChange($event, i)"
+                  (isLoadingVehicleChange)="onFamilyIsLoadingVehicleChange($event, i)"
+                  (bookingChange)="onFamilyBookingChange($event, i)">
+                </app-add-vehicle-form>
+              </div>
+              
+            </div>
+          </div>
+          
+          <div class="vd-actions">
+            <button class="cancel" (click)="onClose()">Cancel</button>
+            <div class="footer-right">
+              <button class="back" (click)="onBack()">Back</button>
+              <button class="continue" [disabled]="!isVehicleFormValid" (click)="onContinue()">Continue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  
+  </div>
+
+  <!-- Payment Success Modal -->
+  <app-payment-success-modal
+    [isOpen]="showPaymentSuccess"
+    [phoneNumber]="paymentForm.phoneNumber"
+    (close)="onPaymentSuccessClose()"
+    (resendLink)="onResendLink()"
+  ></app-payment-success-modal>
+
+  <!-- Duplicate Customer Modal -->
+  <app-duplicate-customer-modal
+    [isOpen]="isDuplicateModalOpen"
+    [existingCustomer]="existingCustomer"
+    [isCreatingCustomer]="isCreatingCustomer"
+    (closeModal)="onCloseDuplicateModal()"
+    (updateExisting)="onUpdateExistingCustomer()"
+    (createNew)="onCreateNewCustomer()">
+  </app-duplicate-customer-modal>
+</div>
+
+<!-- Templates -->
+<!-- Vehicle-related templates have been removed -->
+
+

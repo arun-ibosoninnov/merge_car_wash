@@ -1,0 +1,133 @@
+.customer-information-container {
+    display: flex;
+    flex-direction: column;
+    // gap: 16px;
+  
+    height: 100%;
+  
+    .title {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 30px;
+      color: #101223;
+    }
+
+    .add-vehicle-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #326FD1;
+      cursor: pointer;
+      margin: 0;
+      padding: 8px 0;
+      transition: all 0.2s ease;
+      text-decoration: underline;
+
+      &:hover {
+        color: #2452B0;
+        
+        svg path {
+          stroke: #2452B0;
+        }
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+
+      svg {
+        flex-shrink: 0;
+      }
+    }
+  
+    .form-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+      background-color: #ffffff;
+      border-radius: 12px;
+  
+      .form-content {
+        padding: 20px;
+        flex-grow: 1;
+        max-height: calc(100vh - 315px);
+        overflow: auto;
+      }
+  
+      .form-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px;
+        border-top: 1px solid #f3f5f9;
+  
+        .cancel-button {
+          background: none;
+          border: none;
+          color: #15172e;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+  
+        .cta-buttons {
+          display: flex;
+          gap: 12px;
+  
+          .back-button {
+            padding: 14px 20px;
+            background-color: #f1f2f9;
+            border: none;
+            border-radius: 6px;
+            color: #15172e;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+          }
+  
+          .continue-button {
+            padding: 14px 20px;
+            background-color: #101223;
+            border: none;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+
+            &.disabled,
+            &:disabled {
+              background-color: #e9eaec;
+              color: #a7abb3;
+              cursor: not-allowed;
+              opacity: 0.6;
+            }
+          }
+        }
+      }
+    }
+  }
+.card-view{
+  background-color: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.add-vehicle-actions{
+  width: 100%;
+    text-align: right;
+    .btn{
+      margin-left: 16px;
+    }
+ 
+}
+.add-vehicle-link{
+  float: right;
+}
+.title-container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

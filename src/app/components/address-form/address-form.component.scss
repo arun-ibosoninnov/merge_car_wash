@@ -1,0 +1,147 @@
+@import 'styles';
+
+.wrapper {
+  padding-bottom: 24px;
+}
+.address-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .form-row {
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+  }
+
+  .form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #344054;
+    }
+
+    .form-control {
+      padding: 10px 14px;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+      box-sizing: border-box;
+
+      &::placeholder {
+        color: #667085;
+      }
+
+      &.is-invalid {
+        border-color: #E24C4C;
+        // box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+      }
+    }
+
+    .invalid-feedback {
+      display: block;
+      width: 100%;
+      margin-top: -3px;
+      font-size: 12px;
+      color: #E24C4C;
+      line-height: 1.4;
+    }
+
+    .select-wrapper {
+      position: relative;
+      width: 100%;
+
+      select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        width: 100%;
+        cursor: pointer;
+      }
+
+      .chevron-icon {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+.text-danger {
+  color: $text-negative-additional-red;
+  font-size: 12px;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+
+  @media screen and (max-width: 880px) {
+    margin-top: 0px;
+  }
+}
+
+.btn {
+  padding: 14px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-cancel {
+  background-color: $surface-oxford-blue-secondary;
+  color: $text-primary;
+}
+
+.btn-change {
+  background-color: $text-negative-secondary;
+  color: $text-negative-primary;
+}
+
+.btn-change:not(:disabled) {
+  background-color: $text-negative-additional-blue;
+}
+@media (max-width: 880px) {
+  .address-form {
+    .form-row {
+      flex-direction: column;
+    }
+  }
+}
+
+// Spinner animation
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Small spinner for button
+.spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+// Saving content styles
+.saving-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

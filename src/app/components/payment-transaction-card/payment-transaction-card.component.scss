@@ -1,0 +1,11 @@
+.history-entry { border: 1px solid #e9eaec; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #ffffff; }
+.history-entry .entry-header { display: flex; justify-content: space-between; align-items: center; }
+.history-entry .date { color: #15172e; font-weight: 600; }
+.history-entry .link.download { display: inline-flex; align-items: center; gap: 6px; color: #1f3fe0; background: none; border: none; cursor: pointer; font-weight: 600; text-decoration: underline; }
+.history-entry .line-item { display: flex; justify-content: space-between; color: #555962; }
+.history-entry .total { font-weight: 700; color: #15172e; }
+
+/* Local divider to respect view encapsulation */
+.history-entry .divider { height: 1px; background-color: #E9EAEC; margin: 16px 0 12px; width: 100%; }
+
+

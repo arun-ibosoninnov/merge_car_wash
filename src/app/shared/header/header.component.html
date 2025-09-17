@@ -1,0 +1,26 @@
+<div class="header-container" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <div class="desktop-header">
+    <div class="header-content">
+      <div class="quick-drawer-button">
+        <img src="assets/images/plus.svg" alt="Plus Icon" />
+      </div>
+      <div class="notification-bell">
+        <img src="assets/images/bell.svg" alt="Bell Icon" />
+        <div class="badge">20</div>
+      </div>
+      <div class="user-avatar" (click)="toggleProfileDropdown()">
+        <img *ngIf="hasProfileImage" [src]="getProfileImage()" class="avatar-image" alt="User Avatar" />
+        <span *ngIf="!hasProfileImage" class="avatar-initials">{{ initials }}</span>
+      </div>
+      <app-profile-dropdown *ngIf="isProfileDropdownOpen"></app-profile-dropdown>
+    </div>
+  </div>
+  <div class="mobile-header">
+    <img src="/assets/122.png" alt="Logo" class="mobile-logo" />
+    <div class="mobile-menu-icon" (click)="toggleMobileNav()">
+      <img *ngIf="!isMobileNavOpen" src="assets/images/menu.svg" alt="Menu" />
+      <span *ngIf="isMobileNavOpen">Close</span>
+    </div>
+  </div>
+</div>
+ 

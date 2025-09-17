@@ -1,0 +1,158 @@
+.campaign-metrics-container {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+ 
+  margin: 24px 0 0 0;
+}
+
+.metric-card {
+  flex: 1;
+  border-radius: 10px;
+  padding: 20px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.title-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.metric-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #FFFFFF;
+}
+
+.info-icon {
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.values-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.flex-end {
+  justify-content: flex-end;
+}
+
+.primary-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.26em;
+  color: #FFFFFF;
+  text-align: left;
+}
+
+.secondary-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.26em;
+  color: #FFFFFF;
+  text-align: right;
+  flex: 1;
+}
+
+.labels-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.label-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.label-with-change {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.label-only {
+  display: flex;
+  align-items: center;
+}
+
+.change-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.26em;
+  color: #FFFFFF;
+}
+
+.label-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4em;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+  .campaign-metrics-container {
+    flex-wrap: wrap;
+  }
+  
+  .metric-card {
+    min-width: calc(50% - 6px);
+  }
+}
+
+@media (max-width: 768px) {
+  .campaign-metrics-container {
+    flex-direction: column;
+  }
+  
+  .metric-card {
+    min-width: 100%;
+  }
+  
+  .values-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .primary-value,
+  .secondary-value {
+    text-align: left;
+  }
+}

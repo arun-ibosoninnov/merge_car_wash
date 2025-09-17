@@ -1,0 +1,206 @@
+<!-- Filter Modal Backdrop -->
+<div 
+  *ngIf="isVisible" 
+  class="modal-backdrop"
+  (click)="onBackdropClick($event)"
+  role="dialog" 
+  aria-modal="true" 
+  aria-labelledby="filter-modal-title"
+>
+  <!-- Filter Modal -->
+  <div class="filter-modal" (click)="$event.stopPropagation()">
+    
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 id="filter-modal-title" class="modal-title">Filters</h2>
+        <button 
+          class="close-button" 
+          (click)="onClose()"
+          aria-label="Close filter modal"
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3L3 9M3 3L9 9" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="modal-content">
+      <div class="filters-container">
+        
+        <!-- Service Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">Service</h3>
+          <div class="filter-options">
+                         <div class="filter-row">
+               <div *ngFor="let service of services.slice(0, 2)" class="checkbox-item">
+                 <div class="checkbox-wrapper">
+                   <p-checkbox 
+                     [(ngModel)]="service.checked" 
+                     [binary]="true" 
+                     [inputId]="'service-' + service.value"
+                   ></p-checkbox>
+                   <label [for]="'service-' + service.value" class="checkbox-label">{{ service.label }}</label>
+                 </div>
+               </div>
+             </div>
+                         <div class="filter-row">
+               <div *ngFor="let service of services.slice(2, 4)" class="checkbox-item">
+                 <div class="checkbox-wrapper">
+                   <p-checkbox 
+                     [(ngModel)]="service.checked" 
+                     [binary]="true" 
+                     [inputId]="'service-' + service.value"
+                   ></p-checkbox>
+                   <label [for]="'service-' + service.value" class="checkbox-label">{{ service.label }}</label>
+                 </div>
+               </div>
+             </div>
+                         <div class="filter-row">
+               <div *ngFor="let service of services.slice(4, 6)" class="checkbox-item">
+                 <div class="checkbox-wrapper">
+                   <p-checkbox 
+                     [(ngModel)]="service.checked" 
+                     [binary]="true" 
+                     [inputId]="'service-' + service.value"
+                   ></p-checkbox>
+                   <label [for]="'service-' + service.value" class="checkbox-label">{{ service.label }}</label>
+                 </div>
+               </div>
+             </div>
+          </div>
+        </div>
+
+        <!-- Employee Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">Employee</h3>
+          <div class="filter-options">
+                         <div class="filter-row">
+               <div *ngFor="let employee of employees.slice(0, 2)" class="checkbox-item">
+                 <div class="checkbox-wrapper">
+                   <p-checkbox 
+                     [(ngModel)]="employee.checked" 
+                     [binary]="true" 
+                     [inputId]="'employee-' + employee.value"
+                   ></p-checkbox>
+                   <label [for]="'employee-' + employee.value" class="checkbox-label">{{ employee.label }}</label>
+                 </div>
+               </div>
+             </div>
+                         <div class="filter-row">
+               <div *ngFor="let employee of employees.slice(2, 4)" class="checkbox-item">
+                 <div class="checkbox-wrapper">
+                   <p-checkbox 
+                     [(ngModel)]="employee.checked" 
+                     [binary]="true" 
+                     [inputId]="'employee-' + employee.value"
+                   ></p-checkbox>
+                   <label [for]="'employee-' + employee.value" class="checkbox-label">{{ employee.label }}</label>
+                 </div>
+               </div>
+             </div>
+                         <div class="filter-row">
+               <div *ngFor="let employee of employees.slice(4, 6)" class="checkbox-item">
+                 <div class="checkbox-wrapper">
+                   <p-checkbox 
+                     [(ngModel)]="employee.checked" 
+                     [binary]="true" 
+                     [inputId]="'employee-' + employee.value"
+                   ></p-checkbox>
+                   <label [for]="'employee-' + employee.value" class="checkbox-label">{{ employee.label }}</label>
+                 </div>
+               </div>
+             </div>
+          </div>
+        </div>
+
+        <!-- Location Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">Location</h3>
+          <div class="filter-options">
+            <div class="filter-row">
+               <div *ngFor="let location of locations" class="checkbox-item">
+                 <div class="checkbox-wrapper">
+                   <p-checkbox 
+                     [ngModel]="location.checked" 
+                     [binary]="true" 
+                     [inputId]="'location-' + location.value"
+                     (onChange)="onLocationChange(location)"
+                   ></p-checkbox>
+                   <label [for]="'location-' + location.value" class="checkbox-label">{{ location.label }}</label>
+                 </div>
+               </div>
+             </div>
+                
+          </div>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">Status</h3>
+          <div class="filter-options">
+                         <div class="filter-row">
+               <div *ngFor="let status of statuses.slice(0, 2)" class="checkbox-item">
+                 <div class="checkbox-wrapper">
+                   <p-checkbox 
+                     [(ngModel)]="status.checked" 
+                     [binary]="true" 
+                     [inputId]="'status-' + status.value"
+                   ></p-checkbox>
+                   <label [for]="'status-' + status.value" class="checkbox-label">{{ status.label }}</label>
+                 </div>
+               </div>
+             </div>
+                         <div class="filter-row">
+               <div *ngFor="let status of statuses.slice(2, 4)" class="checkbox-item">
+                 <div class="checkbox-wrapper">
+                   <p-checkbox 
+                     [(ngModel)]="status.checked" 
+                     [binary]="true" 
+                     [inputId]="'status-' + status.value"
+                   ></p-checkbox>
+                   <label [for]="'status-' + status.value" class="checkbox-label">{{ status.label }}</label>
+                 </div>
+               </div>
+             </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scrollbar -->
+      <div class="scrollbar"></div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button 
+        class="btn btn-tertiary btn-medium"
+        (click)="onClearFilters()"
+        [disabled]="!hasActiveFilters()"
+        [ngClass]="{'disabled': !hasActiveFilters()}"
+      >
+        Clear Filters
+      </button>
+      <div class="action-buttons">
+        <button 
+          class="btn btn-secondary btn-medium"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+        <button 
+          class="btn btn-primary btn-medium"
+          (click)="onApplyFilters()"
+          [disabled]="!hasActiveFilters()"
+          [ngClass]="{'disabled': !hasActiveFilters()}"
+        >
+          Apply Filters
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

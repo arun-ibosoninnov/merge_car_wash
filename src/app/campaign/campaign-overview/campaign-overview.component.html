@@ -1,0 +1,63 @@
+<div class="overview-container">
+  <!-- Title Section -->
+  <div class="title-section">
+    <h3 class="section-title">Overview</h3>
+    <button class="edit-btn">
+      <span class="edit-text">Edit</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6.8737 1.79168L9.20703 4.12502M1.33203 9.66668H3.66536L9.79037 3.54168C10.0998 3.23226 10.2736 2.8126 10.2736 2.37501C10.2736 1.93743 10.0998 1.51777 9.79037 1.20835C9.48095 0.898928 9.06128 0.725098 8.6237 0.725098C8.18611 0.725098 7.76645 0.898928 7.45703 1.20835L1.33203 7.33335V9.66668Z" stroke="#1B5BFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Campaign Details Card -->
+  <div class="campaign-details-card">
+    <!-- Campaign Header -->
+    <div class="campaign-header">
+      <div class="campaign-title-section">
+        <h4 class="campaign-title">{{ campaign.campaign_name }}</h4>
+      </div>
+      <p class="campaign-description">
+        Group of first time users who get Way Earnings on using Summer coupon code.
+      </p>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Campaign Details Grid -->
+    <div class="details-grid">
+      <!-- Date of Incident -->
+      <div class="detail-item">
+        <div class="detail-label">DATE OF INCIDENT</div>
+        <div class="detail-value">{{ campaign.start_date }}</div>
+      </div>
+
+      <!-- Platform -->
+      <div class="detail-item">
+        <div class="detail-label">PLATFORM</div>
+        <div class="detail-value">{{ campaign.platforms.join(', ') }}</div>
+      </div>
+
+      <!-- User Segment -->
+      <div class="detail-item">
+        <div class="detail-label">USER SEGMENT</div>
+        <div class="detail-value">
+          {{ campaign.user_segment }}
+          <span class="user-count">(Total: 48 users)</span>
+        </div>
+      </div>
+
+      <!-- Locations -->
+      <div class="detail-item">
+        <div class="detail-label">LOCATIONS</div>
+        <div class="detail-value" 
+             [title]="getLocationTooltipText()">
+          <span *ngFor="let location of campaign.location_list; let last = last">
+            {{ location }}<span *ngIf="!last">, </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

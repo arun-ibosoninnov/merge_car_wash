@@ -1,0 +1,152 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onClose()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <div class="title-section">
+          <h2 class="modal-title">Generate Invoice</h2>
+          <p class="modal-subtitle">Create an invoice for {{ data?.fleetName || 'ABC Corporation' }}.</p>
+        </div>
+        <button class="close-button" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M1 1L11 11M1 11L11 1" stroke="#555963" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Divider removed to fix duplicate line issue -->
+
+    <!-- Content -->
+    <div class="modal-content">
+      <!-- Invoice Period Section -->
+      <div class="form-section" [class.radio-open]="showRadioGroup()">
+        <label class="form-label">Invoice Period</label>
+        <div class="radio-group-container">
+          <div class="radio-trigger" (click)="toggleRadioGroup()">
+            <span class="trigger-text">{{ invoicePeriod() || 'Current Month' }}</span>
+            <svg class="trigger-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3.5 5.5L7 9L10.5 5.5" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="radio-group-card" *ngIf="showRadioGroup()">
+            <div class="radio-options">
+              <label class="radio-item">
+                <input 
+                  type="radio" 
+                  name="invoicePeriod" 
+                  value="Current Month"
+                  [checked]="invoicePeriod() === 'Current Month'"
+                  (change)="onInvoicePeriodChange($any($event.target).value)"
+                  class="radio-input">
+                <span class="radio-custom"></span>
+                <span class="radio-label">Current Month</span>
+              </label>
+              <label class="radio-item">
+                <input 
+                  type="radio" 
+                  name="invoicePeriod" 
+                  value="Previous Month"
+                  [checked]="invoicePeriod() === 'Previous Month'"
+                  (change)="onInvoicePeriodChange($any($event.target).value)"
+                  class="radio-input">
+                <span class="radio-custom"></span>
+                <span class="radio-label">Previous Month</span>
+              </label>
+              <div class="custom-option">
+                <label class="radio-item">
+                  <input 
+                    type="radio" 
+                    name="invoicePeriod" 
+                    value="Custom"
+                    [checked]="invoicePeriod() === 'Custom'"
+                    (change)="onInvoicePeriodChange($any($event.target).value)"
+                    class="radio-input">
+                  <span class="radio-custom"></span>
+                  <span class="radio-label">Custom</span>
+                </label>
+                                 <div class="custom-date-inputs" *ngIf="invoicePeriod() === 'Custom'">
+                   <p-calendar
+                     placeholder="17/03/2022"
+                     [(ngModel)]="startDate"
+                     (onSelect)="onStartDateChange($event)">
+                   </p-calendar>
+                   <p-calendar
+                     placeholder="End Date"
+                     [(ngModel)]="endDate"
+                     (onSelect)="onEndDateChange($event)">
+                   </p-calendar>
+                 </div>
+              </div>
+            </div>
+            <div class="radio-actions">
+              <button class="btn btn-small btn-tertiary">Clear</button>
+              <div class="action-buttons">
+                <button class="btn btn-small btn-secondary">Cancel</button>
+                <button class="btn btn-small btn-primary">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Include Services Section -->
+      <div class="services-section">
+        <label class="form-label">Include Services</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input 
+              type="checkbox" 
+              [checked]="includeAllServices()"
+              (change)="onAllServicesChange($any($event.target).checked)"
+              class="checkbox-input">
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">All Services</span>
+          </label>
+          <label class="checkbox-item">
+            <input 
+              type="checkbox" 
+              [checked]="includeTax()"
+              (change)="onIncludeTaxChange($any($event.target).checked)"
+              class="checkbox-input">
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">Include Tax</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Invoice Summary -->
+      <div class="invoice-summary">
+        <div class="summary-content">
+          <div class="summary-row">
+            <div class="summary-labels">
+              <span class="summary-label">Total Vehicles:</span>
+              <span class="summary-label">Price per Vehicle:</span>
+              <span class="summary-label">Subtotal:</span>
+              <span class="summary-label">Tax (8%):</span>
+            </div>
+            <div class="summary-values">
+              <span class="summary-value">{{ data?.totalVehicles || 12 }}</span>
+              <span class="summary-value">${{ (data?.pricePerVehicle || 49.99).toFixed(2) }}</span>
+              <span class="summary-value">${{ subtotal().toFixed(2) }}</span>
+              <span class="summary-value">${{ taxAmount().toFixed(2) }}</span>
+            </div>
+          </div>
+          <div class="grand-total-row">
+            <span class="grand-total-label">Grand Total:</span>
+            <span class="grand-total-value">${{ grandTotal().toFixed(2) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <div class="footer-buttons">
+        <button class="btn btn-large btn-secondary" (click)="onClose()">Cancel</button>
+        <button class="btn btn-large btn-primary" (click)="onGenerate()">Generate</button>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,140 @@
+<div class="app-container">
+    <app-side-nav></app-side-nav>
+    <div class="main-content">
+      <app-header></app-header>
+      <div class="setting">
+        <div>
+          <div class="h7">Dashboard</div>
+        <p class="p5">Track data and analytics of your car wash business.</p>
+        </div>
+        
+      </div>
+        
+        <app-tab-view 
+          [tabs]="dashboardTabs" 
+          [defaultActiveTab]="activeTab"
+          (tabChange)="onTabChange($event)">
+          
+          <!-- Tab Content -->
+          <div class="tab-content-wrapper">
+            <!-- New child components -->
+            <div *ngIf=" activeTab === 'Revenue'" class="tab-panel">
+              <app-revenue-tab
+                [selectedPeriod]="selectedPeriod"
+                [isDropdownOpen]="isDropdownOpen"
+                [periodOptions]="periodOptions"
+                 [selectedLocation]="selectedLocation"
+                 [selectedLocationLabel]="selectedLocationLabel"
+                 [isLocationDropdownOpen]="isLocationDropdownOpen"
+                 [locationOptions]="locationOptions"
+                [dashboardStats]="dashboardStats"
+                [topSellingService]="topSellingService"
+                [revenueByServiceData]="revenueByServiceData"
+                [revenueByServiceOptions]="revenueByServiceOptions"
+                [revenueTrendData]="revenueTrendData"
+                [revenueTrendOptions]="revenueTrendOptions"
+                [avgRevenuePerTeamData]="avgRevenuePerTeamData"
+                [avgRevenuePerTeamOptions]="avgRevenuePerTeamOptions"
+                [isInitialLoad]="isInitialLoad"
+                [hasAppliedFilters]="hasAppliedFilters"
+                (toggleDropdown)="toggleDropdown()"
+                 (selectPeriod)="selectPeriod($event)"
+                 (toggleLocationDropdown)="toggleLocationDropdown()"
+                 (selectLocation)="selectLocation($event)"
+                 [revenueStatsData]="revenueStatsData">
+              </app-revenue-tab>
+            </div>
+
+            <div *ngIf=" activeTab === 'Customer'" class="tab-panel">
+              <app-customer-tab
+                [customerDashboardStats]="customerDashboardStats"
+                [newVsReturningData]="newVsReturningData"
+                [serviceOptinStats]="serviceOptinStats"
+                [newVsReturningTrendData]="newVsReturningTrendData"
+                [newVsReturningTrendOptions]="newVsReturningTrendOptions"
+                [visitFrequencyData]="visitFrequencyData"
+                [visitFrequencyOptions]="visitFrequencyOptions"
+                [monthlyAcquisitionData]="monthlyAcquisitionData"
+                [monthlyAcquisitionOptions]="monthlyAcquisitionOptions"
+                [selectedPeriod]="selectedPeriod"
+                [isDropdownOpen]="isDropdownOpen"
+                [periodOptions]="periodOptions"
+                [selectedLocation]="selectedLocation"
+                [selectedLocationLabel]="selectedLocationLabel"
+                [isLocationDropdownOpen]="isLocationDropdownOpen"
+                [locationOptions]="locationOptions"
+                (toggleDropdown)="toggleDropdown()"
+                [isInitialLoad]="isInitialLoad"
+                [hasAppliedFilters]="hasAppliedFilters"
+                (selectPeriod)="selectPeriod($event)"
+                (toggleLocationDropdown)="toggleLocationDropdown()"
+                (selectLocation)="selectLocation($event)"
+                [customerStatsData]="customerStatsData">
+              </app-customer-tab>
+            </div>
+
+            <div *ngIf=" activeTab === 'Car Wash'" class="tab-panel">
+              <app-car-wash-tab
+                [selectedCarWashPeriod]="selectedPeriod"
+                [isCarWashDropdownOpen]="isCarWashDropdownOpen"
+                [periodOptions]="periodOptions"
+                [carWashDashboardStats]="carWashDashboardStats"
+                [washesByHourData]="washesByHourData"
+                [washesByHourOptions]="washesByHourOptions"
+                [washesByServiceTypeData]="washesByServiceTypeData"
+                [washesByServiceTypeOptions]="washesByServiceTypeOptions"
+                [selectedLocation]="selectedLocation"
+                [selectedLocationLabel]="selectedLocationLabel"
+                [isInitialLoad]="isInitialLoad"
+                [hasAppliedFilters]="hasAppliedFilters"
+                [isLocationDropdownOpen]="isLocationDropdownOpen"
+                [locationOptions]="locationOptions"
+                (toggleCarWashDropdown)="toggleCarWashDropdown()"
+                (selectCarWashPeriod)="selectCarWashPeriod($event)"
+                (toggleLocationDropdown)="toggleLocationDropdown()"
+                (selectLocation)="selectLocation($event)"
+                [carWashStatsData]="carWashStatsData">
+              </app-car-wash-tab>
+            </div>
+
+            <div *ngIf=" activeTab === 'Campaign Management'" class="tab-panel">
+              <app-campaign-tab
+                [selectedCampaignPeriod]="selectedPeriod"
+                [isCampaignDropdownOpen]="isCampaignDropdownOpen"
+                [campaignDashboardStats]="campaignDashboardStats"
+                [campaignBottomStats]="campaignBottomStats"
+                [periodOptions]="periodOptions"
+                [selectedCampaignType]="selectedCampaignType"
+                [isCampaignTypeDropdownOpen]="isCampaignTypeDropdownOpen"
+                [campaignTypeOptions]="campaignTypeOptions"
+                [selectedCampaignName]="selectedCampaignName"
+                [isCampaignNameDropdownOpen]="isCampaignNameDropdownOpen"
+                [campaignNameOptions]="campaignNameOptions"
+                [campaignPerformanceTrendData]="campaignPerformanceTrendData"
+                [campaignPerformanceTrendOptions]="campaignPerformanceTrendOptions"
+                [campaignFunnelData]="campaignFunnelData"
+                [campaignFunnelOptions]="campaignFunnelOptions"
+                [selectedLocation]="selectedLocation"
+                [selectedLocationLabel]="selectedLocationLabel"
+                [isLocationDropdownOpen]="isLocationDropdownOpen"
+                [locationOptions]="locationOptions"
+                [isInitialLoad]="isInitialLoad"
+                [hasAppliedFilters]="hasAppliedFilters"
+                (toggleCampaignDropdown)="toggleCampaignDropdown()"
+                (selectCampaignPeriod)="selectCampaignPeriod($event)"
+                (toggleCampaignTypeDropdown)="toggleCampaignTypeDropdown()"
+                (selectCampaignType)="selectCampaignType($event)"
+                (toggleCampaignNameDropdown)="toggleCampaignNameDropdown()"
+                (selectCampaignName)="selectCampaignName($event)"
+                (toggleLocationDropdown)="toggleLocationDropdown()"
+                (selectLocation)="selectLocation($event)">
+              </app-campaign-tab>
+            </div>
+            
+          </div>
+          
+        </app-tab-view>
+      
+    </div>
+</div>
+

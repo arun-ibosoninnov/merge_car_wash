@@ -1,0 +1,49 @@
+```<div class="email-container" style="max-width:600px; margin:0 auto;">
+    <!-- Header -->
+    <div class="header" style="padding:32px 20px; border-bottom:1px solid #E9EAEC;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <img src="${logo || S3_BASE_URL + '/halo-logo.png'}" 
+             alt="${shopName || 'Halo Car Wash'}" 
+             style="height:24px;" />
+        <div style="font-size:10px; letter-spacing:0.18em; color:#717683;">
+          ${shopName || 'halocarwash.com'}
+        </div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div style="padding:20px;">
+      <h1 style="font-size:24px; font-weight:700; margin-top:32px; color:#15172E;">
+        Welcome to the <span style="color:#079271;">${shopName || 'Halo Car Wash'}!</span>
+      </h1>
+      <p style="font-size:14px; color:#555963;">Hi ${employeeName},</p>
+      <p style="font-size:14px; color:#555963;">
+        Welcome to the ${shopName || 'Halo Car Wash'} team! An account has been created for you in our CRM.
+        Please find your login credentials below.
+      </p>
+
+      <!-- Login box -->
+      <div style="border:1px solid #E9EAEC; border-radius:10px; padding:20px; margin:24px 0;">
+        <p style="margin:0 0 10px; font-weight:bold;">Login details</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Password:</strong> ${tempPassword}</p>
+        <p style="font-size:13px; color:#717683; margin-top:15px;">
+          We recommend you log in and change your password at your earliest convenience.
+        </p>
+        <a href="${loginUrl || '#'}" 
+           style="display:block; text-align:center; background:#0CF0BB; color:#023126; 
+                  padding:12px 20px; border-radius:6px; text-decoration:none; font-weight:bold;">
+          Login to CRM
+        </a>
+      </div>
+
+      <p style="margin-top:24px; font-size:14px; color:#555963;">Best regards,</p>
+      <p style="font-size:16px; font-weight:700; color:#15172E;">${shopName || 'Halo Car Wash'} Team</p>
+    </div>
+
+    <!-- Footer -->
+    <div style="background:#FAFAFA; padding:12px 20px; text-align:center; font-size:12px; color:#717683;">
+      © 2025 ${shopName || 'Halo Car Wash'}. All rights reserved.<br/>
+      371 7th Ave, New York, NY 10001
+    </div>
+  </div>```

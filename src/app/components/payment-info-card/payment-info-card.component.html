@@ -1,0 +1,28 @@
+<div class="payment-info-card">
+  <div class="payment-info-grid">
+    <div class="grid-col">
+      <div class="label">CARD DETAILS</div>
+      <div class="card-details">
+        <img class="card-brand" [src]="brandIcon" alt="card" />
+        <span class="card-mask">{{ cardMask }}</span>
+      </div>
+      <div class="sub-text">{{ formattedDate }} 11:59 PM</div>
+    </div>
+    <div class="grid-col">
+      <div class="label">TRANSACTION ID</div>
+      <div class="value">{{ transactionId }}</div>
+    </div>
+  </div>
+  <div class="payment-info-rows">
+    <div class="row">
+      <div class="label">BILLING ADDRESS</div>
+      <div class="value">{{ billingAddress }}</div>
+    </div>
+    <div class="row">
+      <div class="label">CONTACT</div>
+      <div class="value">{{ contact }}</div>
+    </div>
+  </div>
+</div>
+
+

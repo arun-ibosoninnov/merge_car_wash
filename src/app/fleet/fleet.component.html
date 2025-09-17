@@ -1,0 +1,229 @@
+<div class="app-container">
+  <app-side-nav></app-side-nav>
+  <div class="main-content">
+    <app-header></app-header>
+    <div class="fleet-container">
+  <!-- Header Section -->
+  <div class="fleet-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1 class="fleet-title">Fleet Management</h1>
+        <p class="fleet-subtitle">Manage all your fleet clients and vehicles in one place.</p>
+      </div>
+      <button class="add-fleet-btn" (click)="onAddFleet()">
+        <svg class="plus-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 4.17V15.83M4.17 10H15.83" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        Add Fleet
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-container">
+    <div class="stat-card" *ngFor="let stat of fleetStatsWithIcons()" [ngClass]="'stat-' + stat.color">
+      <div class="stat-content">
+        <div class="stat-info">
+          <p class="stat-title">{{ stat.title }}</p>
+          <h3 class="stat-value">{{ stat.value }}</h3>
+        </div>
+      </div>
+      <div class="stat-icon">
+        <img [src]="stat.icon" [alt]="stat.title">
+      </div>
+    </div>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="search-filter-section">
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M6.5 11.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM13.5 13.5l-2.5-2.5" stroke="#A7ABB3" stroke-width="1.5"/>
+        </svg>
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="Search for clients by name."
+          [value]="searchTerm()"
+          (input)="onSearchChange($any($event.target).value)"
+        >
+      </div>
+    </div>
+    
+    <button class="filter-btn" (click)="onShowFilterModal()">
+      <span>Filter</span>
+      <img src="/assets/images/package/adjustments.svg" alt="Filter" class="filter-icon">
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error()" class="error-message">
+    {{ error() }}
+  </div>
+
+  <!-- Fleet Table -->
+  <div class="fleet-table-container">
+    <div class="fleet-table-scroll-wrapper" #tableScrollWrapper>
+      <table class="fleet-table">
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Vehicle Type</th>
+            <th>Price per Vehicle</th>
+            <th>Package</th>
+            <th>Duration</th>
+            <th>Frequency</th>
+            <th>Committed Washes/Month</th>
+            <th>Avg. Washes/Month</th>
+            <th>Vehicles</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Empty State -->
+          <tr *ngIf="fleetClients().length === 0">
+            <td colspan="10" class="empty-state">
+              <div class="empty-state-content">
+                <div class="empty-state-illustration">
+                  <img src="/assets/images/empty_screen.png" alt="No fleets" class="empty-illustration">
+                </div>
+                <div class="empty-state-text">
+                  <h2 class="empty-state-title">No fleets to show</h2>
+                  <p class="empty-state-description">Start adding fleets to track all fleet details here.</p>
+                </div>
+                <div class="empty-state-action">
+                  <button class="add-fleet-btn" (click)="onAddFleet()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Add Fleet
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- No Results State -->
+          <tr *ngIf="fleetClients().length > 0 && filteredClients().length === 0">
+            <td colspan="10" class="no-results-state">
+              <div class="no-results-content">
+                <span>No fleets found matching "{{ searchTerm() }}"</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Fleet Data -->
+          <tr *ngFor="let client of filteredClients(); trackBy: trackByClientId">
+            <td>{{ client.clientName }}</td>
+            <td>{{ client.vehicleType }}</td>
+            <td>${{ client.pricePerVehicle.toFixed(2) }}</td>
+            <td>{{ client.package }}</td>
+            <td>{{ client.duration }}</td>
+            <td>{{ client.frequency }}</td>
+            <td>{{ client.committedWashesPerMonth }}</td>
+            <td>{{ client.avgWashesPerMonth }}</td>
+            <td>
+              <button 
+                class="license-plate-btn"
+                (click)="onManageLicensePlates(client.id)"
+              >
+                {{ client.vehicles }}
+              </button>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button 
+                  class="action-btn action-btn--history"
+                  (click)="onViewServiceHistory(client)"
+                >
+                  History
+                </button>
+                <button 
+                  class="action-btn action-btn--invoice"
+                  (click)="onInvoiceClick(client)"
+                >
+                  <svg class="invoice-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 1.33h8.67l3.33 3.33v10.67H2V1.33z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10.67 1.33v3.33h3.33" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M4.93 4.67h4.67M4.93 7.33h4.67" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  Invoice
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <app-pagination-bar
+    [paginationData]="paginationData"
+    (pageChange)="onPageChange($event)"
+    (itemsPerPageChange)="onItemsPerPageChange($event)"
+  ></app-pagination-bar>
+
+  <!-- Filter Modal -->
+  <app-fleet-filter-modal
+    *ngIf="showFilterModal()"
+    [currentFilter]="currentFilter()"
+    (filterChange)="onFilterChange($event)"
+    (close)="onCloseFilterModal()"
+  ></app-fleet-filter-modal>
+
+  <!-- Add Fleet Modal -->
+  <app-add-fleet-modal
+    *ngIf="showAddFleetModal()"
+    (close)="onCloseAddFleetModal()"
+    (save)="onSaveFleet($event)"
+  ></app-add-fleet-modal>
+
+
+  <!-- Success Modal -->
+  <app-success-modal
+    [isVisible]="showSuccessModal()"
+    [data]="successModalData()"
+    (close)="onSuccessModalClose()"
+  ></app-success-modal>
+
+  <!-- Invoice Modal -->
+  <app-invoice-modal
+    [isVisible]="showInvoiceModal()"
+    [data]="invoiceModalData()"
+    (close)="onInvoiceClose()"
+    (generate)="onInvoiceGenerate()"
+  ></app-invoice-modal>
+
+  <!-- Service History Modal -->
+  <app-service-history-modal
+    [data]="serviceHistoryModalData()"
+    (closeModal)="onServiceHistoryClose()"
+  ></app-service-history-modal>
+
+            <!-- License Plates Modal -->
+            <app-license-plates-modal
+              *ngIf="showLicensePlatesModal()"
+              [fleetId]="selectedFleetId()"
+              [fleetName]="selectedFleetName()"
+              [csvPreviewData]="csvPreviewData()"
+              [modalMode]="licensePlatesModalMode()"
+              (close)="onCloseCsvPreview()"
+              (importLicensePlates)="onImportLicensePlatesFromModal()"
+              (editLicensePlate)="onEditLicensePlate($event)"
+              (deleteLicensePlate)="onDeleteLicensePlate($event)"
+            ></app-license-plates-modal>
+
+  <!-- Add License Plates Modal -->
+  <app-add-license-plates-modal
+    *ngIf="showAddLicensePlatesModal()"
+    [fleetId]="selectedFleetId()"
+    [fleetName]="selectedFleetName()"
+    (close)="onCloseAddLicensePlatesModal()"
+    (success)="onLicensePlatesImported($event)"
+    (viewFile)="onViewFile($event)"
+  ></app-add-license-plates-modal>
+    </div>
+  </div>
+</div>

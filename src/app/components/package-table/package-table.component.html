@@ -1,0 +1,304 @@
+<div class="package-table-container">
+  <ng-container *ngIf="!isLoading; else packageTableSkeleton">
+  <p-table [value]="packages" #dt [rows]="rows" [paginator]="false" responsiveLayout="scroll"
+           [globalFilterFields]="['name', 'wash_types', 'status']" [customSort]="true" (sortFunction)="customSort($event)">
+
+    <!-- <ng-template pTemplate="caption">
+      <div class="table-header">
+        <h2 class="h7">All Packages</h2>
+        <div class="filter-controls">
+          <p-dropdown [options]="washTypeOptions" placeholder="Wash Type" [(ngModel)]="selectedWashType" (onChange)="onFilterChange()" styleClass="p-dropdown-sm"></p-dropdown>
+          <p-dropdown [options]="statusOptions" placeholder="Status" [(ngModel)]="selectedStatus" (onChange)="onFilterChange()" styleClass="p-dropdown-sm"></p-dropdown>
+          <p-dropdown [options]="locationOptions" placeholder="Location" [(ngModel)]="selectedLocation" (onChange)="onFilterChange()" styleClass="p-dropdown-sm"></p-dropdown>
+          <span class="p-input-icon-left">
+            <i class="pi pi-search"></i>
+            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search" />
+          </span>
+          <button pButton label="Add Package" icon="pi pi-plus" class="p-button-primary"></button>
+        </div>
+      </div>
+    </ng-template> -->
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="min-width: 280px;" pSortableColumn="package_name">
+          Package 
+          <img [src]="getSortIcon('package_name')" alt="sort" class="sort-icon" />
+          <p-sortIcon field="package_name" style="display: none;"></p-sortIcon>
+        </th>
+        <th style="min-width: 200px;">
+          Type 
+          <img class="filter-icon" 
+               [class.filter-active]="hasWashTypeFilterValues" 
+               [src]="hasWashTypeFilterValues ? 'assets/images/table/tabler_filter2.svg' : 'assets/images/package/tabler_filter.svg'" 
+               alt="sort" 
+               (click)="toggleWashTypeFilter($event)" />
+        </th>
+        <th style="min-width: 125px;">
+          Status 
+          <img class="filter-icon" 
+               [class.filter-active]="hasStatusFilterValues" 
+               [src]="hasStatusFilterValues ? 'assets/images/table/tabler_filter2.svg' : 'assets/images/package/tabler_filter.svg'" 
+               alt="sort" 
+               (click)="toggleStatusFilter($event)" />
+        </th>
+        <th style="min-width: 170px;">
+          Location 
+          <img class="filter-icon" 
+               [class.filter-active]="hasLocationFilterValues" 
+               [src]="hasLocationFilterValues ? 'assets/images/table/tabler_filter2.svg' : 'assets/images/package/tabler_filter.svg'" 
+               alt="sort" 
+               (click)="toggleLocationFilter($event)" />
+        </th>
+        <th style="min-width: 140px;" pSortableColumn="single_list_price">
+          List Price 
+          <img [src]="getSortIcon('single_list_price')" alt="sort" class="sort-icon" />
+          <p-sortIcon field="single_list_price" style="display: none;"></p-sortIcon>
+        </th>
+        <th style="min-width: 185px;" pSortableColumn="single_strikeoff_price">
+          Strike-Off Price 
+          <img [src]="getSortIcon('single_strikeoff_price')" alt="sort" class="sort-icon" />
+          <p-sortIcon field="single_strikeoff_price" style="display: none;"></p-sortIcon>
+        </th>
+        <th style="min-width: 167px;" pSortableColumn="monthly_list_price">
+          Monthly Price 
+          <img [src]="getSortIcon('monthly_list_price')" alt="sort" class="sort-icon" />
+          <p-sortIcon field="monthly_list_price" style="display: none;"></p-sortIcon>
+        </th>
+        <th style="min-width: 221px;" pSortableColumn="monthly_strikeoff_price">
+          Strike-Off Price 
+          <img [src]="getSortIcon('monthly_strikeoff_price')" alt="sort" class="sort-icon" />
+          <p-sortIcon field="monthly_strikeoff_price" style="display: none;"></p-sortIcon>
+        </th>
+        <th style="min-width: 130px;">Family Plan</th>
+        <th style="min-width: 205px;" pSortableColumn="family_discount">
+          Family Plan Price 
+          <img [src]="getSortIcon('family_discount')" alt="sort" class="sort-icon" />
+          <p-sortIcon field="family_discount" style="display: none;"></p-sortIcon>
+        </th>
+        <th style="min-width: 200px;">License Plate Required</th>
+        <th style="min-width: 190px;" pSortableColumn="updated_at">
+          Last Configured 
+          <img [src]="getSortIcon('updated_at')" alt="sort" class="sort-icon" />
+          <p-sortIcon field="updated_at" style="display: none;"></p-sortIcon>
+        </th>
+        <th style="min-width: 100px;">Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-package>
+      <tr>
+        <td>
+          <div class="package-name-cell">
+            <span class="package-name p3 text-semibold">{{ package.package_name }}</span>
+            <span class="feature-count p5 text-underline" 
+                  [pTooltip]="package.features_tooltip" 
+                  [tooltipEvent]="isTouch ? 'focus' : 'hover'"
+                  tabindex="0"
+                  tooltipPosition="bottom"
+                  [tooltipOptions]="{tooltipStyleClass: 'custom-tooltip sde', escape: false, appendTo: 'body'}">
+              {{ package.features.length }} features
+            </span>
+            <span class="created-date p7">Created on {{ package.created_at | date: 'd MMMM, y' }}</span>
+          </div>
+        </td>
+        <td>
+          <div class="wash-types p7">
+            <span *ngFor="let wash_type of package.wash_types" 
+                  class="wash-type-tag"
+                  [ngClass]="{
+                    'wash-type-single': wash_type === 'single_wash',
+                    'wash-type-monthly': wash_type === 'monthly_membership',
+                    'wash-type-detailing': wash_type === 'detailing'
+                  }">
+              {{ wash_type === 'single_wash' ? 'Single Wash' : (wash_type === 'monthly_membership' ? 'Monthly Membership' : (wash_type === 'detailing' ? 'Detailing' : wash_type)) }}
+            </span>
+          </div>
+        </td>
+        <td>
+          <span [ngClass]="{'status-active': package.package_status, 'status-inactive': !package.package_status}">
+            {{ package.package_status ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+            <div class="location-cell p5" 
+                 *ngIf="package.locations?.length > 0"
+                 [pTooltip]="package.locations_tooltip" 
+                 [tooltipEvent]="isTouch ? 'focus' : 'hover'"
+                 tabindex="0"
+                 tooltipPosition="bottom"
+                 [tooltipOptions]="{tooltipStyleClass: 'custom-tooltip', escape: false, appendTo: 'body'}">
+              {{ package.locations?.length }} {{ package.locations?.length === 1 ? 'location' : 'locations' }}
+            </div>
+        </td>
+        <td class="p5 ">{{ package.single_list_price | currency }}</td>
+        <td class="p5 ">{{ package.single_strikeoff_price | currency }}</td>
+        <td class="p5 ">{{ package.monthly_list_price | currency }}</td>
+        <td class="p5 ">{{ package.monthly_strikeoff_price | currency }}</td>
+        <td class="p5 ">{{ package.family_plan ? 'Yes' : 'No' }}</td>
+        <td class="p5 ">
+          <span *ngIf="package.family_plan; else noFamilyPlan">
+            {{ calculateFamilyPlanPrice(package.single_list_price, package.family_discount) | currency }}
+          </span>
+          <ng-template #noFamilyPlan>-</ng-template>
+        </td>
+        <td class="p5 ">{{ package.license_plate_needed ? 'Yes' : 'No' }}</td>
+        <td class="p5 ">{{ package.updated_at | date: 'd MMM, y' }}</td>
+                <td>
+          <div class="action-menu">
+            <button type="button" 
+                    class="menu-trigger" 
+                    (click)="showActionMenu($event, package)">
+              <img src="assets/images/package/dots-vertical.svg" alt="menu" />
+            </button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="paginatorleft">
+      </ng-template>
+      <ng-template pTemplate="paginatorright">
+      </ng-template>
+  </p-table>
+  </ng-container>
+</div>
+
+<!-- Package Action Menu -->
+<p-overlayPanel #actionMenuPanel [style]="{width: '180px'}" styleClass="action-menu-panel">
+  <ng-template pTemplate>
+    <div class="action-menu-content">
+      <div class="action-menu-item" (click)="onEditPackage(); actionMenuPanel.hide()">
+       
+        <span>Edit</span>
+      </div>
+      <div class="action-menu-item" (click)="onDuplicatePackage(); actionMenuPanel.hide()">
+       
+        <span>Duplicate</span>
+      </div>
+      <div class="action-menu-item delete-item" (click)="onDeletePackage(); actionMenuPanel.hide()">
+        
+        <span>Delete</span>
+      </div>
+    </div>
+  </ng-template>
+</p-overlayPanel>
+
+<p-overlayPanel #washTypeFilterPanel [style]="{width: '250px'}" styleClass="wash-type-filter-panel" (onHide)="isWashTypeFilterOpen = false">
+  <ng-template pTemplate>
+    <div class="wash-type-filter-content">
+      <div class="filter-options">
+        <div *ngFor="let option of washTypeOptions" class="p-field-checkbox">
+          <p-checkbox [value]="option.value" [(ngModel)]="selectedWashTypes" [inputId]="option.value"></p-checkbox>
+          <label [for]="option.value" class="p5">{{option.label}}</label>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button  type="button" label="Clear" style="padding-left: 0px;" 
+        class="btn btn-tertiary" 
+        [disabled]="!hasWashTypeFilterValues"
+        (click)="clearWashTypeFilter()" [ngClass]="{'disabled': !hasWashTypeFilterValues}">
+  Clear
+</button>
+        <div class="right-buttons">
+          <button  type="button" label="Cancel" class="btn btn-secondary btn-small" (click)="washTypeFilterPanel.hide()"> Cancel</button>
+          <button  type="button" label="Apply" class="btn btn-primary btn-small" (click)="applyWashTypeFilter()" [disabled]="!selectedWashTypes || selectedWashTypes.length === 0" [ngClass]="{'disabled': !selectedWashTypes || selectedWashTypes.length === 0}"> Apply</button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</p-overlayPanel>
+
+<p-overlayPanel #statusFilterPanel [style]="{width: '250px'}" styleClass="wash-type-filter-panel" (onHide)="isStatusFilterOpen = false">
+  <ng-template pTemplate>
+    <div class="wash-type-filter-content">
+      <div class="filter-options">
+        <div *ngFor="let option of statusOptions" class="p-field-checkbox">
+          <p-checkbox [value]="option.value" [(ngModel)]="selectedStatus" [inputId]="option.value"></p-checkbox>
+          <label [for]="option.value" class="p5">{{option.label}}</label>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button type="button" label="Clear" style="padding-left: 0px;" 
+        class="btn btn-tertiary btn-small" 
+        [disabled]="!hasStatusFilterValues"
+        (click)="clearStatusFilter()" [ngClass]="{'disabled': !hasStatusFilterValues}">
+  Clear
+</button>
+        <div class="right-buttons">
+          <button  type="button" label="Cancel" class="btn btn-secondary btn-small" (click)="statusFilterPanel.hide()"> Cancel</button>
+          <button  type="button" label="Apply" class="btn btn-primary btn-small" (click)="applyStatusFilter()" [disabled]="!selectedStatus || selectedStatus.length === 0" [ngClass]="{'disabled': !selectedStatus || selectedStatus.length === 0}"> Apply</button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</p-overlayPanel> 
+
+<p-overlayPanel #locationFilterPanel [style]="{width: '250px'}" styleClass="wash-type-filter-panel" (onHide)="isLocationFilterOpen = false">
+  <ng-template pTemplate>
+    <div class="wash-type-filter-content">
+      <div class="filter-options">
+        <div *ngFor="let option of locationOptions" class="p-field-checkbox">
+          <p-checkbox [value]="option.value" [(ngModel)]="selectedLocations" [inputId]="option.value"></p-checkbox>
+          <label [for]="option.value" class="p5">{{option.label}}</label>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button  type="button" label="Clear" style="padding-left: 0px;" 
+        class="btn btn-tertiary" 
+        [disabled]="!hasLocationFilterValues"
+        (click)="clearLocationFilter()" [ngClass]="{'disabled': !hasLocationFilterValues}">
+  Clear
+</button>
+        <div class="right-buttons">
+          <button  type="button" label="Cancel" class="btn btn-secondary btn-small" (click)="locationFilterPanel.hide()"> Cancel</button>
+          <button  type="button" label="Apply" class="btn btn-primary btn-small" (click)="applyLocationFilter()" [disabled]="!selectedLocations || selectedLocations.length === 0" [ngClass]="{'disabled': !selectedLocations || selectedLocations.length === 0}"> Apply</button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</p-overlayPanel> 
+
+<ng-template #packageTableSkeleton>
+  <div class="table-skeleton">
+    <div class="table-skeleton-header">
+      <div class="th" style="min-width: 280px;">Package</div>
+      <div class="th" style="min-width: 200px;"> Type</div>
+      <div class="th" style="min-width: 125px;">Status</div>
+      <div class="th" style="min-width: 170px;">Location</div>
+      <div class="th" style="min-width: 140px;">List Price</div>
+      <div class="th" style="min-width: 185px;">Strike-Off Price</div>
+      <div class="th" style="min-width: 147px;">Monthly Price</div>
+      <div class="th" style="min-width: 221px;">Strike-Off Price</div>
+      <div class="th" style="min-width: 130px;">Family Plan</div>
+      <div class="th" style="min-width: 205px;">Family Plan Price</div>
+      <div class="th" style="min-width: 200px;">License Plate Required</div>
+      <div class="th" style="min-width: 190px;">Last Configured</div>
+      <div class="th" style="min-width: 100px;">Actions</div>
+    </div>
+    <div class="table-skeleton-body">
+      <div class="tr" *ngFor="let _ of skeletonRows">
+        <div class="td" style="min-width: 280px; display: flex; flex-direction: column; gap: 6px;">
+          <div class="shimmer-line w-180"></div>
+          <div class="shimmer-line w-120"></div>
+          <div class="shimmer-line w-140"></div>
+        </div>
+        <div class="td" style="min-width: 200px; display: flex; gap: 8px;">
+          <div class="shimmer-pill w-90"></div>
+          <div class="shimmer-pill w-140"></div>
+        </div>
+        <div class="td" style="min-width: 125px;"><div class="shimmer-pill w-80"></div></div>
+        <div class="td" style="min-width: 170px;"><div class="shimmer-line w-120"></div></div>
+        <div class="td" style="min-width: 140px;"><div class="shimmer-line w-80"></div></div>
+        <div class="td" style="min-width: 185px;"><div class="shimmer-line w-110"></div></div>
+        <div class="td" style="min-width: 147px;"><div class="shimmer-line w-100"></div></div>
+        <!-- <div class="td" style="min-width: 221px;"><div class="shimmer-line w-150"></div></div> -->
+        <!-- <div class="td" style="min-width: 130px;"><div class="shimmer-line w-60"></div></div> -->
+        <!-- <div class="td" style="min-width: 205px;"><div class="shimmer-line w-120"></div></div> -->
+        <!-- <div class="td" style="min-width: 200px;"><div class="shimmer-line w-140"></div></div> -->
+        <!-- <div class="td" style="min-width: 190px;"><div class="shimmer-line w-120"></div></div> -->
+        <!-- <div class="td" style="min-width: 100px;"><div class="shimmer-circle small"></div></div> -->
+      </div>
+    </div>
+  </div>
+</ng-template>

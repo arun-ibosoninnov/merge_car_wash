@@ -1,0 +1,58 @@
+<div class="payment-success-overlay" *ngIf="isOpen" (click)="onBackdropClick($event)">
+  <div class="payment-success-popup" (click)="$event.stopPropagation()">
+    <!-- Top Section -->
+    <div class="popup-top">
+      <button class="close-btn" (click)="onClose()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="popup-content">
+      <!-- Illustration and Timer -->
+      <div class="image-section">
+        <!-- Illustration -->
+        <div class="illustration">
+          <img src="assets/images/waiting.png" alt="Waiting for payment" />
+        </div>
+
+        <!-- Timer -->
+        <div class="timer">
+          <div class="time-section">
+            <div class="time-number">{{ formattedMinutes }}</div>
+            <div class="time-label">Minutes</div>
+          </div>
+          <div class="time-separator">:</div>
+          <div class="time-section">
+            <div class="time-number">{{ formattedSeconds }}</div>
+            <div class="time-label">Seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text Area -->
+      <div class="text-area">
+        <div class="text-content">
+          <h2 class="success-title">Payment link has been sent!</h2>
+          <p class="success-description">Payment link sent to {{ phoneNumber }}. Awaiting customer action.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="popup-bottom">
+      <div class="button-container">
+        <div class="button-group">
+          <button class="cancel-payment-btn" (click)="onCancelPayment()">
+            Cancel Payment
+          </button>
+          <button class="resend-link-btn" (click)="onResendLink()">
+            Resend Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

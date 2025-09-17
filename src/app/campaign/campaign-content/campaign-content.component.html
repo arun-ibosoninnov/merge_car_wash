@@ -1,0 +1,86 @@
+<div class="content-container">
+  <!-- Title Section -->
+  <div class="title-section">
+    <h3 class="section-title">Content</h3>
+    <button class="add-content-btn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 1V15M1 8H15" stroke="#1B5BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Add Content</span>
+    </button>
+  </div>
+
+  <!-- Content List -->
+  <div class="content-list">
+    <div *ngFor="let item of contentItems" class="content-card">
+      <div class="content-header">
+        <div class="content-type">
+          <div class="type-icon" [ngClass]="'type-' + item.type">
+            <svg *ngIf="item.type === 'email'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.66667 3.33333H13.3333C13.7015 3.33333 14 3.63181 14 4V12C14 12.3682 13.7015 12.6667 13.3333 12.6667H2.66667C2.29848 12.6667 2 12.3682 2 12V4C2 3.63181 2.29848 3.33333 2.66667 3.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 4L8 8.66667L2 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg *ngIf="item.type === 'text'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.66667 2.66667H13.3333C13.7015 2.66667 14 2.96514 14 3.33333V12.6667C14 13.0349 13.7015 13.3333 13.3333 13.3333H2.66667C2.29848 13.3333 2 13.0349 2 12.6667V3.33333C2 2.96514 2.29848 2.66667 2.66667 2.66667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4.66667 6H11.3333M4.66667 8.66667H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg *ngIf="item.type === 'facebook'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.5 5.5H9.16667C8.72464 5.5 8.30072 5.67559 7.98816 5.98816C7.67559 6.30072 7.5 6.72464 7.5 7.16667V8.5H10.5M10.5 5.5V8.5M10.5 5.5H12.5M7.5 8.5V12.5H10.5V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg *ngIf="item.type === 'google'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 4V8L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="type-label">{{ getTypeDisplay(item.type) }}</span>
+        </div>
+        <div class="content-actions">
+          <span [ngClass]="getStatusClass(item.status)" class="content-status">
+            {{ getStatusDisplay(item.status) }}
+          </span>
+          <button class="action-btn">
+            <svg width="16" height="16" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.33203 8.50008C7.33203 8.67689 7.40227 8.84646 7.52729 8.97149C7.65232 9.09651 7.82189 9.16675 7.9987 9.16675C8.17551 9.16675 8.34508 9.09651 8.4701 8.97149C8.59513 8.84646 8.66536 8.67689 8.66536 8.50008C8.66536 8.32327 8.59513 8.1537 8.4701 8.02868C8.34508 7.90365 8.17551 7.83341 7.9987 7.83341C7.82189 7.83341 7.65232 7.90365 7.52729 8.02868C7.40227 8.1537 7.33203 8.32327 7.33203 8.50008Z" stroke="#555963" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7.33203 13.1667C7.33203 13.3436 7.40227 13.5131 7.52729 13.6382C7.65232 13.7632 7.82189 13.8334 7.9987 13.8334C8.17551 13.8334 8.34508 13.7632 8.4701 13.6382C8.59513 13.5131 8.66536 13.3436 8.66536 13.1667C8.66536 12.9899 8.59513 12.8204 8.4701 12.6953C8.34508 12.5703 8.17551 12.5001 7.9987 12.5001C7.82189 12.5001 7.65232 12.5703 7.52729 12.6953C7.40227 12.8204 7.33203 12.9899 7.33203 13.1667Z" stroke="#555963" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7.33203 3.83341C7.33203 4.01023 7.40227 4.17979 7.52729 4.30482C7.65232 4.42984 7.82189 4.50008 7.9987 4.50008C8.17551 4.50008 8.34508 4.42984 8.4701 4.30482C8.59513 4.17979 8.66536 4.01023 8.66536 3.83341C8.66536 3.6566 8.59513 3.48703 8.4701 3.36201C8.34508 3.23699 8.17551 3.16675 7.9987 3.16675C7.82189 3.16675 7.65232 3.23699 7.52729 3.36201C7.40227 3.48703 7.33203 3.6566 7.33203 3.83341Z" stroke="#555963" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <div class="content-body">
+        <h4 class="content-title">{{ item.title }}</h4>
+        <p class="content-description">{{ item.description }}</p>
+        <div class="content-preview" *ngIf="item.preview">
+          <span class="preview-label">Preview:</span>
+          <span class="preview-text">{{ item.preview }}</span>
+        </div>
+      </div>
+      
+      <div class="content-footer">
+        <span class="last-modified">Last modified: {{ item.lastModified }}</span>
+        <div class="content-buttons">
+          <button class="btn-secondary">Edit</button>
+          <button class="btn-primary">Preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="contentItems.length === 0" class="empty-state">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 8C18.745 8 8 18.745 8 32s10.745 24 24 24 24-10.745 24-24S45.255 8 32 8zm0 40c-8.837 0-16-7.163-16-16s7.163-16 16-16 16 7.163 16 16-7.163 16-16 16z" fill="#E9EAEC"/>
+      <path d="M32 20v24M20 32h24" stroke="#A7ABB3" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <h4 class="empty-title">No content yet</h4>
+    <p class="empty-description">Create your first content piece to get started with this campaign.</p>
+    <button class="create-content-btn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 1V15M1 8H15" stroke="#1B5BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Create Content
+    </button>
+  </div>
+</div>

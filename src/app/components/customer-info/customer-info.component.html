@@ -1,0 +1,67 @@
+<div class="form-container">
+    <form [formGroup]="customerForm">
+        <div class="row">
+            <div class="form-field">
+                <label for="firstName">First Name<span class="required">*</span></label>
+                <div>
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    id="firstName" 
+                    formControlName="firstName"
+                    (keyup)="onFieldKeyup('firstName')"
+                    [class.error]="customerForm.get('firstName')?.errors && customerForm.get('firstName')?.touched" />
+                <div class="error-message" *ngIf="getFieldError('firstName')">
+                    {{ getFieldError('firstName') }}
+                </div>
+                </div>
+            </div>
+            <div class="form-field">
+                <label for="lastName">Last Name<span class="required">*</span></label>
+                <div>
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    id="lastName" 
+                    formControlName="lastName"
+                    (keyup)="onFieldKeyup('lastName')"
+                    [class.error]="customerForm.get('lastName')?.errors && customerForm.get('lastName')?.touched" />
+                <div class="error-message" *ngIf="getFieldError('lastName')">
+                    {{ getFieldError('lastName') }}
+                </div>
+                </div>
+            </div>
+            <div class="form-field">
+                <label for="phoneNumber">Phone Number<span class="required">*</span></label>
+                <div>
+                    <input 
+                    type="tel" 
+                    class="form-control" 
+                    id="phoneNumber" 
+                    formControlName="phoneNumber"
+                    (keyup)="onFieldKeyup('phoneNumber')"
+                    [class.error]="customerForm.get('phoneNumber')?.errors && customerForm.get('phoneNumber')?.touched" />
+                <div class="error-message" *ngIf="getFieldError('phoneNumber')">
+                    {{ getFieldError('phoneNumber') }}
+                </div>
+                </div>
+            </div>
+            <div class="form-field">
+                <label for="email">Email<span class="required">*</span></label>
+                <div>
+                    <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email" 
+                    formControlName="email"
+                    (keyup)="onFieldKeyup('email')"
+                    [class.error]="customerForm.get('email')?.errors && customerForm.get('email')?.touched" />
+                <div class="error-message" *ngIf="getFieldError('email')">
+                    {{ getFieldError('email') }}
+                </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+     

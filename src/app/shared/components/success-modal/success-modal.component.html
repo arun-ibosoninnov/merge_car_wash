@@ -1,0 +1,42 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onOverlayClick($event)">
+  <div class="modal-container">
+    <!-- Close button -->
+    <button class="close-button" (click)="onClose()">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 5L5 15M5 5L15 15" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <!-- Image section -->
+    <div class="image-section content-animate">
+      <div class="illustration-container">
+        <!-- Success image from public assets -->
+        <img src="/assets/images/sucess_img.png" alt="Success" class="success-image">
+      </div>
+    </div>
+
+    <!-- Text section -->
+    <div class="text-section content-animate">
+      <h2 class="modal-title">{{ data.title }}</h2>
+      <p class="modal-description">{{ data.description }}</p>
+      
+      <!-- Time info badge (optional) -->
+      <div class="time-info-badge" *ngIf="data.showTimeInfo && data.timeInfo">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="8.5" stroke="#B85900" stroke-width="1.5"/>
+          <path d="M10 6V10L13 13" stroke="#B85900" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>{{ data.timeInfo }}</span>
+      </div>
+    </div>
+
+    <!-- Bottom section -->
+    <div class="bottom-section content-animate">
+      <div class="button-container">
+        <button class="okay-button" (click)="onClose()">
+          {{ data.buttonText || 'Okay' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

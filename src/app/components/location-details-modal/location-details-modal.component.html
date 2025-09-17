@@ -1,0 +1,170 @@
+<div class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="h7">Add Location</div>
+      <button class="close-button" (click)="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs">
+        <div class="tab p5" [class.active]="activeTab === 'Address'" (click)="setTab('Address')">
+          <img *ngIf="form.get('address')?.valid" src="assets/images/circle-check-filled.svg" alt="Address" class="tab-icon">
+          <span   *ngIf="!form.get('address')?.valid" class="tab-number">1</span>
+         
+          <span class="tab-label">Address</span>
+        </div>
+        <div class="tab p5" [class.active]="activeTab === 'Contact Details'" (click)="setTab('Contact Details')">
+          <img *ngIf="form.get('contactDetails')?.valid" src="assets/images/circle-check-filled.svg" alt="Contact Details" class="tab-icon">
+          <span *ngIf="!form.get('contactDetails')?.valid" class="tab-number">2</span>
+          <span class="tab-label">Contact Details</span>
+        </div>
+        <div class="tab p5" [class.active]="activeTab === 'Operating Hours'" (click)="setTab('Operating Hours')">
+          <img *ngIf="form.get('address')?.valid && form.get('contactDetails')?.valid" src="assets/images/circle-check-filled.svg" alt="Operating Hours" class="tab-icon">
+          <span *ngIf="!(form.get('address')?.valid && form.get('contactDetails')?.valid)" class="tab-number">3</span>
+          <span class="tab-label">Operating Hours</span>
+        </div>
+      </div>
+      <div class="tab-content" [formGroup]="form">
+        <div *ngIf="activeTab === 'Address'" formGroupName="address" class="form-contain">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="locationName">Location / Branch Name<span class="required">*</span></label>
+              <input id="locationName" placeholder="e.g. Harlem" type="text" formControlName="branch" class="form-control" />
+              <div *ngIf="addressForm.get('branch')?.invalid && (addressForm.get('branch')?.dirty || addressForm.get('branch')?.touched)" class="error-message">
+                <div class="error-message" *ngIf="addressForm.get('branch')?.errors?.['required']">Location name is required.</div>
+                <div *ngIf="addressForm.get('branch')?.errors?.['standardName']">{{ addressForm.get('branch')?.errors?.['standardName']?.message }}</div>
+              </div>
+            </div>
+          
+          <div class="form-group">
+            <label for="streetAddress">Street Address<span class="required">*</span></label>
+            <input id="streetAddress" placeholder="e.g. Door 112 B, 5th Avenue" type="text" formControlName="street_address" class="form-control" />
+            <div *ngIf="addressForm.get('street_address')?.invalid && (addressForm.get('street_address')?.dirty || addressForm.get('street_address')?.touched)" class="error-message">
+              <div *ngIf="addressForm.get('street_address')?.errors?.['required']">Street address is required.</div>
+             
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+              <label for="city">City<span class="required">*</span></label>
+              <input id="city" placeholder="e.g. New York City" type="text" formControlName="city" class="form-control" />
+              <div *ngIf="addressForm.get('city')?.invalid && (addressForm.get('city')?.dirty || addressForm.get('city')?.touched)" class="error-message">
+                <div *ngIf="addressForm.get('city')?.errors?.['required']">City is required.</div>
+                <div *ngIf="addressForm.get('city')?.errors?.['cityState']">{{ addressForm.get('city')?.errors?.['cityState']?.message }}</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="state">State<span class="required">*</span></label>
+              <input id="state" placeholder="e.g. New York" type="text" formControlName="state" class="form-control" />
+              <div *ngIf="addressForm.get('state')?.invalid && (addressForm.get('state')?.dirty || addressForm.get('state')?.touched)" class="error-message">
+                <div *ngIf="addressForm.get('state')?.errors?.['required']">State/Province is required.</div>
+                <div *ngIf="addressForm.get('state')?.errors?.['cityState']">{{ addressForm.get('state')?.errors?.['cityState']?.message }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group country-select">
+              <label for="country">Country<span class="required">*</span></label>
+              <div class="dropdown">
+                <p-select 
+                  id="country"
+                  [options]="countries" 
+                  formControlName="country" 
+                  optionLabel="name" 
+                  optionValue="name"
+                  placeholder="Select a country"
+                  [filter]="true"
+                  filterBy="name"
+                  [showClear]="false"
+                  class="form-control">
+                </p-select>
+              </div>
+              <div *ngIf="addressForm.get('country')?.invalid && (addressForm.get('country')?.dirty || addressForm.get('country')?.touched)" class="error-message">
+                <div *ngIf="addressForm.get('country')?.errors?.['required']">Country is required.</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="zip">Zip Code<span class="required">*</span></label>
+              <input id="zip" placeholder="e.g. 1001" type="text" formControlName="zip_code" class="form-control" />
+              <div *ngIf="addressForm.get('zip_code')?.invalid && (addressForm.get('zip_code')?.dirty || addressForm.get('zip_code')?.touched)" class="error-message">
+                <div *ngIf="addressForm.get('zip_code')?.errors?.['required']">Zip code is required.</div>
+                <div *ngIf="addressForm.get('zip_code')?.errors?.['usaZipCode']">{{ addressForm.get('zip_code')?.errors?.['usaZipCode']?.message }}</div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        <div *ngIf="activeTab === 'Contact Details'" formGroupName="contactDetails" class="form-container">
+          <div class="form-row conatct-row">
+            <div class="form-group ">
+              <label for="email">Email<span class="required">*</span></label>
+              <input type="email" placeholder="e.g. johnsmith@example.com" id="email" formControlName="email"  class="form-control" />
+              <div *ngIf="contactDetailsForm.get('email')?.invalid && (contactDetailsForm.get('email')?.dirty || contactDetailsForm.get('email')?.touched)" class="error-message">
+                <div *ngIf="contactDetailsForm.get('email')?.errors?.['required']">Email is required.</div>
+                <div *ngIf="contactDetailsForm.get('email')?.errors?.['strictEmail']">Please enter a valid email address.</div>
+              </div>
+            </div>
+         
+          <div class="form-group">
+            <label for="phone">Phone Number<span class="required">*</span></label>
+            <input type="tel" placeholder="e.g. +1 (123) 456 7890" id="phone" formControlName="contact" class="form-control" />
+            <div *ngIf="contactDetailsForm.get('contact')?.invalid && (contactDetailsForm.get('contact')?.dirty || contactDetailsForm.get('contact')?.touched)" class="error-message">
+              <div *ngIf="contactDetailsForm.get('contact')?.errors?.['required']">Phone number is required.</div>
+              <div *ngIf="contactDetailsForm.get('contact')?.errors?.['usaPhone']">Please enter a valid phone number.</div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div *ngIf="activeTab === 'Operating Hours'" class="operating-hours-container form-container" formArrayName="operatingHours">
+          <div class="copy-hours-section">
+            <div>
+              <p class="title">Copy hours from another location</p>
+              <p class="description">Quickly apply existing hours from any of your location.</p>
+            </div>
+            <div class="actions">
+              <div class="dropdown">
+                <p-select [options]="locations" [(ngModel)]="selectedLocation" [ngModelOptions]="{standalone: true}" (onChange)="onLocationChange($event)" optionLabel="branch" [disabled]="locations.length === 0" placeholder="Select location"></p-select>
+              </div>
+              <button class="btn btn-outlined btn-small" [ngClass]="{'disabled': !selectedLocation}" (click)="applyHours()">
+                <img *ngIf="hoursApplied" src="assets/images/package/check.svg" alt="Applied" class="applied-icon">
+                {{ hoursApplied ? 'Applied' : 'Apply Hours' }}
+              </button>
+            </div>
+          </div>
+          <div class="days-container">
+            <div class="day-row" *ngFor="let day of days; let i = index" [formGroupName]="i">
+              <div class="day-name" [ngClass]="{'text-disabled':!day.isOpen }">{{ day.name }}</div>
+              <div class="status-toggle">
+                <label class="switch">
+                  <input type="checkbox" formControlName="isOpen" (change)="onToggleDay(day, i)">
+                  <span class="slider round"></span>
+                </label>
+                <span class="status-label">{{ day.isOpen ? 'Open' : 'Closed' }}</span>
+              </div>
+              <div class="time-inputs" [class.disabled]="!day.isOpen">
+                <div class="dropdown">
+                  <p-select [options]="times" formControlName="openTime" [disabled]="!day.isOpen"  [placeholder]="day.isOpen ? 'Select time' : 'Closed'" ></p-select>
+                </div>
+                <div class="time-separator">-</div>
+                <div class="dropdown">
+                  <p-select [options]="times" formControlName="closeTime" [disabled]="!day.isOpen"  [placeholder]="day.isOpen ? 'Select time' : 'Closed'" ></p-select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div>
+        <button class="btn btn-tertiary btn-medium" (click)="backTab()" *ngIf="activeTab !== 'Address'">Back</button>
+      </div>
+      <div>
+        <button class="btn btn-secondary btn-medium" (click)="closeModal()">Cancel</button>
+        <button class="btn btn-primary btn-medium" *ngIf="activeTab !== 'Operating Hours'" (click)="nextTab()" [ngClass]="{'disabled': isNextButtonDisabled()}" [disabled]="isNextButtonDisabled()">Continue</button>
+        <button class="btn btn-primary btn-medium" *ngIf="activeTab === 'Operating Hours'" (click)="saveLocation()" [ngClass]="{'disabled': !form.valid}" [disabled]="!form.valid">Save Location</button>
+      </div>
+     
+    </div>
+  </div>
+</div>

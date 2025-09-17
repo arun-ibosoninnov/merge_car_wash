@@ -1,0 +1,224 @@
+.stats-card {
+  border-radius: 10px;
+  padding: 20px 20px 20px 20px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  min-height: 120px;
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  
+  @media (max-width: 768px) {
+    padding: 16px 60px 16px 16px;
+    min-height: 100px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 12px 40px 12px 12px;
+    min-height: 80px;
+  }
+}
+
+.card-content {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  gap: 20px;
+  
+  @media (max-width: 768px) {
+    gap: 16px;
+  }
+  
+  @media (max-width: 480px) {
+    gap: 12px;
+  }
+}
+
+.card-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.text-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.title-container {
+  // display: flex;
+  // align-items: center;
+  // justify-content: space-between;
+  // gap: 4px;
+}
+
+.card-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5em;
+  margin: 0;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  // justify-content: space-between;
+  gap: 4px;
+  
+  @media (max-width: 768px) {
+    font-size: 13px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 12px;
+  }
+}
+
+.value-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.card-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.26em;
+  color: #FFFFFF;
+  
+  @media (max-width: 768px) {
+    font-size: 22px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 18px;
+  }
+}
+
+.stats-section {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+}
+
+.percentage-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  position: relative;
+}
+
+.percentage-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.percentage {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.26em;
+  color: #FFFFFF;
+  
+  @media (max-width: 768px) {
+    font-size: 13px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 12px;
+  }
+}
+
+.period-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4em;
+  color: rgba(255, 255, 255, 0.84);
+  // position: absolute;
+  // left: 42px;
+  top: 2px;
+  // width: 62px;
+  height: 17px;
+  
+  @media (max-width: 768px) {
+    font-size: 11px;
+    left: 38px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 10px;
+    left: 34px;
+    position: relative;
+    left: 0;
+    top: 0;
+    width: auto;
+    height: auto;
+  }
+}
+
+.icon-section {
+  position: absolute;
+    right: 0px;
+    top: 10px;
+    width: 100px;
+    height: 111px;
+  
+  @media (max-width: 768px) {
+    width: 120px;
+    height: 120px;
+    right: 16px;
+    top: 8px;
+  }
+  
+  @media (max-width: 480px) {
+    width: 80px;
+    height: 80px;
+    right: 12px;
+    top: 6px;
+  }
+}
+
+.card-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  color: #FFFFFF;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  
+  &:hover {
+    opacity: 1;
+  }
+  
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+} 
+.font-20 .card-value{
+  font-size: 20px !important;
+  padding-right: 65px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

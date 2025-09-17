@@ -1,0 +1,81 @@
+.campaign-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 24px;
+  flex-wrap: wrap;
+
+  .header-content {
+    flex: 1;
+    min-width: 0;
+
+    .text-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 1.26;
+        color: #15172E;
+        margin: 0;
+      }
+
+      .subtitle {
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.4;
+        color: #555963;
+        margin: 0;
+      }
+    }
+  }
+
+ 
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .campaign-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+
+    .header-content {
+      text-align: center;
+    }
+
+    .create-campaign-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .campaign-header {
+    .text-content {
+      .title {
+        font-size: 18px;
+      }
+
+      .subtitle {
+        font-size: 13px;
+      }
+    }
+
+    .create-campaign-btn {
+      padding: 12px 16px;
+      height: 36px;
+
+      span {
+        font-size: 13px;
+      }
+    }
+  }
+}

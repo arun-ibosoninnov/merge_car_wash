@@ -1,0 +1,64 @@
+<div class="app-container">
+    <app-side-nav></app-side-nav>
+    <div class="main-content">
+      <app-header></app-header>
+      <div class="setting">
+        <div>
+          <div class="h7">Campaign Hub</div>
+        <p class="p5">Track and manage your campaigns</p>
+        </div>
+        
+      </div>
+        
+        <app-tab-view 
+          [tabs]="dashboardTabs" 
+          [defaultActiveTab]="activeTab"
+          (tabChange)="onTabChange($event)">
+          
+          <!-- Tab Content -->
+          <div class="tab-content-wrapper">
+            <!-- New child components -->
+            <div *ngIf=" activeTab === 'Campaigns'" class="tab-panel">
+                <app-campaign-metrics></app-campaign-metrics>
+                <app-campaign-stats></app-campaign-stats>
+                <app-campaign-header (createCampaign)="onCreateCampaign()"></app-campaign-header>    
+                
+                <!-- Campaign Toolbar -->
+                <app-campaign-toolbar
+                  [searchPlaceholder]="'Search for campaigns.'"
+                
+                  [selectedLocation]="selectedLocation"
+                  [activeFilters]="activeFilters"
+                  (searchChanged)="onSearchChange($event)"
+                  (viewChanged)="onViewChange($event)"
+                  (locationChanged)="onLocationChange($event)"
+                  (filterClicked)="onFilterClick()"
+                  (filtersApplied)="onFiltersApplied($event)"
+                  (filtersCleared)="onFiltersCleared()"
+                  (locationSelectionFromModal)="onLocationSelectionFromModal($event)">
+                </app-campaign-toolbar>
+
+
+                <!-- Campaign Table -->
+                <app-campaign-table
+                  [campaigns]="campaigns"
+                  [loading]="isLoading"
+                  (edit)="onEditCampaign($event)"
+                  (delete)="onDeleteCampaign($event)"
+                  (duplicate)="onDuplicateCampaign($event)">
+                </app-campaign-table>
+            </div>
+
+            <div *ngIf=" activeTab === 'Segments'" class="tab-panel">
+              
+            </div>
+
+            
+            
+          </div>
+          
+        </app-tab-view>
+      
+    </div>
+</div>
+

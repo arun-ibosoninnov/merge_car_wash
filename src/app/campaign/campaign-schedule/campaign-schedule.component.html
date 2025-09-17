@@ -1,0 +1,126 @@
+<div class="schedule-container">
+  <!-- Title Section -->
+  <div class="title-section">
+    <h3 class="section-title">Schedule</h3>
+    <button class="add-schedule-btn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 1V15M1 8H15" stroke="#1B5BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Add Schedule</span>
+    </button>
+  </div>
+
+  <!-- Schedule Timeline -->
+  <div class="schedule-timeline">
+    <!-- Upcoming Items -->
+    <div class="timeline-section" *ngIf="getUpcomingItems().length > 0">
+      <h4 class="timeline-title">Upcoming</h4>
+      <div class="timeline-items">
+        <div *ngFor="let item of getUpcomingItems()" class="timeline-item">
+          <div class="timeline-marker">
+            <div class="marker-icon" [ngClass]="'type-' + item.type">
+              <svg *ngIf="item.type === 'email'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.66667 3.33333H13.3333C13.7015 3.33333 14 3.63181 14 4V12C14 12.3682 13.7015 12.6667 13.3333 12.6667H2.66667C2.29848 12.6667 2 12.3682 2 12V4C2 3.63181 2.29848 3.33333 2.66667 3.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 4L8 8.66667L2 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg *ngIf="item.type === 'text'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.66667 2.66667H13.3333C13.7015 2.66667 14 2.96514 14 3.33333V12.6667C14 13.0349 13.7015 13.3333 13.3333 13.3333H2.66667C2.29848 13.3333 2 13.0349 2 12.6667V3.33333C2 2.96514 2.29848 2.66667 2.66667 2.66667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.66667 6H11.3333M4.66667 8.66667H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg *ngIf="item.type === 'social'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.5 5.5H9.16667C8.72464 5.5 8.30072 5.67559 7.98816 5.98816C7.67559 6.30072 7.5 6.72464 7.5 7.16667V8.5H10.5M10.5 5.5V8.5M10.5 5.5H12.5M7.5 8.5V12.5H10.5V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg *ngIf="item.type === 'ad'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 9.91667C9.61083 9.91667 9.91667 8.61083 9.91667 7C9.91667 5.38917 9.61083 4.08333 8 4.08333C6.38917 4.08333 4.08333 5.38917 4.08333 7C4.08333 8.61083 6.38917 9.91667 8 9.91667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 12.25C9.89949 12.25 12.25 9.89949 12.25 7C12.25 4.10051 9.89949 1.75 8 1.75C6.10051 1.75 3.75 4.10051 3.75 7C3.75 9.89949 6.10051 12.25 8 12.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 0.583333V1.75M8 12.25V13.4167M13.4167 7H12.25M1.75 7H0.583333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h5 class="timeline-item-title">{{ item.title }}</h5>
+              <span [ngClass]="getStatusClass(item.status)" class="timeline-status">
+                {{ getStatusDisplay(item.status) }}
+              </span>
+            </div>
+            <p class="timeline-description">{{ item.description }}</p>
+            <div class="timeline-details">
+              <div class="timeline-detail">
+                <span class="detail-label">Date & Time</span>
+                <span class="detail-value">{{ item.scheduledDate }} at {{ item.scheduledTime }}</span>
+              </div>
+              <div class="timeline-detail">
+                <span class="detail-label">Platform</span>
+                <span class="detail-value">{{ item.platform }}</span>
+              </div>
+              <div class="timeline-detail">
+                <span class="detail-label">Target</span>
+                <span class="detail-value">{{ item.targetAudience }}</span>
+              </div>
+            </div>
+            <div class="timeline-actions">
+              <button class="btn-secondary">Edit</button>
+              <button class="btn-danger">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed Items -->
+    <div class="timeline-section" *ngIf="getCompletedItems().length > 0">
+      <h4 class="timeline-title">Completed</h4>
+      <div class="timeline-items">
+        <div *ngFor="let item of getCompletedItems()" class="timeline-item completed">
+          <div class="timeline-marker">
+            <div class="marker-icon completed">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h5 class="timeline-item-title">{{ item.title }}</h5>
+              <span [ngClass]="getStatusClass(item.status)" class="timeline-status">
+                {{ getStatusDisplay(item.status) }}
+              </span>
+            </div>
+            <p class="timeline-description">{{ item.description }}</p>
+            <div class="timeline-details">
+              <div class="timeline-detail">
+                <span class="detail-label">Sent</span>
+                <span class="detail-value">{{ item.scheduledDate }} at {{ item.scheduledTime }}</span>
+              </div>
+              <div class="timeline-detail">
+                <span class="detail-label">Platform</span>
+                <span class="detail-value">{{ item.platform }}</span>
+              </div>
+            </div>
+            <div class="timeline-actions">
+              <button class="btn-secondary">View Results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="scheduleItems.length === 0" class="empty-state">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 8C18.745 8 8 18.745 8 32s10.745 24 24 24 24-10.745 24-24S45.255 8 32 8zm0 40c-8.837 0-16-7.163-16-16s7.163-16 16-16 16 7.163 16 16-7.163 16-16 16z" fill="#E9EAEC"/>
+      <path d="M32 20v24M20 32h24" stroke="#A7ABB3" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <h4 class="empty-title">No schedule set</h4>
+    <p class="empty-description">Create your first scheduled item to automate your campaign activities.</p>
+    <button class="create-schedule-btn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 1V15M1 8H15" stroke="#1B5BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Create Schedule
+    </button>
+  </div>
+</div>

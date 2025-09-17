@@ -1,0 +1,90 @@
+<div *ngIf="isVisible" class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="onModalClick($event)">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <div class="header-spacer"></div>
+        <button class="close-button" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3L3 9M3 3L9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body" *ngIf="employee">
+      <!-- Profile Content - Use employee data directly -->
+      <div class="profile-content">
+        <!-- Profile Section -->
+        <div class="profile-section">
+          <div class="profile-photo">
+            <div class="photo-container">
+              <div class="photo-placeholder" *ngIf="!employee.profile_image">
+                {{ getEmployeeInitials(employee.first_name, employee.last_name) }}
+              </div>
+              <img *ngIf="employee.profile_image" [src]="employee.profile_image" [alt]="getEmployeeFullName(employee)" class="photo-image">
+            </div>
+          </div>
+          
+          <div class="employee-info">
+            <h2 class="employee-name">{{ getEmployeeFullName(employee) }}</h2>
+            
+            <div class="employee-details">
+              <span class="employee-id">{{ getEmployeeId(employee) }}</span>
+              <div class="separator"></div>
+              <span class="employee-role">{{ employee.designation }}</span>
+            </div>
+            
+            <div class="status-badge" [ngClass]="employee.emp_status ? 'status-active' : 'status-inactive'">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.33333 8.33333V6.66667C8.33333 5.95942 7.96042 5.31305 7.37333 4.95942C6.78624 4.60579 6.05333 4.60579 5.46624 4.95942C4.87915 5.31305 4.50624 5.95942 4.50624 6.66667V8.33333M2.5 8.33333H10M5 4.16667C5 3.72464 4.82833 3.30072 4.52333 2.98816C4.21833 2.67559 3.80667 2.5 3.375 2.5C2.94333 2.5 2.53167 2.5 2.22667 2.98816C1.92167 3.30072 1.75 3.72464 1.75 4.16667C1.75 4.60869 1.92167 5.03262 2.22667 5.34518C2.53167 5.65775 2.94333 5.83333 3.375 5.83333C3.80667 5.83333 4.21833 5.65775 4.52333 5.34518C4.82833 5.03262 5 4.60869 5 4.16667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>{{ employee.emp_status ? 'Active' : 'Inactive' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="divider"></div>
+
+        <!-- Information Sections -->
+        <div class="info-sections">
+          <!-- Contact Info -->
+          <div class="info-section contact-section">
+            <h3 class="section-title">Contact info</h3>
+            <div class="section-content">
+              <div class="info-item">
+                <span class="info-value">{{ employee.email || 'N/A' }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-value">{{ formatPhoneNumber(employee.phone_number || '') }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location and Start Date -->
+          <div class="info-section location-date-section">
+            <div class="location-section">
+              <h3 class="section-title">Location</h3>
+              <div class="section-content">
+                <div class="info-item">
+                  <span class="info-value">{{ getLocationDisplay(employee.branch || '') }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="date-section">
+              <h3 class="section-title">Start date</h3>
+              <div class="section-content">
+                <div class="info-item">
+                  <span class="info-value">{{ formatDate(employee.created_at || '') }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,207 @@
+<!-- Filter Modal Backdrop -->
+<div 
+  *ngIf="isVisible" 
+  class="modal-backdrop"
+  (click)="onBackdropClick($event)"
+  role="dialog" 
+  aria-modal="true" 
+  aria-labelledby="filter-modal-title"
+>
+  <!-- Filter Modal -->
+  <div class="filter-modal" (click)="$event.stopPropagation()">
+    
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 id="filter-modal-title" class="modal-title">Filters</h2>
+        <button 
+          class="close-button" 
+          (click)="onClose()"
+          aria-label="Close filter modal"
+        >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 1L1 13M1 1L13 13" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="modal-content">
+      <div class="filters-container">
+        
+        <!-- Status Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">Status</h3>
+          <div class="filter-options">
+            <div class="filter-row">
+              <div *ngFor="let status of statuses.slice(0, 2)" class="checkbox-item">
+                <div class="checkbox-wrapper">
+                  <p-checkbox 
+                    [(ngModel)]="status.checked" 
+                    [binary]="true" 
+                    [inputId]="'status-' + status.value"
+                  ></p-checkbox>
+                  <label [for]="'status-' + status.value" class="checkbox-label">{{ status.label }}</label>
+                </div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div *ngFor="let status of statuses.slice(2, 4)" class="checkbox-item">
+                <div class="checkbox-wrapper">
+                  <p-checkbox 
+                    [(ngModel)]="status.checked" 
+                    [binary]="true" 
+                    [inputId]="'status-' + status.value"
+                  ></p-checkbox>
+                  <label [for]="'status-' + status.value" class="checkbox-label">{{ status.label }}</label>
+                </div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div *ngFor="let status of statuses.slice(4, 5)" class="checkbox-item">
+                <div class="checkbox-wrapper">
+                  <p-checkbox 
+                    [(ngModel)]="status.checked" 
+                    [binary]="true" 
+                    [inputId]="'status-' + status.value"
+                  ></p-checkbox>
+                  <label [for]="'status-' + status.value" class="checkbox-label">{{ status.label }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campaign Type Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">Campaign Type</h3>
+          <div class="filter-options">
+            <div class="filter-row">
+              <div *ngFor="let type of campaignTypes.slice(0, 2)" class="checkbox-item">
+                <div class="checkbox-wrapper">
+                  <p-checkbox 
+                    [(ngModel)]="type.checked" 
+                    [binary]="true" 
+                    [inputId]="'type-' + type.value"
+                  ></p-checkbox>
+                  <label [for]="'type-' + type.value" class="checkbox-label">{{ type.label }}</label>
+                </div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div *ngFor="let type of campaignTypes.slice(2, 4)" class="checkbox-item">
+                <div class="checkbox-wrapper">
+                  <p-checkbox 
+                    [(ngModel)]="type.checked" 
+                    [binary]="true" 
+                    [inputId]="'type-' + type.value"
+                  ></p-checkbox>
+                  <label [for]="'type-' + type.value" class="checkbox-label">{{ type.label }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">Location</h3>
+          <div class="filter-options">
+            <div class="filter-row">
+              <div *ngFor="let location of locations.slice(0, 2)" class="checkbox-item">
+                <div class="checkbox-wrapper">
+                  <p-checkbox 
+                    [ngModel]="location.checked" 
+                    [binary]="true" 
+                    [inputId]="'location-' + location.value"
+                    (onChange)="onLocationChange(location)"
+                  ></p-checkbox>
+                  <label [for]="'location-' + location.value" class="checkbox-label">{{ location.label }}</label>
+                </div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div *ngFor="let location of locations.slice(2, 4)" class="checkbox-item">
+                <div class="checkbox-wrapper">
+                  <p-checkbox 
+                    [ngModel]="location.checked" 
+                    [binary]="true" 
+                    [inputId]="'location-' + location.value"
+                    (onChange)="onLocationChange(location)"
+                  ></p-checkbox>
+                  <label [for]="'location-' + location.value" class="checkbox-label">{{ location.label }}</label>
+                </div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div *ngFor="let location of locations.slice(4, 6)" class="checkbox-item">
+                <div class="checkbox-wrapper">
+                  <p-checkbox 
+                    [ngModel]="location.checked" 
+                    [binary]="true" 
+                    [inputId]="'location-' + location.value"
+                    (onChange)="onLocationChange(location)"
+                  ></p-checkbox>
+                  <label [for]="'location-' + location.value" class="checkbox-label">{{ location.label }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sort By Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">Sort By</h3>
+          <div class="sort-options">
+            <div *ngFor="let sortOption of sortOptions" class="radio-item">
+              <div class="radio-wrapper">
+                <p-radioButton 
+                  [ngModel]="sortOption.selected" 
+                  [value]="sortOption.value"
+                  [inputId]="'sort-' + sortOption.value"
+                  (onChange)="onSortChange(sortOption)"
+                ></p-radioButton>
+                <label [for]="'sort-' + sortOption.value" class="radio-label">{{ sortOption.label }}</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scrollbar -->
+      <div class="scrollbar"></div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button 
+        class="btn btn-tertiary btn-medium"
+        (click)="onClearFilters()"
+        [disabled]="!hasActiveFilters()"
+        [ngClass]="{'disabled': !hasActiveFilters()}"
+      >
+        Clear Filters
+      </button>
+      <div class="action-buttons">
+        <button 
+          class="btn btn-secondary btn-large"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+        <button 
+          class="btn btn-primary btn-large"
+          (click)="onApplyFilters()"
+          [disabled]="!hasActiveFilters()"
+          [ngClass]="{'disabled': !hasActiveFilters()}"
+        >
+          Apply Filters
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

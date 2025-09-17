@@ -1,0 +1,65 @@
+.customer-info-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  
+  border-radius: 24px;
+  height: 100%;
+}
+
+.customer-info-title {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #101223;
+  margin: 0;
+}
+
+.customer-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  height: 100%;
+}
+
+.customer-name {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #101223;
+  margin: 0;
+}
+
+.contact-info {
+  display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #a7abb3;
+}
+
+.info-value {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #555963;
+}

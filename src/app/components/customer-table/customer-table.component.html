@@ -1,0 +1,407 @@
+
+<div class="search-bar-container">
+  <div class="search-bar">
+    <img src="assets/images/package/search.svg" alt="Search" />
+    <input 
+    class="form-control"
+      type="text" 
+      placeholder="Search for customers.." 
+      [(ngModel)]="searchText"
+      (input)="onSearchInput($event)"
+      (keyup.enter)="onSearchInput($event)"
+    />
+    <button 
+      *ngIf="searchText" 
+      class="clear-search" 
+      (click)="clearSearch()"
+      type="button"
+    >
+      ×
+    </button>
+  </div>
+</div>
+<div class="customer-table-container">
+  <!-- Search Bar -->
+  
+
+  <ng-container *ngIf="!loading; else tableSkeleton">
+    <p-table 
+      [value]="customers" 
+      styleClass="customer-table"
+      [scrollable]="true"
+      scrollDirection="horizontal"
+      [tableStyle]="{'min-width': '1200px'}"
+      [customSort]="false">
+    
+    <!-- Name Column -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th class="name-column">
+          <div class="header-content">
+            <span class="p5">Name</span>
+            <span class="custom-sort-icon" [attr.data-sort-state]="getSortState('name')" (click)="onCustomSort('name')">
+              <img [src]="getSortIcon('name')" style="width:20px" alt="Sort">
+            </span>
+          </div>
+        </th>
+        <th class="type-column">
+          <div class="header-content">
+            <span class="p5">Customer Type</span>
+            <span class="filter-icon" [class.filter-active]="hasCustomerTypeFilterValues" (click)="toggleCustomerTypeFilter($event); $event.stopPropagation()">
+              <img src="assets/images/table/tabler_filter.svg"  alt="Filter">
+            </span>
+          </div>
+        </th>
+        <th class="vehicles-column">
+          <div class="header-content">
+            <span class="p5">Vehicles</span>
+          </div>
+        </th>
+        <th class="license-column">
+          <div class="header-content">
+            <span class="p5">License Plate</span>
+          </div>
+        </th>
+        <th class="visits-column">
+          <div class="header-content">
+            <span class="p5">Number of Visits</span>
+          </div>
+        </th>
+        <th class="revenue-column">
+          <div class="header-content">
+            <span class="p5">Revenue</span>
+          </div>
+        </th>
+        <th class="last-visit-column">
+          <div class="header-content">
+            <span class="p5">Last Visit</span>
+           
+            <span class="filter-icon" [class.filter-active]="hasLastVisitFilterValues" (click)="toggleLastVisitFilter($event); $event.stopPropagation()">
+              <img src="assets/images/table/tabler_filter.svg" alt="Filter">
+            </span>
+          </div>
+        </th>
+        <th class="status-column">
+          <div class="header-content">
+            <span class="p5">Status</span>
+            
+            <span class="filter-icon" [class.filter-active]="hasStatusFilterValues" (click)="toggleStatusFilter($event); $event.stopPropagation()">
+              <img src="assets/images/table/tabler_filter.svg" alt="Filter">
+            </span>
+          </div>
+        </th>
+      </tr>
+    </ng-template>
+
+    <!-- Table Body -->
+    <ng-template pTemplate="body" let-customer>
+      <tr>
+        <!-- Name Column with Avatar -->
+        <td class="name-cell">
+          <ng-container *ngIf="!loading; else nameSkeleton">
+            <div class="name-content">
+              <div class="avatar">
+                {{ customer.initials }}
+              </div>
+              <span class="customer-name clickable p5" (click)="onCustomerNameClick(customer)">{{ customer.name }}</span>
+            </div>
+          </ng-container>
+          <ng-template #nameSkeleton>
+            <div class="name-content">
+              <div class="shimmer-circle"></div>
+              <div class="shimmer-line w-120"></div>
+            </div>
+          </ng-template>
+        </td>
+
+        <!-- Customer Type Column -->
+        <td class="type-cell">
+          <ng-container *ngIf="!loading; else typeSkeleton">
+            <p-tag 
+              [value]="customer.type | titlecase" 
+              [styleClass]="'customer-type-tag ' + getCustomerTypeClass(customer.type)">
+            </p-tag>
+          </ng-container>
+          <ng-template #typeSkeleton>
+            <div class="shimmer-pill w-80"></div>
+          </ng-template>
+        </td>
+
+        <!-- Vehicles Column -->
+        <td class="vehicles-cell">
+          <ng-container *ngIf="!loading; else vehiclesSkeleton">
+            <span class="vehicle-text">{{ customer.vehicles }}</span>
+          </ng-container>
+          <ng-template #vehiclesSkeleton>
+            <div class="shimmer-line w-100"></div>
+          </ng-template>
+        </td>
+
+        <!-- License Plate Column -->
+        <td class="license-cell">
+          <ng-container *ngIf="!loading; else licenseSkeleton">
+            <span class="license-text">{{ customer.licensePlates }}</span>
+          </ng-container>
+          <ng-template #licenseSkeleton>
+            <div class="shimmer-line w-90"></div>
+          </ng-template>
+        </td>
+
+        <!-- Number of Visits Column -->
+        <td class="visits-cell">
+          <ng-container *ngIf="!loading; else visitsSkeleton">
+            <span class="visits-text">{{ customer.numberOfVisits }}</span>
+          </ng-container>
+          <ng-template #visitsSkeleton>
+            <div class="shimmer-line w-60"></div>
+          </ng-template>
+        </td>
+
+        <!-- Revenue Column -->
+        <td class="revenue-cell">
+          <ng-container *ngIf="!loading; else revenueSkeleton">
+            <span class="revenue-text">{{ customer.revenue }}</span>
+          </ng-container>
+          <ng-template #revenueSkeleton>
+            <div class="shimmer-line w-70"></div>
+          </ng-template>
+        </td>
+
+        <!-- Last Visit Column -->
+        <td class="last-visit-cell">
+          <ng-container *ngIf="!loading; else lastVisitSkeleton">
+            <span class="date-text">{{ customer.lastVisit }}</span>
+          </ng-container>
+          <ng-template #lastVisitSkeleton>
+            <div class="shimmer-line w-80"></div>
+          </ng-template>
+        </td>
+
+        <!-- Status Column -->
+        <td class="status-cell">
+          <ng-container *ngIf="!loading; else statusSkeleton">
+            <p-tag 
+              [value]="customer.customer_status | titlecase" 
+              [styleClass]="'status-tag ' + getStatusClass(customer.customer_status)"
+              [rounded]="true">
+            </p-tag>
+          </ng-container>
+          <ng-template #statusSkeleton>
+            <div class="shimmer-pill w-70"></div>
+          </ng-template>
+        </td>
+      </tr>
+    </ng-template>
+
+    <!-- Empty State -->
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8" class="empty-state-container">
+          <div class="empty-state-content">
+            <div class="empty-state-illustration">
+              <img [src]="emptyStateConfig.image" [alt]="emptyStateConfig.title + ' illustration'" />
+            </div>
+            <div class="empty-state-text">
+              <h3 class="empty-state-title">{{ emptyStateConfig.title }}</h3>
+              <p class="empty-state-description">{{ emptyStateConfig.description }}</p>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    </p-table>
+  </ng-container>
+  
+  <!-- Pagination -->
+  <div class="pagination-container" *ngIf="totalRecords > 0">
+    <!-- Left: Navigation Controls -->
+    <div class="pagination-navigation">
+          <p-paginator 
+      [rows]="rowsPerPage"
+      [totalRecords]="totalRecords"
+      [first]="currentPage * rowsPerPage"
+      [showCurrentPageReport]="false"
+      [showFirstLastIcon]="true"
+      [showPageLinks]="false"
+      [showJumpToPageDropdown]="false"
+      [showJumpToPageInput]="false"
+      (onPageChange)="onPageChange($event)">
+      </p-paginator>
+    </div>
+
+    <!-- Center: Items per page dropdown -->
+    <div class="pagination-center">
+      <div class="items-per-page">
+        <span class="items-per-page-label">Items per page</span>
+        <p-dropdown 
+          [options]="rowsPerPageOptions" 
+          [(ngModel)]="rowsPerPage"
+          optionLabel="label" 
+          optionValue="value"
+          [style]="{'width': '100px'}"
+          [appendTo]="'body'"
+          (onChange)="onRowsPerPageChange($event)">
+        </p-dropdown>
+      </div>
+    </div>
+
+    <!-- Right: Current page report (absolute positioned) -->
+    <div class="pagination-info">
+      <span class="current-page-report">
+        Items {{(currentPage * rowsPerPage) + 1}} - {{Math.min((currentPage + 1) * rowsPerPage, totalRecords)}} of {{totalRecords}}
+      </span>
+    </div>
+  </div>
+  
+  <!-- Loading indicator for horizontal scroll -->
+  <!-- <div class="scroll-indicator" *ngIf="customers.length > 0">
+    <div class="scroll-bar"></div>
+  </div> -->
+</div>
+
+  <ng-template #tableSkeleton>
+    <div class="table-skeleton">
+      <div class="table-skeleton-header">
+        <div class="th name"><span class="p5">Name</span></div>
+        <div class="th type"><span class="p5">Customer Type</span></div>
+        <div class="th vehicles"><span class="p5">Vehicles</span></div>
+        <div class="th license"><span class="p5">License Plate</span></div>
+        <div class="th visits"><span class="p5">Number of Visits</span></div>
+        <div class="th revenue"><span class="p5">Revenue</span></div>
+        <div class="th last-visit"><span class="p5">Last Visit</span></div>
+        <div class="th status"><span class="p5">Status</span></div>
+      </div>
+      <div class="table-skeleton-body">
+        <div class="tr" *ngFor="let _ of skeletonRows">
+          <div class="td name">
+            <div class="name-content">
+              <div class="shimmer-circle"></div>
+              <div class="shimmer-line w-120"></div>
+            </div>
+          </div>
+          <div class="td type"><div class="shimmer-pill w-80"></div></div>
+          <div class="td vehicles"><div class="shimmer-line w-100"></div></div>
+          <div class="td license"><div class="shimmer-line w-90"></div></div>
+          <div class="td visits"><div class="shimmer-line w-60"></div></div>
+          <div class="td revenue"><div class="shimmer-line w-70"></div></div>
+          <div class="td last-visit"><div class="shimmer-line w-80"></div></div>
+          <div class="td status"><div class="shimmer-pill w-70"></div></div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  <!-- Customer Type Filter Panel -->
+  <p-overlayPanel #customerTypeFilterPanel [style]="{width: '240px'}" styleClass="customer-type-filter-panel" (onHide)="isCustomerTypeFilterOpen = false">
+    <ng-template pTemplate>
+      <div class="customer-type-filter-content">
+        <div class="filter-options">
+          <div *ngFor="let option of customerTypeOptions" class="p-field-checkbox">
+            <p-checkbox [value]="option.value" [(ngModel)]="selectedCustomerTypes" [inputId]="option.value"></p-checkbox>
+            <label [for]="option.value" class="p5">{{option.label}}</label>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button type="button" label="Clear" style="padding-left: 0px;" 
+            class="btn btn-tertiary" 
+            [disabled]="!hasCustomerTypeFilterValues"
+            (click)="clearCustomerTypeFilter()">
+            Clear
+          </button>
+          <div class="right-buttons">
+            <button type="button" label="Cancel" class="btn btn-secondary btn-small" (click)="customerTypeFilterPanel.hide()">Cancel</button>
+            <button type="button" label="Apply" class="btn btn-primary btn-small" (click)="applyCustomerTypeFilter()">Apply</button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </p-overlayPanel>
+
+  <!-- Status Filter Panel -->
+  <p-overlayPanel #statusFilterPanel [style]="{width: '240px'}" styleClass="status-filter-panel" (onHide)="isStatusFilterOpen = false">
+    <ng-template pTemplate>
+      <div class="status-filter-content">
+        <div class="filter-options">
+          <div *ngFor="let option of statusOptions" class="p-field-checkbox">
+            <p-checkbox [value]="option.value" [(ngModel)]="selectedStatuses" [inputId]="'status-' + option.value"></p-checkbox>
+            <label [for]="'status-' + option.value" class="p5">{{option.label}}</label>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button type="button" label="Clear" style="padding-left: 0px;" 
+            class="btn btn-tertiary" 
+            [disabled]="!hasStatusFilterValues"
+            (click)="clearStatusFilter()">
+            Clear
+          </button>
+          <div class="right-buttons">
+            <button type="button" label="Cancel" class="btn btn-secondary btn-small" (click)="statusFilterPanel.hide()">Cancel</button>
+            <button type="button" label="Apply" class="btn btn-primary btn-small" (click)="applyStatusFilter()">Apply</button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </p-overlayPanel>
+
+  <!-- Last Visit Filter Panel -->
+  <p-overlayPanel #lastVisitFilterPanel [style]="{width: '280px'}" styleClass="last-visit-filter-panel" (onHide)="isLastVisitFilterOpen = false">
+    <ng-template pTemplate>
+      <div class="last-visit-filter-content">
+        <div class="filter-options">
+          <div *ngFor="let option of lastVisitOptions" class="p-field-radiobutton">
+            <p-radioButton [value]="option.value" [(ngModel)]="selectedLastVisitFilter" [inputId]="'lastvisit-' + option.value"></p-radioButton>
+            <label [for]="'lastvisit-' + option.value" class="p5">{{option.label}}</label>
+          </div>
+          
+          <!-- Custom Date Range -->
+          <div *ngIf="isCustomDateRange" class="custom-date-range">
+            <div class="date-inputs">
+              <div class="date-input-group">
+                <p-calendar 
+                  [(ngModel)]="customStartDate" 
+                  placeholder="Start Date"
+                  [showIcon]="true"
+                  inputId="startDate"
+                  dateFormat="dd/mm/yy">
+                </p-calendar>
+              </div>
+              <div class="date-input-group">
+                <p-calendar 
+                  [(ngModel)]="customEndDate" 
+                  placeholder="End Date"
+                  [showIcon]="true"
+                  inputId="endDate"
+                  dateFormat="dd/mm/yy">
+                </p-calendar>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-actions">
+          <button type="button" label="Clear" style="padding-left: 0px;" 
+            class="btn btn-tertiary" 
+            [disabled]="!hasLastVisitFilterValues"
+            (click)="clearLastVisitFilter()">
+            Clear
+          </button>
+          <div class="right-buttons">
+            <button type="button" label="Cancel" class="btn btn-secondary btn-small" (click)="lastVisitFilterPanel.hide()">Cancel</button>
+            <button type="button" label="Apply" class="btn btn-primary btn-small" 
+              [disabled]="isCustomDateRange && (!customStartDate || !customEndDate)"
+              (click)="applyLastVisitFilter()">Apply</button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </p-overlayPanel>
+
+  <!-- Customer Details Modal -->
+  <app-customer-details-modal 
+    [customer]="selectedCustomer" 
+    [isVisible]="showCustomerModal"
+    (close)="onCloseModal()"
+    (statusUpdated)="onCustomerStatusUpdated()"
+    (customerUpdated)="onCustomerUpdated()">
+  </app-customer-details-modal> 

@@ -1,0 +1,24 @@
+<div class="team-members-container">
+  <p-table [value]="teamMembers" [tableStyle]="{'min-width': '50rem'}">
+    <ng-template pTemplate="header">
+        <tr>
+            <th>Invoices</th>
+            <th>Date</th>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th> </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-member>
+        <tr>
+            <td>{{member.name}}</td>
+            <td>{{member.date}}</td>
+            <td>{{member.plan}}</td>
+            <td>{{member.amount}}</td>
+            <td>
+                <a href="#" class="download-invoice p5">Download Invoice</a>
+            </td>
+        </tr>
+    </ng-template>
+  </p-table>
+</div>

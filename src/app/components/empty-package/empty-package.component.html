@@ -1,0 +1,11 @@
+<div class="empty-package-container">
+    <div class="empty-package-content">
+        <img src="assets/images/package/Illustrations.svg" alt="No Packages" />
+        <h3>{{ title }}</h3>
+        <p>{{ description }}</p>
+        <button *ngIf="showAddButton" class="btn btn-primary btn-medium" (click)="onAddPackage()">
+            <img src="assets/images/package/plus.svg" alt="Add Package" />
+            Add Package
+        </button>
+    </div>
+</div>

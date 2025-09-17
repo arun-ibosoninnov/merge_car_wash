@@ -1,0 +1,448 @@
+<div class="app-container">
+  <!-- Toast for success/error messages -->
+  <p-toast></p-toast>
+  
+  <app-side-nav class="desktop-only"></app-side-nav>
+  <div class="main-content">
+    <app-header></app-header>
+    
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-left">
+        <div class="header-text">
+          <h1 class="h7">Orders</h1>
+          <p class="paragraph-medium">Track and manage your orders</p>
+
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="add-order-button" (click)="onAddOrder()">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Add Order
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-container">
+      <div class="stat-card" *ngFor="let stat of orderStats" [ngClass]="'stat-' + stat.color">
+        <div class="stat-content">
+          <div class="stat-info">
+            <span class="stat-title">{{ stat.title }}</span>
+            <span class="stat-value">{{ stat.value }}</span>
+          </div>
+        </div>
+        <div class="stat-icon">
+          <img [src]="stat.icon" [alt]="stat.title" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="search-filter-section">
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.5 17.5L12.5 12.5L17.5 17.5ZM14.1667 8.33333C14.1667 11.555 11.555 14.1667 8.33333 14.1667C5.11167 14.1667 2.5 11.555 2.5 8.33333C2.5 5.11167 5.11167 2.5 8.33333 2.5C11.555 2.5 14.1667 5.11167 14.1667 8.33333Z" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input 
+            type="text" 
+            placeholder="Search for orders.." 
+            class="search-input"
+            [value]="searchTerm"
+            (input)="onSearch($event)"
+          />
+        </div>
+      </div>
+      
+      <div class="filter-container">
+        <div class="location-select">
+          <select [value]="currentLocation" (change)="onLocationChange($event)">
+            <option value="Harlem">Harlem</option>
+            <option value="Brooklyn">Brooklyn</option>
+            <option value="Manhattan">Manhattan</option>
+          </select>
+          <svg class="select-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        
+        <button class="filter-button" (click)="onFilter()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4H14M4 8H12M6 12H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Filter
+        </button>
+      </div>
+    </div>
+
+
+
+    <!-- Orders Table -->
+    <div class="table-container">
+      <div class="table-scroll-wrapper" #tableScrollWrapper>
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th (click)="sortByOrderId()" style="cursor: pointer;">
+                Order ID
+                <img [src]="getSortIcon('orderId')" alt="Sort" class="sort-icon" />
+              </th>
+              <th class="status-header" (click)="onStatusFilter($event)" style="cursor: pointer;">
+                Status
+                <img src="/assets/images/tabler_filter.png" alt="Filter" class="filter-icon" [class.filter-applied]="hasAppliedStatusFilters" />
+              </th>
+              <th (click)="sortByDateTime()" style="cursor: pointer;">
+                Date & Time
+                <img [src]="getSortIcon('dateTime')" alt="Sort" class="sort-icon" />
+              </th>
+              <th>Customer Name</th>
+              <th class="wash-type-header" (click)="onWashTypeFilter($event)" style="cursor: pointer;">
+                Wash Type
+                <img src="/assets/images/tabler_filter.png" alt="Filter" class="filter-icon" [class.filter-applied]="hasAppliedWashTypeFilters" />
+              </th>
+              <th>Email</th>
+              <th>Phone Number</th>
+              <th>List Price</th>
+              <th>Voucher Code</th>
+              <th>Discount</th>
+              <th>Order Amount</th>
+              <th>Source</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="loading">
+              <td colspan="13" style="text-align: center; padding: 40px;">
+                Loading orders...
+              </td>
+            </tr>
+            <tr *ngIf="!loading && orders.length === 0">
+              <td colspan="13" style="padding: 0;">
+                <!-- Empty State -->
+                <div class="empty-state-container">
+                  <div class="empty-state-content">
+                    <div class="empty-state-illustration">
+                      <img src="/assets/images/empty_screen.png" alt="No orders" class="empty-illustration">
+                    </div>
+                    <div class="empty-state-text">
+                      <h2 class="empty-state-title">No orders to show</h2>
+                      <p class="empty-state-description">Start adding orders to track all order details here.</p>
+                    </div>
+                    <div class="empty-state-action">
+                      <button class="add-order-btn" (click)="onAddOrder()">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Add Order
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="!loading && orders.length > 0 && filteredOrders.length === 0">
+              <td colspan="13" style="text-align: center; padding: 40px; color: #6b7280;">
+                No orders found matching "{{ searchTerm }}"
+              </td>
+            </tr>
+            <tr *ngFor="let order of paginatedOrders" class="order-row">
+              <td class="order-id">
+                <button class="order-link" (click)="openOrderDetails(order)">{{ order.orderId }}</button>
+              </td>
+              <td class="status-cell">
+                <span class="status-badge" [ngClass]="getStatusClass(order.status)">
+                  {{ order.status.label }}
+                </span>
+              </td>
+              <td class="date-time">{{ order.dateTime }}</td>
+              <td class="customer-name">{{ order.customerName }}</td>
+              <td>
+                <span class="wash-type-badge" [ngClass]="getWashTypeClass(order.washType)">
+                  {{ order.washType }}
+                </span>
+              </td>
+              <td class="email">{{ order.email }}</td>
+              <td class="phone">{{ order.phone }}</td>
+              <td class="list-price">{{ order.listPrice }}</td>
+              <td class="voucher-code">{{ order.voucherCode || '-' }}</td>
+              <td class="discount">{{ order.discount }}</td>
+              <td class="order-amount">{{ order.price }}</td>
+              <td class="source">{{ order.source || 'Way.com' }}</td>
+              <td class="actions">
+                <button class="action-button" *ngIf="canShowActions(order)" (click)="toggleDropdown($event, order.id)">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 8.5C8.27614 8.5 8.5 8.27614 8.5 8C8.5 7.72386 8.27614 7.5 8 7.5C7.72386 7.5 7.5 7.72386 7.5 8C7.5 8.27614 7.72386 8.5 8 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 4.5C8.27614 4.5 8.5 4.27614 8.5 4C8.5 3.72386 8.27614 3.5 8 3.5C7.72386 3.5 7.5 3.72386 7.5 4C7.5 4.27614 7.72386 4.5 8 4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 12.5C8.27614 12.5 8.5 12.2761 8.5 12C8.5 11.7239 8.27614 11.5 8 11.5C7.72386 11.5 7.5 11.7239 7.5 12C7.5 12.2761 7.72386 12.5 8 12.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <app-pagination-bar
+      [paginationData]="paginationData"
+      [itemsPerPageOptions]="[10, 25, 50]"
+      (pageChange)="onPageChange($event)"
+      (itemsPerPageChange)="onItemsPerPageChange($event)">
+    </app-pagination-bar>
+  </div>
+</div>
+
+<!-- Filter Modal -->
+<div class="modal-overlay" *ngIf="showFilterModal" (click)="closeFilterModal()">
+  <div class="filter-modal" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h3 class="modal-title">Filters</h3>
+      <button class="close-button" (click)="closeFilterModal()">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1L11 11M1 11L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="modal-content">
+      <!-- Car Wash Type Section -->
+      <div class="filter-section">
+        <h4 class="section-title">Car Wash Type</h4>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.carWashType.monthlyMembership">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Monthly Membership</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.carWashType.singleWash">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Single Wash</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Status Section -->
+      <div class="filter-section">
+        <h4 class="section-title">Status</h4>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.status.completed">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Completed</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.status.pending">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Pending</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.status.canceled">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Canceled</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.status.scheduled">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Scheduled</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.status.inProgress">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">In Progress</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Source of Order Section -->
+      <div class="filter-section">
+        <h4 class="section-title">Source of Order</h4>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.source.wayCom">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Way.com</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.source.scanAndGo">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Scan & Go</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.source.wayApp">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Way App</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="filters.source.website">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Website</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button class="btn-clear" (click)="clearFilters()">Clear Filters</button>
+      <div class="footer-buttons">
+        <button class="btn-cancel" (click)="closeFilterModal()">Cancel</button>
+        <button class="btn-apply" (click)="applyFilters()">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Status Filter Modal -->
+<div class="status-filter-modal" *ngIf="showStatusFilterModal" (click)="$event.stopPropagation()">
+  <!-- Filter Options -->
+  <div class="status-filter-content">
+    <!-- Completed -->
+    <div class="status-filter-item">
+      <label class="status-checkbox-item">
+        <input type="checkbox" [(ngModel)]="statusFilters.completed" class="checkbox-input">
+        <div class="checkmark"></div>
+        <span class="checkbox-label">Completed</span>
+      </label>
+    </div>
+
+    <!-- Pending -->
+    <div class="status-filter-item">
+      <label class="status-checkbox-item">
+        <input type="checkbox" [(ngModel)]="statusFilters.pending" class="checkbox-input">
+        <div class="checkmark"></div>
+        <span class="checkbox-label">Pending</span>
+      </label>
+    </div>
+
+    <!-- In Progress -->
+    <div class="status-filter-item">
+      <label class="status-checkbox-item">
+        <input type="checkbox" [(ngModel)]="statusFilters.inProgress" class="checkbox-input">
+        <div class="checkmark"></div>
+        <span class="checkbox-label">In Progress</span>
+      </label>
+    </div>
+
+    <!-- Scheduled -->
+    <div class="status-filter-item">
+      <label class="status-checkbox-item">
+        <input type="checkbox" [(ngModel)]="statusFilters.scheduled" class="checkbox-input">
+        <div class="checkmark"></div>
+        <span class="checkbox-label">Scheduled</span>
+      </label>
+    </div>
+
+    <!-- Cancelled -->
+    <div class="status-filter-item">
+      <label class="status-checkbox-item">
+        <input type="checkbox" [(ngModel)]="statusFilters.cancelled" class="checkbox-input">
+        <div class="checkmark"></div>
+        <span class="checkbox-label">Cancelled</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Footer Buttons -->
+  <div class="status-filter-footer">
+    <button class="status-btn-clear" (click)="clearStatusFilters()">Clear</button>
+    <div class="status-footer-buttons">
+      <button class="status-btn-cancel" (click)="closeStatusFilterModal()">Cancel</button>
+      <button class="status-btn-apply" 
+              [class.enabled]="hasSelectedFilters" 
+              [disabled]="!hasSelectedFilters"
+              (click)="applyStatusFilters()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Wash Type Filter Modal -->
+<div class="wash-type-filter-modal" *ngIf="showWashTypeFilterModal" (click)="$event.stopPropagation()">
+  <!-- Filter Options -->
+  <div class="wash-type-filter-content">
+    <!-- Single Wash -->
+    <div class="wash-type-filter-item">
+      <label class="wash-type-checkbox-item">
+        <input type="checkbox" [(ngModel)]="washTypeFilters.singleWash" class="checkbox-input">
+        <div class="checkmark"></div>
+        <span class="checkbox-label">Single Wash</span>
+      </label>
+    </div>
+
+    <!-- Unlimited Wash -->
+    <div class="wash-type-filter-item">
+      <label class="wash-type-checkbox-item">
+        <input type="checkbox" [(ngModel)]="washTypeFilters.unlimitedWash" class="checkbox-input">
+        <div class="checkmark"></div>
+        <span class="checkbox-label">Unlimited Wash</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Footer Buttons -->
+  <div class="wash-type-filter-footer">
+    <button class="wash-type-btn-clear" (click)="clearWashTypeFilters()">Clear</button>
+    <div class="wash-type-footer-buttons">
+      <button class="wash-type-btn-cancel" (click)="closeWashTypeFilterModal()">Cancel</button>
+      <button class="wash-type-btn-apply" 
+              [class.enabled]="hasSelectedWashTypeFilters" 
+              [disabled]="!hasSelectedWashTypeFilters"
+              (click)="applyWashTypeFilters()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order Details Modal -->
+<app-order-details-modal
+  [order]="selectedOrder"
+  [isOpen]="showOrderDetailsModal"
+  (closeModal)="closeOrderDetails()"
+  (orderCancelled)="onOrderCancelled($event)"
+></app-order-details-modal>
+
+<!-- Add Order Modal -->
+<app-add-order-modal
+  [isOpen]="showAddOrderModal"
+  (close)="onCloseAddOrder()"
+  (continue)="onContinueAddOrder($event)"
+></app-add-order-modal>
+
+<!-- Cancel Order Modal -->
+<app-cancel-order-modal
+  [order]="orderToCancel"
+  [isOpen]="showCancelOrderModal"
+  (close)="closeCancelOrderModal()"
+  (confirm)="onCancelOrderConfirm($event)"
+></app-cancel-order-modal>
+
+<!-- Global Dropdown Menu -->
+<div class="dropdown-menu" *ngIf="openDropdownId && selectedOrderForDropdown" [id]="'dropdown-' + openDropdownId">
+  <div class="dropdown-item" (click)="viewOrder(selectedOrderForDropdown!)">
+    <div class="dropdown-content">
+      <span class="dropdown-text">View</span>
+      <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2.91667 1.75H11.0833C11.5 1.75 11.8333 2.08333 11.8333 2.5V11.5C11.8333 11.9167 11.5 12.25 11.0833 12.25H2.91667C2.5 12.25 2.16667 11.9167 2.16667 11.5V2.5C2.16667 2.08333 2.5 1.75 2.91667 1.75Z" stroke="#555A63" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.25 4.08333H8.75" stroke="#555A63" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.25 6.41667H8.75" stroke="#555A63" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.25 8.75H7" stroke="#555A63" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="dropdown-item" [class.disabled]="!canCancelOrder(selectedOrderForDropdown!)" (click)="canCancelOrder(selectedOrderForDropdown!) ? cancelOrder(selectedOrderForDropdown!) : null">
+    <div class="dropdown-content">
+      <span class="dropdown-text">Cancel</span>
+      <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1.75 1.75L12.25 12.25" stroke="#DA1E28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.25 1.75L1.75 12.25" stroke="#DA1E28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>

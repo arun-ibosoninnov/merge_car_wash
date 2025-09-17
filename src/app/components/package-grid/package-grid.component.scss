@@ -1,0 +1,16 @@
+.package-grid-container {
+  /* display: grid;
+  grid-template-columns: repeat(3, 1fr); */
+  column-count: 3;
+  gap: 24px;
+  direction: ltr;
+  // padding: 24px 0;
+
+  @media (max-width: 1024px) {
+    column-count: 2;
+  }
+
+  @media (max-width: 768px) {
+    column-count: 1;
+  }
+}

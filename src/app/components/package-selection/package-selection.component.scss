@@ -1,0 +1,139 @@
+.packages-container {
+  display: flex;
+  gap: 20px;
+  // padding: 20px;
+  flex-direction: column;
+}
+
+.package-card {
+  border: 1px solid #e9eaec;
+  border-radius: 8px;
+  width: 482px;
+  background-color: #f8f8fc;
+  cursor: pointer;
+
+  &.selected {
+    border: 2px solid #15172e;
+  }
+}
+
+.package-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 12px;
+  border-bottom: 1px solid #e9eaec;
+}
+
+.radio-button {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 8px;
+
+  .selected & {
+    border-color: #101223;
+    background-color: #101223;
+  }
+}
+
+.radio-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: white;
+}
+
+.package-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #15172e;
+  flex-grow: 1;
+}
+
+.package-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.current-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #15172e;
+}
+
+.original-price {
+  font-size: 12px;
+  color: #555963;
+  text-decoration: line-through;
+}
+
+.package-details {
+  display: flex;
+  gap: 8px;
+  padding: 16px 12px 12px;
+}
+
+.details-column {
+  flex: 1;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #555963;
+
+  img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.no-packages-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #f8f8fc;
+  border: 1px solid #e9eaec;
+  border-radius: 8px;
+  width: 482px;
+  min-height: 200px;
+
+  .message-icon {
+    margin-bottom: 16px;
+    opacity: 0.6;
+  }
+
+  .message-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #15172e;
+    margin: 0 0 8px 0;
+  }
+
+  .message-description {
+    font-size: 14px;
+    color: #555963;
+    margin: 0;
+    line-height: 1.5;
+    max-width: 300px;
+  }
+}

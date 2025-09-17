@@ -1,0 +1,717 @@
+<div class="app-container">
+  <app-side-nav class="desktop-only"></app-side-nav>
+  <div class="main-content">
+    <app-header></app-header>
+    
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-left">
+        <div class="header-text">
+          <h1 class="h7">Employees</h1>
+          <p class="paragraph-medium">Track and manage your employee records.</p>
+        </div>
+      </div>
+             <div class="header-right">
+                   <button class="btn btn-primary btn-medium" (click)="onAddEmployee()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Add Employee
+          </button>
+       </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-container">
+      <div class="stat-card" *ngFor="let stat of getActiveStats()" [ngClass]="'stat-' + stat.color">
+        <div class="stat-content">
+          <div class="stat-info">
+            <p class="stat-title">{{ stat.title }}</p>
+            <h3 class="stat-value">{{ stat.value }}</h3>
+          </div>
+        </div>
+        <div class="stat-icon">
+          <img [src]="stat.icon" [alt]="stat.title">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-container">
+      <div class="tab-item" [ngClass]="{ 'active': activeTab === 'employees' }" (click)="setActiveTab('employees')">
+        <span>Employees</span>
+      </div>
+      <div class="tab-item" [ngClass]="{ 'active': activeTab === 'shifts' }" (click)="setActiveTab('shifts')">
+        <span>Shifts</span>
+      </div>
+      <div class="tab-item" [ngClass]="{ 'active': activeTab === 'shift-schedule' }" (click)="setActiveTab('shift-schedule')">
+        <span>Shift Schedule</span>
+      </div>
+      <div class="tab-item" [ngClass]="{ 'active': activeTab === 'rewards' }" (click)="setActiveTab('rewards')">
+        <span>Rewards</span>
+      </div>
+    </div>
+
+    <!-- Employees Tab Content -->
+    <div *ngIf="activeTab === 'employees'">
+      <!-- Search and Filter Section -->
+      <div class="search-filter-section">
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 14L11.1 11.1" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input 
+              type="text" 
+              class="search-input" 
+              placeholder="Search for employees by name, role,..."
+              [(ngModel)]="searchTerm"
+              (input)="onSearchChange()"
+            >
+          </div>
+        </div>
+                 <div class="filter-container">
+           <button class="filter-button" (click)="openFilterModal()">
+             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+               <path d="M2 4H14M4 8H12M6 12H10" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+             </svg>
+             Filter
+           </button>
+         </div>
+      </div>
+
+      <!-- Employees Table Section -->
+      <div class="table-section">
+        <div class="table-container">
+          <div class="table-scroll-wrapper" #employeeTableScrollWrapper>
+            <table class="employees-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Role</th>
+                  <th>Contact</th>
+                  <th class="location-column">
+                    <div class="header-content">
+                      <span class="p5">Location</span>
+                      <span class="filter-icon" [class.filter-active]="hasLocationFilterValues" (click)="toggleLocationFilter($event); $event.stopPropagation()">
+                        <img src="assets/images/table/tabler_filter.svg" alt="Filter">
+                      </span>
+                    </div>
+                  </th>
+                  <th class="status-column">
+                    <div class="header-content">
+                      <span class="p5">Status</span>
+                      <span class="filter-icon" [class.filter-active]="hasStatusFilterValues" (click)="toggleStatusFilter($event); $event.stopPropagation()">
+                        <img src="assets/images/table/tabler_filter.svg" alt="Filter">
+                      </span>
+                    </div>
+                  </th>
+                  <th>Orders</th>
+                  <th>Appointments</th>
+                  <th>Attendance</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let employee of filteredEmployees; trackBy: trackByEmployeeId" 
+                    class="employee-row" 
+                    (click)="onViewEmployeeProfile(employee)">
+                  <td>
+                    <div class="employee-info" style="display: flex; align-items: center; gap: 12px;">
+                      <div class="employee-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: #E6E8F4; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <span style="color: #326FD1; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">{{ getEmployeeInitials(employee.first_name, employee.last_name) }}</span>
+                      </div>
+                      <div class="employee-details" style="display: flex; flex-direction: column; gap: 2px;">
+                        <div class="employee-name" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; color: #111827; line-height: 1.4;">{{ getEmployeeFullName(employee) }}</div>
+                        <div class="employee-id" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: 12px; color: #6B7280; line-height: 1.4;">{{ getEmployeeId(employee) }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{ employee.designation }}</td>
+                  <td>
+                    <div class="contact-info">
+                      <div class="contact-email">{{ employee.email }}</div>
+                      <div class="contact-phone">{{ formatPhoneNumber(employee.phone_number) }}</div>
+                    </div>
+                  </td>
+                  <td>{{ employee.branch }}</td>
+                  <td>
+                    <div class="status-badge" [ngClass]="employee.emp_status ? 'status-active' : 'status-inactive'">
+                      <div class="status-dot" [ngClass]="employee.emp_status ? 'active' : 'inactive'"></div>
+                      {{ employee.emp_status ? 'Active' : 'Inactive' }}
+                    </div>
+                  </td>
+                  <td>{{ employee.total_orders || '0' }}</td>
+                  <td>{{ employee.total_appointments || '0' }}</td>
+                  <td>
+                    <a href="#" class="attendance-link">View</a>
+                  </td>
+                  <td>
+                    <div class="actions-cell" (click)="$event.stopPropagation()" style="display: flex; justify-content: center; align-items: center; position: relative; width: 127px; padding: 14px 24px;">
+                      <button class="actions-button" (click)="toggleActionsDropdown(employee.id)" style="background-color: transparent; border: 1px solid #E5E7EB; border-radius: 6px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; flex-shrink: 0; position: relative; overflow: hidden;" onmouseover="this.style.backgroundColor='#F9FAFB'; this.style.borderColor='#D1D5DB'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0px 2px 4px -1px rgba(0, 0, 0, 0.1)'; this.querySelector('svg').style.color='#374151';" onmouseout="this.style.backgroundColor='transparent'; this.style.borderColor='#E5E7EB'; this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.querySelector('svg').style.color='#6B7280';" onmousedown="this.style.transform='translateY(0)'; this.style.boxShadow='0px 1px 2px -1px rgba(0, 0, 0, 0.1)';" onmouseup="this.style.transform='translateY(-1px)'; this.style.boxShadow='0px 2px 4px -1px rgba(0, 0, 0, 0.1)';">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #6B7280; transition: color 0.2s ease;">
+                          <path d="M8 8.66667C8.36819 8.66667 8.66667 8.36819 8.66667 8C8.66667 7.63181 8.36819 7.33333 8 7.33333C7.63181 7.33333 7.33333 7.63181 7.33333 8C7.33333 8.36819 7.63181 8.66667 8 8.66667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M8 4C8.36819 4 8.66667 3.70152 8.66667 3.33333C8.66667 2.96514 8.36819 2.66667 8 2.66667C7.63181 2.66667 7.33333 2.96514 7.33333 3.33333C7.33333 3.70152 7.63181 4 8 4Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M8 13.3333C8.36819 13.3333 8.66667 13.0349 8.66667 12.6667C8.66667 12.2985 8.36819 12 8 12C7.63181 12 7.33333 12.2985 7.33333 12.6667C7.33333 13.0349 7.63181 13.3333 8 13.3333Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <div class="actions-dropdown" *ngIf="employee.id === activeActionsDropdown" style="position: absolute; top: 100%; right: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -1px rgba(0, 0, 0, 0.06); z-index: 1000; min-width: 160px; margin-top: 8px; overflow: hidden;">
+                        <div class="dropdown-item" (click)="onEditEmployee(employee)" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 500; color: #374151; cursor: pointer; transition: all 0.2s ease; border-bottom: 1px solid #F3F4F6;" onmouseover="this.style.backgroundColor='#F9FAFB'; this.style.color='#111827'; this.querySelector('svg').style.color='#374151';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#374151'; this.querySelector('svg').style.color='#6B7280';">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #6B7280; transition: color 0.2s ease;">
+                            <path d="M8 13.3333H14M11.3333 2.66667C11.6869 2.31305 12.1482 2.11905 12.6267 2.11905C13.1051 2.11905 13.5664 2.31305 13.92 2.66667C14.2736 3.02029 14.4676 3.4816 14.4676 3.96004C14.4676 4.43848 14.2736 4.89979 13.92 5.25341L6.66667 12.5067L2.66667 13.3333L3.49333 9.33333L11.3333 2.66667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          Edit
+                        </div>
+                        <div class="dropdown-item delete-item" (click)="onDeleteEmployee(employee)" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 500; color: #DC2626; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.backgroundColor='#FEF2F2'; this.style.color='#B91C1C'; this.querySelector('svg').style.color='#B91C1C';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#DC2626'; this.querySelector('svg').style.color='#DC2626';">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #DC2626; transition: color 0.2s ease;">
+                            <path d="M2 4H3.33333H14M5.33333 4V2.66667C5.33333 2.31305 5.47381 1.97391 5.72386 1.72386C5.97391 1.47381 6.31305 1.33333 6.66667 1.33333H9.33333C9.68695 1.33333 10.0261 1.47381 10.2761 1.72386C10.5262 1.97391 10.6667 2.31305 10.6667 2.66667V4M12.6667 4V13.3333C12.6667 13.6869 12.5262 14.0261 12.2761 14.2761C12.0261 14.5262 11.6869 14.6667 11.3333 14.6667H4.66667C4.31305 14.6667 3.97391 14.5262 3.72386 14.2761C3.47381 14.0261 3.33333 13.6869 3.33333 13.3333V4H12.6667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          Delete
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Pagination -->
+      <div class="pagination-wrapper">
+        <app-pagination-bar
+          [paginationData]="paginationData"
+          (pageChange)="onPageChange($event)"
+          (itemsPerPageChange)="onItemsPerPageChange($event)">
+        </app-pagination-bar>
+      </div>
+    </div>
+
+    <!-- Shifts Tab Content -->
+    <div *ngIf="activeTab === 'shifts'">
+      <!-- Search and Filter Section -->
+      <div class="search-filter-section">
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 14L11.1 11.1" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input 
+              type="text" 
+              class="search-input" 
+              placeholder="Search for shifts"
+              [(ngModel)]="searchTerm"
+              (input)="onShiftSearchChange()"
+            >
+          </div>
+        </div>
+                           <div class="filter-container">
+            <button class="add-shift-button" (click)="onAddShift()">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Add Shift
+            </button>
+          </div>
+      </div>
+
+      <!-- Shifts Table Section -->
+      <div class="table-section">
+        <div class="table-container">
+          <div class="table-scroll-wrapper" #shiftTableScrollWrapper>
+            <table class="shifts-table">
+              <thead>
+                <tr>
+                  <th>Shift Name</th>
+                  <th>Working Days / Timings</th>
+                  <th>Off Days</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let shift of filteredShifts; trackBy: trackByShiftId">
+                  <td>
+                    <div class="shift-name">{{ shift.shift_name }}</div>
+                  </td>
+                  <td>
+                    <div class="working-days-timings">
+                      {{ formatWorkingDaysTimings(shift.working_days) }}
+                    </div>
+                  </td>
+                  <td>
+                    <div class="off-days">
+                      {{ shift.off_days }}
+                    </div>
+                  </td>
+                  <td class="actions-cell">
+                    <button class="actions-button" (click)="toggleShiftActionsDropdown(shift.id)">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 8.66667C8.36819 8.66667 8.66667 8.36819 8.66667 8C8.66667 7.63181 8.36819 7.33333 8 7.33333C7.63181 7.33333 7.33333 7.63181 7.33333 8C7.33333 8.36819 7.63181 8.66667 8 8.66667Z" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 4C8.36819 4 8.66667 3.70152 8.66667 3.33333C8.66667 2.96514 8.36819 2.66667 8 2.66667C7.63181 2.66667 7.33333 2.96514 7.33333 3.33333C7.33333 3.70152 7.63181 4 8 4Z" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 13.3333C8.36819 13.3333 8.66667 13.0349 8.66667 12.6667C8.66667 12.2985 8.36819 12 8 12C7.63181 12 7.33333 12.2985 7.33333 12.6667C7.33333 13.0349 7.63181 13.3333 8 13.3333Z" stroke="#15172E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                    <div class="actions-dropdown" *ngIf="shift.id === activeShiftActionsDropdown">
+                      <div class="dropdown-item" (click)="onEditShift(shift)">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8 13.3333H14M11.3333 2.66667C11.6869 2.31305 12.1482 2.11905 12.6267 2.11905C13.1051 2.11905 13.5664 2.31305 13.92 2.66667C14.2736 3.02029 14.4676 3.4816 14.4676 3.96004C14.4676 4.43848 14.2736 4.89979 13.92 5.25341L6.66667 12.5067L2.66667 13.3333L3.49333 9.33333L11.3333 2.66667Z" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Edit
+                      </div>
+                      <div class="dropdown-item delete-item" (click)="onDeleteShift(shift)">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M2 4H3.33333H14M5.33333 4V2.66667C5.33333 2.31305 5.47381 1.97391 5.72386 1.72386C5.97391 1.47381 6.31305 1.33333 6.66667 1.33333H9.33333C9.68695 1.33333 10.0261 1.47381 10.2761 1.72386C10.5262 1.97391 10.6667 2.31305 10.6667 2.66667V4M12.6667 4V13.3333C12.6667 13.6869 12.5262 14.0261 12.2761 14.2761C12.0261 14.5262 11.6869 14.6667 11.3333 14.6667H4.66667C4.31305 14.6667 3.97391 14.5262 3.72386 14.2761C3.47381 14.0261 3.33333 13.6869 3.33333 13.3333V4H12.6667Z" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Delete
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shift Schedule Tab Content -->
+    <div *ngIf="activeTab === 'shift-schedule'">
+      <!-- Search and Filter Section -->
+      <div class="search-filter-section">
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.41667 11.0833C9.24405 11.0833 11.5833 8.74405 11.5833 5.91667C11.5833 3.08928 9.24405 0.75 6.41667 0.75C3.58928 0.75 1.25 3.08928 1.25 5.91667C1.25 8.74405 3.58928 11.0833 6.41667 11.0833Z" stroke="currentColor" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.25 12.25L9.7125 9.7125" stroke="currentColor" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input 
+              type="text" 
+              class="search-input" 
+              placeholder="Search for employees by name"
+              [(ngModel)]="shiftScheduleSearchTerm"
+              (input)="onShiftScheduleSearchChange()"
+            >
+          </div>
+        </div>
+        <div class="filter-container">
+          <div class="period-section">
+            <span class="period-label">Period</span>
+            <div class="period-dropdown">
+              <button class="period-button" (click)="togglePeriodDropdown()">
+                <span>{{ selectedPeriod || 'Next Week, Apr 7 - Apr 13' }}</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="period-dropdown-menu" *ngIf="showPeriodDropdown">
+                <div class="period-option" (click)="selectPeriod('Current Week, Apr 7 - Apr 13')">
+                  <input type="radio" name="period" [checked]="tempSelectedPeriod === 'Current Week, Apr 7 - Apr 13'">
+                  <span>Current Week, Apr 7 - Apr 13</span>
+                </div>
+                <div class="period-option" (click)="selectPeriod('Next Week, Apr 14 - Apr 20')">
+                  <input type="radio" name="period" [checked]="tempSelectedPeriod === 'Next Week, Apr 14 - Apr 20'">
+                  <span>Next Week, Apr 14 - Apr 20</span>
+                </div>
+                <div class="period-option" (click)="selectPeriod('Previous Week, Apr 6 - Apr 12')">
+                  <input type="radio" name="period" [checked]="tempSelectedPeriod === 'Previous Week, Apr 6 - Apr 12'">
+                  <span>Previous Week, Apr 6 - Apr 12</span>
+                </div>
+                <div class="period-option" (click)="selectPeriod('Custom week')">
+                  <input type="radio" name="period" [checked]="tempSelectedPeriod === 'Custom week'">
+                  <span>Custom week</span>
+                </div>
+                <div class="period-dropdown-actions">
+                  <span class="clear-link" (click)="clearPeriodSelection()">Clear</span>
+                  <button class="btn btn-secondary btn-small" (click)="cancelPeriodSelection()">Cancel</button>
+                  <button class="btn btn-primary btn-small" 
+                          (click)="applyPeriodSelection()" 
+                          [disabled]="!isApplyButtonEnabled()">Apply</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="break-settings-button" (click)="onBreakSettings()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 6V10L12.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Break Settings
+          </button>
+          <button class="create-schedule-button" (click)="onCreateSchedule()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Create Schedule
+          </button>
+        </div>
+      </div>
+
+      <!-- Shift Schedule Table Section -->
+      <div class="table-section">
+        <div class="table-container">
+          <div class="table-scroll-wrapper">
+            <table class="shift-schedule-table">
+              <thead>
+                <tr>
+                  <th>Employee Name</th>
+                  <th>Shifts</th>
+                  <th>Working Days / Timings</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let schedule of filteredShiftSchedules; trackBy: trackByScheduleId">
+                  <td>
+                    <div class="employee-info" style="display: flex; align-items: center; gap: 12px;">
+                      <div class="employee-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: #E6E8F4; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <span style="color: #326FD1; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">{{ getEmployeeInitialsFromName(schedule.employee_name) }}</span>
+                      </div>
+                      <div class="employee-details" style="display: flex; flex-direction: column; gap: 2px;">
+                        <div class="employee-name" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; color: #111827; line-height: 1.4;">{{ schedule.employee_name }}</div>
+                        <div class="employee-id" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: 12px; color: #6B7280; line-height: 1.4;">{{ schedule.employee_id }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="shift-name">{{ schedule.shift_name }}</div>
+                  </td>
+                  <td>
+                    <div class="working-days-timings">{{ schedule.working_days }}</div>
+                  </td>
+                  <td>
+                    <div class="actions-cell" (click)="$event.stopPropagation()">
+                      <button class="actions-button" (click)="toggleShiftScheduleActionsDropdown(schedule.schedule_id)">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8 8.66667C8.36819 8.66667 8.66667 8.36819 8.66667 8C8.66667 7.63181 8.36819 7.33333 8 7.33333C7.63181 7.33333 7.33333 7.63181 7.33333 8C7.33333 8.36819 7.63181 8.66667 8 8.66667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M8 4C8.36819 4 8.66667 3.70152 8.66667 3.33333C8.66667 2.96514 8.36819 2.66667 8 2.66667C7.63181 2.66667 7.33333 2.96514 7.33333 3.33333C7.33333 3.70152 7.63181 4 8 4Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M8 13.3333C8.36819 13.3333 8.66667 13.0349 8.66667 12.6667C8.66667 12.2985 8.36819 12 8 12C7.63181 12 7.33333 12.2985 7.33333 12.6667C7.33333 13.0349 7.63181 13.3333 8 13.3333Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <div class="actions-dropdown" *ngIf="schedule.schedule_id === activeShiftScheduleActionsDropdown">
+                        <div class="dropdown-item" (click)="onEditShiftSchedule(schedule)">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 13.3333H14M11.3333 2.66667C11.6869 2.31305 12.1482 2.11905 12.6267 2.11905C13.1051 2.11905 13.5664 2.31305 13.92 2.66667C14.2736 3.02029 14.4676 3.4816 14.4676 3.96004C14.4676 4.43848 14.2736 4.89979 13.92 5.25341L6.66667 12.5067L2.66667 13.3333L3.49333 9.33333L11.3333 2.66667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          Edit
+                        </div>
+                        <div class="dropdown-item delete-item" (click)="onDeleteShiftSchedule(schedule)">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 4H3.33333H14M5.33333 4V2.66667C5.33333 2.31305 5.47381 1.97391 5.72386 1.72386C5.97391 1.47381 6.31305 1.33333 6.66667 1.33333H9.33333C9.68695 1.33333 10.0261 1.47381 10.2761 1.72386C10.5262 1.97391 10.6667 2.31305 10.6667 2.66667V4M12.6667 4V13.3333C12.6667 13.6869 12.5262 14.0261 12.2761 14.2761C12.0261 14.5262 11.6869 14.6667 11.3333 14.6667H4.66667C4.31305 14.6667 3.97391 14.5262 3.72386 14.2761C3.47381 14.0261 3.33333 13.6869 3.33333 13.3333V4H12.6667Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          Delete
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-wrapper">
+        <app-pagination-bar [paginationData]="paginationData"></app-pagination-bar>
+      </div>
+    </div>
+
+    <!-- Rewards Tab Content -->
+    <div *ngIf="activeTab === 'rewards'" class="rewards-tab">
+      <!-- Reward Earning Criteria Section -->
+      <div class="reward-criteria-section" style="margin-bottom: 24px;">
+        <div class="reward-criteria-card" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 14px; background: #FFFFFF; border: 1px solid #E9EAEC; border-radius: 6px;">
+          <div class="criteria-image" style="display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; flex-shrink: 0;">
+            <img src="assets/images/rewards.png" alt="Rewards" width="80" height="80" style="width: 80px; height: 80px; object-fit: cover;">
+          </div>
+          <div class="criteria-content" style="flex: 1;">
+            <h3 class="criteria-title" style="margin: 0 0 6px 0; color: #15172E; font-family: Inter, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.5;">Reward Earning Criteria</h3>
+            <div class="criteria-list" style="display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="criteria-text" style="color: #555963; font-family: Inter, sans-serif; font-weight: 400; font-size: 14px; line-height: 1.5;">$10 per membership sold</span>
+              <div class="criteria-separator" style="width: 0; height: 16px; border-left: 1px solid #E9EAEC; flex-shrink: 0;"></div>
+              <span class="criteria-text" style="color: #555963; font-family: Inter, sans-serif; font-weight: 400; font-size: 14px; line-height: 1.5;">$15 for every 30 washes sold</span>
+            </div>
+          </div>
+          <button class="reward-settings-button" (click)="onRewardSettings()" style="display: flex; justify-content: center; align-items: center; gap: 8px; padding: 14px 20px; height: 40px; background: transparent; border: 1px solid #A0A6D4; border-radius: 6px; color: #15172E; font-family: Plus Jakarta Sans, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 17.5C14.1421 17.5 17.5 14.1421 17.5 10C17.5 5.85786 14.1421 2.5 10 2.5C5.85786 2.5 2.5 5.85786 2.5 10C2.5 14.1421 5.85786 17.5 10 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 6.25V10L12.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Reward Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Search and Filter Section -->
+      <div class="search-filter-section">
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.41667 11.0833C9.24405 11.0833 11.5833 8.74405 11.5833 5.91667C11.5833 3.08928 9.24405 0.75 6.41667 0.75C3.58928 0.75 1.25 3.08928 1.25 5.91667C1.25 8.74405 3.58928 11.0833 6.41667 11.0833Z" stroke="currentColor" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.25 12.25L9.7125 9.7125" stroke="currentColor" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input 
+              type="text" 
+              class="search-input" 
+              placeholder="Search employees by name or employee ID"
+              [(ngModel)]="rewardsSearchTerm"
+              (input)="onRewardsSearchChange()"
+            >
+          </div>
+        </div>
+        <div class="filter-container">
+          <div class="period-section">
+            <span class="period-label">Period </span>
+            <div class="period-dropdown">
+              <button class="period-button" (click)="toggleRewardPeriodDropdown()">
+                <span>{{ selectedRewardPeriod }}</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="period-dropdown-menu rewards-period-dropdown" *ngIf="showRewardPeriodDropdown">
+                <div class="period-options">
+                  <div class="period-option" (click)="selectRewardPeriod('All Time')" [class.selected]="selectedRewardPeriod === 'All Time'">
+                    <input type="radio" name="rewardPeriod" [checked]="selectedRewardPeriod === 'All Time'">
+                    <span>All Time</span>
+                  </div>
+                  <div class="period-option" (click)="selectRewardPeriod('Today')" [class.selected]="selectedRewardPeriod === 'Today'">
+                    <input type="radio" name="rewardPeriod" [checked]="selectedRewardPeriod === 'Today'">
+                    <span>Today</span>
+                  </div>
+                  <div class="period-option" (click)="selectRewardPeriod('This Week')" [class.selected]="selectedRewardPeriod === 'This Week'">
+                    <input type="radio" name="rewardPeriod" [checked]="selectedRewardPeriod === 'This Week'">
+                    <span>This Week</span>
+                  </div>
+                  <div class="period-option" (click)="selectRewardPeriod('This Month')" [class.selected]="selectedRewardPeriod === 'This Month'">
+                    <input type="radio" name="rewardPeriod" [checked]="selectedRewardPeriod === 'This Month'">
+                    <span>This Month</span>
+                  </div>
+                  <div class="period-option" (click)="selectRewardPeriod('This Quarter')" [class.selected]="selectedRewardPeriod === 'This Quarter'">
+                    <input type="radio" name="rewardPeriod" [checked]="selectedRewardPeriod === 'This Quarter'">
+                    <span>This Quarter</span>
+                  </div>
+                  <div class="period-option" (click)="selectRewardPeriod('This Year')" [class.selected]="selectedRewardPeriod === 'This Year'">
+                    <input type="radio" name="rewardPeriod" [checked]="selectedRewardPeriod === 'This Year'">
+                    <span>This Year</span>
+                  </div>
+                  <div class="period-option" (click)="selectRewardPeriod('Custom')" [class.selected]="selectedRewardPeriod === 'Custom'">
+                    <input type="radio" name="rewardPeriod" [checked]="selectedRewardPeriod === 'Custom'">
+                    <span>Custom</span>
+                  </div>
+                </div>
+                <div class="period-actions" style="display: flex !important; justify-content: space-between !important; align-items: center !important; padding: 15px !important; border-top: 1px solid #E9EAEC !important;">
+                  <span class="clear-button" (click)="clearRewardPeriodSelection()" style="color: #15172E !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-weight: 600 !important; font-size: 12px !important; background: none !important; border: none !important; cursor: pointer !important; text-decoration: underline !important; padding: 0 !important;">Clear</span>
+                  <div class="action-buttons" style="display: flex !important; align-items: center !important; gap: 8px !important;">
+                    <button class="btn-cancel" (click)="cancelRewardPeriodSelection()" style="background: #F1F2F9 !important; color: #15172E !important; border: 1px solid #E5E7EB !important; border-radius: 4px !important; padding: 8px 16px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-weight: 600 !important; font-size: 12px !important; cursor: pointer !important; min-width: 60px !important;">Cancel</button>
+                    <button class="btn-apply" (click)="applyRewardPeriodSelection()" style="background: #101223 !important; color: #FFFFFF !important; border: 1px solid #101223 !important; border-radius: 4px !important; padding: 8px 16px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-weight: 600 !important; font-size: 12px !important; cursor: pointer !important; min-width: 60px !important;">Apply</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rewards Table Section -->
+      <div class="table-section">
+        <div class="table-container">
+          <div class="table-scroll-wrapper">
+            <table class="rewards-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Total Rewards Earned</th>
+                  <th>Membership Rewards</th>
+                  <th>Single Wash Rewards</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let reward of filteredRewards; trackBy: trackByRewardId" class="reward-row">
+                  <td>
+                    <div class="employee-info" style="display: flex; align-items: center; gap: 12px;">
+                      <div class="employee-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: #E5E7EB; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img *ngIf="reward.profile_image" 
+                             [src]="reward.profile_image" 
+                             [alt]="reward.employee_name"
+                             style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                        <span *ngIf="!reward.profile_image" style="color: #326FD1; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">
+                          {{ getEmployeeInitialsForReward(reward.employee_name) }}
+                        </span>
+                      </div>
+                      <div class="employee-details" style="display: flex; flex-direction: column; gap: 2px;">
+                        <div class="employee-name" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; color: #111827; line-height: 1.4;">{{ reward.employee_name }}</div>
+                        <div class="employee-id">{{ reward.employee_code }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="reward-amount total-reward">
+                      {{ formatCurrency(reward.total_rewards_earned) }}
+                    </div>
+                  </td>
+                  <td>
+                    <div class="reward-amount membership-reward">
+                      {{ formatCurrency(reward.membership_rewards) }}
+                    </div>
+                  </td>
+                  <td>
+                    <div class="reward-amount single-wash-reward">
+                      {{ formatCurrency(reward.single_wash_rewards) }}
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Pagination -->
+      <div class="pagination-wrapper">
+        <app-pagination-bar
+          [paginationData]="paginationData"
+          (pageChange)="onPageChange($event)"
+          (itemsPerPageChange)="onItemsPerPageChange($event)">
+        </app-pagination-bar>
+      </div>
+    </div>
+
+
+
+
+    <!-- Toast Messages -->
+    <p-toast></p-toast>
+
+    <!-- Add Employee Modal -->
+    <app-add-employee-modal
+      [isVisible]="showAddEmployeeModal"
+      (closeModal)="onCloseAddEmployeeModal()"
+      (saveEmployee)="onSaveEmployee($event)"
+    ></app-add-employee-modal>
+
+    <!-- Employee Profile Modal -->
+    <app-employee-profile-modal
+      [isVisible]="showEmployeeProfileModal"
+      [employee]="selectedEmployee"
+      (closeModal)="onCloseEmployeeProfileModal()"
+    ></app-employee-profile-modal>
+
+    <!-- Employee Filter Modal -->
+    <app-employee-filter-modal
+      [isVisible]="showFilterModal"
+      (closeModal)="closeFilterModal()"
+      (applyFilters)="onApplyFilters($event)"
+    ></app-employee-filter-modal>
+
+    <!-- Add Shift Modal -->
+    <app-add-shift-modal
+      [isVisible]="showAddShiftModal"
+      (closeModal)="onCloseAddShiftModal()"
+      (saveShift)="onSaveShift($event)"
+    ></app-add-shift-modal>
+
+    <!-- Success Modal -->
+                <app-success-modal
+              [isVisible]="showSuccessModal"
+              [data]="successModalData"
+              (close)="onSuccessModalClose()">
+            </app-success-modal>
+
+            <!-- Confirmation Modal -->
+            <app-confirmation-modal
+              [isVisible]="showConfirmationModal"
+              [data]="confirmationModalData"
+              (cancel)="onConfirmationCancel()"
+              (confirm)="onConfirmationConfirm()">
+            </app-confirmation-modal>
+
+    <!-- Schedule Shift Modal -->
+    <app-schedule-shift-modal
+      [isOpen]="showScheduleShiftModal"
+      (closeModal)="onCloseScheduleShiftModal()"
+      (saveSchedule)="onSaveScheduleShift($event)">
+    </app-schedule-shift-modal>
+
+    <!-- Reward Settings Modal -->
+    <app-reward-settings-modal
+      [isOpen]="showRewardSettingsModal"
+      (closeModal)="onCloseRewardSettingsModal()"
+      (saveSettings)="onSaveRewardSettings($event)">
+    </app-reward-settings-modal>
+
+    <!-- Break Settings Modal -->
+    <app-break-settings-modal
+      [isOpen]="showBreakSettingsModal"
+      (closeModal)="onCloseBreakSettingsModal()"
+      (saveSettings)="onSaveBreakSettings($event)">
+    </app-break-settings-modal>
+
+    <!-- Location Filter Panel -->
+    <p-overlayPanel #locationFilterPanel [style]="{width: '240px', background: '#FFFFFF', borderRadius: '8px', boxShadow: '0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -1px rgba(0, 0, 0, 0.06)', overflow: 'hidden'}" styleClass="location-filter-panel" (onHide)="isLocationFilterOpen = false">
+      <ng-template pTemplate>
+        <div class="filter-options" style="padding: 16px 16px 0px 16px;">
+          <div *ngFor="let option of locationOptions" class="checkbox-item" style="display: flex; align-items: center; gap: 12px; padding: 8px 0; margin-bottom: 8px;">
+            <input 
+              type="checkbox" 
+              [id]="'location-' + option.value"
+                [value]="option.value" 
+              [checked]="selectedLocationFilters.includes(option.value)"
+              (change)="onLocationFilterChange(option.value, $event)"
+              style="width: 16px; height: 16px; accent-color: #101223;">
+            <label [for]="'location-' + option.value" class="checkbox-label" style="color: #374151; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: 14px; cursor: pointer; margin: 0;">{{option.label}}</label>
+            </div>
+          </div>
+          
+        <div class="filter-actions" style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border-top: 1px solid #E5E7EB;">
+            <button type="button" 
+              class="clear-button" 
+              [disabled]="!hasLocationFilterValues"
+            (click)="clearLocationFilter()"
+            style="color: #15172E; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 12px; background: none; border: none; cursor: pointer; text-decoration: underline; padding: 0;">
+              Clear
+            </button>
+          <div class="action-buttons" style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="cancel-button" (click)="locationFilterPanel.hide()" style="background: #F1F2F9; color: #15172E; border: 1px solid #E5E7EB; border-radius: 4px; padding: 8px 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 12px; cursor: pointer; min-width: 60px;">Cancel</button>
+            <button type="button" class="apply-button" (click)="applyLocationFilter()" style="background: #101223; color: #FFFFFF; border: 1px solid #101223; border-radius: 4px; padding: 8px 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 12px; cursor: pointer; min-width: 60px;">Apply</button>
+          </div>
+        </div>
+      </ng-template>
+    </p-overlayPanel>
+
+    <!-- Status Filter Panel -->
+    <p-overlayPanel #statusFilterPanel [style]="{width: '240px', background: '#FFFFFF', borderRadius: '8px', boxShadow: '0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -1px rgba(0, 0, 0, 0.06)', overflow: 'hidden'}" styleClass="status-filter-panel" (onHide)="isStatusFilterOpen = false">
+      <ng-template pTemplate>
+        <div class="filter-options" style="padding: 16px 16px 0px 16px;">
+          <div *ngFor="let option of statusOptions" class="p-field-checkbox" style="display: flex; align-items: center; gap: 12px; padding: 8px 0; margin-bottom: 8px;">
+              <p-checkbox 
+                [value]="option.value" 
+                [(ngModel)]="selectedStatusFilters" 
+                [inputId]="'status-' + option.value"
+                [binary]="false">
+              </p-checkbox>
+            <label [for]="'status-' + option.value" class="p5" style="color: #374151; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: 14px; cursor: pointer; margin: 0;">{{option.label}}</label>
+            </div>
+          </div>
+          
+        <div class="filter-actions" style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border-top: 1px solid #E5E7EB;">
+          <button type="button" 
+              class="btn btn-tertiary" 
+              [disabled]="!hasStatusFilterValues"
+            (click)="clearStatusFilter()"
+            style="color: #15172E; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 12px; background: none; border: none; cursor: pointer; text-decoration: underline; padding: 0;">
+              Clear
+            </button>
+          <div class="right-buttons" style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn btn-secondary btn-small" (click)="statusFilterPanel.hide()" style="background: #F1F2F9; color: #15172E; border: 1px solid #E5E7EB; border-radius: 4px; padding: 8px 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 12px; cursor: pointer; min-width: 60px;">Cancel</button>
+            <button type="button" class="btn btn-primary btn-small" (click)="applyStatusFilter()" style="background: #101223; color: #FFFFFF; border: 1px solid #101223; border-radius: 4px; padding: 8px 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 12px; cursor: pointer; min-width: 60px;">Apply</button>
+          </div>
+        </div>
+      </ng-template>
+    </p-overlayPanel>
+  </div>
+</div>
+

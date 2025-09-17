@@ -1,0 +1,1251 @@
+// Modal Overlay
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Modal Container
+.modal-container {
+  width: 570px;
+  height: 650px;
+  background: #FFFFFF;
+  border: 1px solid #D3D5D9;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.modal-overlay.closing {
+  animation: fadeOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modal-container.closing {
+  animation: slideOutDown 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+// Enhanced closing animations with opposite effects
+@keyframes slideOutUp {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.95);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(30px) scale(0.95);
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+// Different closing animation styles
+.modal-overlay.closing-fade {
+  animation: fadeOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modal-container.closing-slide-down {
+  animation: slideOutDown 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modal-container.closing-slide-up {
+  animation: slideOutUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modal-container.closing-slide-left {
+  animation: slideOutLeft 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modal-container.closing-slide-right {
+  animation: slideOutRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modal-container.closing-scale {
+  animation: scaleOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+// Header
+.modal-header {
+  padding: 24px 24px 0 24px;
+  border-bottom: 1px solid #E9EAEC;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.26em;
+  color: #15172E;
+  margin: 0;
+}
+
+.modal-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #555963;
+  margin: 0;
+}
+
+.close-button {
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    background-color: #F9FAFB;
+    transform: scale(1.1);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// Header Divider - Remove this as it creates duplicate divider
+// .header-divider {
+//   height: 1px;
+//   background: #E9EAEC;
+//   margin: 0 24px;
+// }
+
+// Content
+.modal-content {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  overflow-y: auto;
+  position: relative;
+  
+  // Scrollbar styling
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #F9FAFB;
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #CDCDCD;
+    border-radius: 40px;
+  }
+}
+
+// Form Section
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  z-index: 10;
+  
+  // Ensure radio group dropdowns are not clipped
+  &.has-dropdown {
+    overflow: visible;
+  }
+}
+
+// Remove margin bottom adjustment since calendar is now fixed size
+// .form-section.radio-open {
+//   margin-bottom: 280px;
+// }
+
+.form-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #555963;
+}
+
+// Radio Group Container
+.radio-group-container {
+  position: relative;
+  width: 100%;
+  z-index: 10;
+}
+
+.radio-trigger {
+  width: 100%;
+  height: 42px;
+  padding: 10.5px;
+  background: #FFFFFF;
+  border: 1px solid #101223;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4em;
+  color: #555963;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    border-color: #D1D5DB;
+    box-shadow: 0 2px 8px rgba(16, 18, 46, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.trigger-text {
+  color: #555963;
+}
+
+.trigger-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.radio-group-card {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #E9EAEC;
+  border-radius: 5px;
+  box-shadow: 0px 2px 6px 0px rgba(16, 24, 40, 0.06);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: cardSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  // Remove max-height and overflow to prevent scrolling
+  // max-height: 300px;
+  // overflow-y: auto;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Enhanced card interactions
+.radio-group-card:hover {
+  box-shadow: 0px 4px 12px 0px rgba(16, 24, 40, 0.12);
+  transform: translateY(-2px);
+}
+
+.radio-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 15px 0 15px;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 4px;
+  border-radius: 6px;
+  
+  &:hover {
+    background-color: rgba(16, 18, 46, 0.04);
+    transform: translateX(4px);
+  }
+}
+
+.radio-input {
+  display: none;
+}
+
+.radio-custom {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #D1D5DB;
+  border-radius: 11px;
+  background: #FFFFFF;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radio-input:checked + .radio-custom {
+  background: #101223;
+  border-color: #101223;
+}
+
+.radio-input:checked + .radio-custom::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #FFFFFF;
+  border-radius: 6px;
+  animation: radioPulse 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes radioPulse {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.radio-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4em;
+  color: #717683;
+}
+
+.custom-option {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.custom-date-inputs {
+  display: flex;
+  gap: 10px;
+  margin-left: 0;
+  margin-top: 10px;
+  
+  app-custom-date-picker {
+    width: 140px;
+  }
+}
+
+.radio-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 15px 15px 15px 0;
+  border-top: 1px solid #E9EAEC;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-tertiary {
+  background: none;
+  border: none;
+  color: #15172E;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background-color: #F9FAFB;
+  }
+}
+
+// Services Section
+.services-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 1;
+  position: relative;
+  margin-top: 20px;
+  
+  // Ensure services section stays below dropdowns
+  .checkbox-group {
+    z-index: 1;
+    position: relative;
+  }
+}
+
+.checkbox-group {
+  display: flex;
+  gap: 16px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 4px;
+  border-radius: 6px;
+  
+  &:hover {
+    background-color: rgba(16, 18, 46, 0.04);
+    transform: translateX(4px);
+  }
+}
+
+.checkbox-input {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #D1D5DB;
+  border-radius: 6px;
+  background: #FFFFFF;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.checkbox-input:checked + .checkbox-custom {
+  background: #101223;
+  border-color: #101223;
+  position: relative;
+}
+
+.checkbox-input:checked + .checkbox-custom::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 3px;
+  width: 8px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  animation: checkmarkDraw 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes checkmarkDraw {
+  0% {
+    opacity: 0;
+    transform: rotate(45deg) scale(0);
+  }
+  50% {
+    opacity: 0.5;
+    transform: rotate(45deg) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+.checkbox-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #555963;
+}
+
+// Invoice Summary
+.invoice-summary {
+  border: 1px solid #E9EAEC;
+  border-radius: 12px;
+  padding: 20px;
+  background: #FFFFFF;
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 248px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F3F5F9;
+  margin-bottom: 0;
+}
+
+.summary-labels,
+.summary-values {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 117px;
+}
+
+.summary-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #555963;
+}
+
+.summary-value {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #555963;
+  text-align: right;
+}
+
+.grand-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 248px;
+  padding-top: 0;
+}
+
+.grand-total-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #555963;
+  width: 117px;
+}
+
+.grand-total-value {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #555963;
+  text-align: right;
+  width: 117px;
+}
+
+// Footer
+.modal-footer {
+  padding: 24px 24px 24px 0;
+  border-top: 1px solid #E9EAEC;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.footer-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+// Buttons
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  &:hover::before {
+    left: 100%;
+  }
+  
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+// Large buttons (footer)
+.btn-large {
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  min-width: 120px;
+}
+
+// Small buttons (radio actions)
+.btn-small {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.btn-secondary {
+  background: #F1F2F9;
+  color: #15172E;
+}
+
+.btn-secondary:hover {
+  background: #E5E7EB;
+}
+
+.btn-primary {
+  background: #101223;
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: #0A0B1A;
+}
+
+.btn-primary:disabled {
+  background: #D3D5D9;
+  color: #FFFFFF;
+  cursor: not-allowed;
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .modal-container {
+    width: 90vw;
+    height: 90vh;
+    margin: 20px;
+  }
+
+  .header-content {
+    gap: 20px;
+  }
+
+  .summary-row,
+  .grand-total-row {
+    gap: 20px;
+  }
+
+  .checkbox-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* PrimeNG Calendar Styling - Remove Green Colors */
+:host ::ng-deep .p-calendar {
+  width: 100%;
+  display: flex;
+  
+  .p-inputtext {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #D1D5DB !important;
+    border-color: #D1D5DB !important;
+    border-radius: 8px 0 0 8px;
+    padding: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #374151;
+    background: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    border-right: none;
+
+    &::placeholder {
+      color: #9CA3AF;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+    }
+
+    &:hover {
+      border-color: #9CA3AF !important;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    &:disabled {
+      background: #F9FAFB;
+      color: #6B7280;
+      cursor: not-allowed;
+    }
+  }
+
+  .p-calendar-trigger {
+    height: 40px;
+    width: 40px;
+    color: #6B7280;
+    border: 1px solid #D1D5DB !important;
+    border-color: #D1D5DB !important;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    
+    &:hover {
+      background: #F3F4F6;
+      border-color: #9CA3AF !important;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .p-calendar-trigger-icon {
+      width: 16px;
+      height: 16px;
+      color: #6B7280;
+      font-size: 16px;
+    }
+
+    .pi {
+      font-size: 16px !important;
+      color: #6B7280 !important;
+      display: block !important;
+    }
+
+    // Fallback for calendar icon
+    &::after {
+      content: "\e90a";
+      font-family: "primeicons" !important;
+      font-size: 16px;
+      color: #6B7280;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &:focus-within {
+    .p-inputtext {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    .p-calendar-trigger {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+  }
+
+  &:hover {
+    .p-inputtext {
+      border-color: #9CA3AF !important;
+    }
+    
+    .p-calendar-trigger {
+      border-color: #9CA3AF !important;
+    }
+  }
+}
+
+/* Calendar dropdown styling */
+:host ::ng-deep .p-datepicker-dropdown {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  border-color: #E5E7EB !important;
+  z-index: 1001 !important;
+}
+
+:host ::ng-deep .p-datepicker {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  border-color: #E5E7EB !important;
+  border-radius: 8px !important;
+  right: 0 !important;
+  left: auto !important;
+  z-index: 1001 !important;
+}
+
+:host ::ng-deep .p-datepicker-panel {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  border-color: #E5E7EB !important;
+  border-radius: 8px !important;
+  right: 0 !important;
+  left: auto !important;
+  z-index: 1001 !important;
+}
+
+/* Calendar content styling */
+:host ::ng-deep .p-datepicker .p-datepicker-header {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  color: #374151 !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-calendar {
+  background: #FFFFFF !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-calendar th {
+  background: #F9FAFB !important;
+  color: #6B7280 !important;
+  font-weight: 500 !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td {
+  background: #FFFFFF !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td > span {
+  color: #374151 !important;
+  background: #FFFFFF !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td > span:hover {
+  background: #F3F4F6 !important;
+  color: #374151 !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td.p-datepicker-today > span {
+  background: #3B82F6 !important;
+  color: #FFFFFF !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td.p-datepicker-selected > span {
+  background: #6B7280 !important;
+  color: #FFFFFF !important;
+}
+
+/* Remove any green colors from calendar */
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td.p-datepicker-other-month > span {
+  background: #FFFFFF !important;
+  color: #9CA3AF !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td.p-datepicker-other-month {
+  background: #FFFFFF !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td.p-datepicker-other-month:hover > span {
+  background: #F3F4F6 !important;
+  color: #9CA3AF !important;
+}
+
+/* Override any potential green colors */
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td[style*="green"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td[style*="Green"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar span[style*="green"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar span[style*="Green"] {
+  background: #FFFFFF !important;
+  color: #374151 !important;
+}
+
+/* Override any green background colors */
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td[style*="background-color: green"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td[style*="background-color: #00ff00"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td[style*="background-color: #008000"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td[style*="background-color: #079271"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar td[style*="background-color: #05614C"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar span[style*="background-color: green"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar span[style*="background-color: #00ff00"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar span[style*="background-color: #008000"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar span[style*="background-color: #079271"],
+:host ::ng-deep .p-datepicker .p-datepicker-calendar span[style*="background-color: #05614C"] {
+  background: #FFFFFF !important;
+  color: #374151 !important;
+}
+
+/* Override any green border colors */
+:host ::ng-deep .p-datepicker[style*="border-color: green"],
+:host ::ng-deep .p-datepicker[style*="border-color: #079271"],
+:host ::ng-deep .p-datepicker[style*="border-color: #05614C"],
+:host ::ng-deep .p-datepicker-panel[style*="border-color: green"],
+:host ::ng-deep .p-datepicker-panel[style*="border-color: #079271"],
+:host ::ng-deep .p-datepicker-panel[style*="border-color: #05614C"] {
+  border-color: #E5E7EB !important;
+}
+
+/* Target any element with green border in calendar */
+:host ::ng-deep .p-datepicker *[style*="border-color: green"],
+:host ::ng-deep .p-datepicker *[style*="border-color: #079271"],
+:host ::ng-deep .p-datepicker *[style*="border-color: #05614C"] {
+  border-color: #E5E7EB !important;
+}
+
+/* Remove green border from the input field specifically */
+:host ::ng-deep .p-calendar .p-inputtext[style*="border-color: green"],
+:host ::ng-deep .p-calendar .p-inputtext[style*="border-color: #079271"],
+:host ::ng-deep .p-calendar .p-inputtext[style*="border-color: #05614C"] {
+  border-color: #D1D5DB !important;
+}
+
+/* Target the specific input class */
+:host ::ng-deep .p-datepicker-input {
+  border: 1px solid #D1D5DB !important;
+  border-color: #D1D5DB !important;
+}
+
+:host ::ng-deep .p-datepicker-input:focus {
+  border-color: #000000 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+:host ::ng-deep .p-datepicker-input:hover {
+  border-color: #9CA3AF !important;
+}
+
+/* Fix green arrows in calendar header */
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-prev,
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-next {
+  color: #6B7280 !important;
+  background: #F9FAFB !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 6px !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-prev:hover,
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-next:hover {
+  color: #374151 !important;
+  background: #F3F4F6 !important;
+  border-color: #D1D5DB !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-prev:focus,
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-next:focus {
+  color: #374151 !important;
+  background: #F3F4F6 !important;
+  border-color: #000000 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Override any green colors in arrows */
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-prev[style*="color: green"],
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-prev[style*="color: #079271"],
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-prev[style*="color: #05614C"],
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-next[style*="color: green"],
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-next[style*="color: #079271"],
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-next[style*="color: #05614C"] {
+  color: #6B7280 !important;
+}
+
+/* Fix calendar positioning for start and end date */
+.custom-date-inputs {
+  display: flex;
+  gap: 10px;
+  margin-left: 0;
+  margin-top: 10px;
+  position: relative;
+}
+
+/* Specific positioning for each calendar with higher specificity */
+:host ::ng-deep .custom-date-inputs p-calendar:first-child .p-datepicker {
+  left: 0 !important;
+  right: auto !important;
+  transform: translateX(0) !important;
+}
+
+:host ::ng-deep .custom-date-inputs p-calendar:last-child .p-datepicker {
+  right: 0 !important;
+  left: auto !important;
+  transform: translateX(0) !important;
+}
+
+/* Override PrimeNG's default positioning */
+:host ::ng-deep .custom-date-inputs p-calendar:first-child .p-datepicker-dropdown {
+  left: 0 !important;
+  right: auto !important;
+  transform: translateX(0) !important;
+}
+
+:host ::ng-deep .custom-date-inputs p-calendar:last-child .p-datepicker-dropdown {
+  right: 0 !important;
+  left: auto !important;
+  transform: translateX(0) !important;
+}
+
+/* Force positioning with even higher specificity */
+:host ::ng-deep .custom-date-inputs p-calendar:first-child .p-datepicker-panel {
+  left: 0 !important;
+  right: auto !important;
+  transform: translateX(0) !important;
+}
+
+:host ::ng-deep .custom-date-inputs p-calendar:last-child .p-datepicker-panel {
+  right: 0 !important;
+  left: auto !important;
+  transform: translateX(0) !important;
+}
+
+/* Additional positioning fixes for PrimeNG calendar */
+:host ::ng-deep .custom-date-inputs p-calendar:first-child {
+  .p-datepicker {
+    left: 0 !important;
+    right: auto !important;
+    transform: translateX(0) !important;
+  }
+  
+  .p-datepicker-dropdown {
+    left: 0 !important;
+    right: auto !important;
+    transform: translateX(0) !important;
+  }
+  
+  .p-datepicker-panel {
+    left: 0 !important;
+    right: auto !important;
+    transform: translateX(0) !important;
+  }
+}
+
+:host ::ng-deep .custom-date-inputs p-calendar:last-child {
+  .p-datepicker {
+    right: 0 !important;
+    left: auto !important;
+    transform: translateX(0) !important;
+  }
+  
+  .p-datepicker-dropdown {
+    right: 0 !important;
+    left: auto !important;
+    transform: translateX(0) !important;
+  }
+  
+  .p-datepicker-panel {
+    right: 0 !important;
+    left: auto !important;
+    transform: translateX(0) !important;
+  }
+}
+
+/* Override any PrimeNG positioning classes */
+:host ::ng-deep .custom-date-inputs p-calendar:first-child .p-datepicker.p-datepicker-left {
+  left: 0 !important;
+  right: auto !important;
+}
+
+:host ::ng-deep .custom-date-inputs p-calendar:last-child .p-datepicker.p-datepicker-right {
+  right: 0 !important;
+  left: auto !important;
+}
+
+/* Ensure calendar appears above modal content and buttons */
+:host ::ng-deep .p-datepicker,
+:host ::ng-deep .p-datepicker-dropdown,
+:host ::ng-deep .p-datepicker-panel {
+  z-index: 1001 !important; /* Just above modal overlay */
+}
+
+/* Add extra spacing when calendar is open to prevent overlap */
+.custom-date-inputs {
+  margin-bottom: 40px; /* Increased bottom margin to prevent overlap with buttons */
+}
+
+/* Fix blue border on Clear button click */
+.btn-tertiary:focus,
+.btn-tertiary:active,
+.btn-tertiary:focus-visible {
+  outline: none !important;
+  border: 1px solid #D1D5DB !important;
+  box-shadow: none !important;
+}
+
+/* Specifically target the Clear button */
+.radio-actions .btn-tertiary:focus,
+.radio-actions .btn-tertiary:active,
+.radio-actions .btn-tertiary:focus-visible {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #6B7280 !important;
+}
+
+/* More aggressive green color removal */
+:host ::ng-deep .p-datepicker * {
+  &[style*="color: green"],
+  &[style*="color: #079271"],
+  &[style*="color: #05614C"],
+  &[style*="background-color: green"],
+  &[style*="background-color: #079271"],
+  &[style*="background-color: #05614C"],
+  &[style*="border-color: green"],
+  &[style*="border-color: #079271"],
+  &[style*="border-color: #05614C"] {
+    color: #6B7280 !important;
+    background-color: #FFFFFF !important;
+    border-color: #E5E7EB !important;
+  }
+}
+
+/* Force remove green from all calendar elements */
+:host ::ng-deep .p-datepicker .p-datepicker-header * {
+  color: #6B7280 !important;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-prev *,
+:host ::ng-deep .p-datepicker .p-datepicker-header .p-datepicker-next * {
+  color: #6B7280 !important;
+}
+
+/* Override PrimeNG theme variables */
+:host ::ng-deep .p-datepicker {
+  --p-primary-color: #6B7280 !important;
+  --p-primary-color-text: #FFFFFF !important;
+  --p-primary-color-contrast: #374151 !important;
+  --p-surface-0: #FFFFFF !important;
+  --p-surface-50: #F9FAFB !important;
+  --p-surface-100: #F3F4F6 !important;
+  --p-surface-200: #E5E7EB !important;
+  --p-surface-300: #D1D5DB !important;
+  --p-surface-400: #9CA3AF !important;
+  --p-surface-500: #6B7280 !important;
+  --p-surface-600: #4B5563 !important;
+  --p-surface-700: #374151 !important;
+  --p-surface-800: #1F2937 !important;
+  --p-surface-900: #111827 !important;
+}
+

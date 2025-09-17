@@ -1,0 +1,13 @@
+<app-login-layout>
+  <app-login-form *ngIf="!alreadyLoggedIn"></app-login-form>
+  <app-switch-account 
+    *ngIf="alreadyLoggedIn" 
+    [savedUsers]="savedUsers"
+    (useAnotherAccount)="handleUseAnotherAccount()">
+  </app-switch-account>
+  <app-active-account-modal 
+    *ngIf="authService.showForceLoginModal()"
+    (onProceed)="onProceed()"
+    (onCancel)="onCancel()">
+  </app-active-account-modal>
+</app-login-layout>

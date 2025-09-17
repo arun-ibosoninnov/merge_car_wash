@@ -1,0 +1,65 @@
+<div class="customer-tab-view">
+  <!-- Left arrow positioned absolutely outside -->
+  <div class="tab-arrow tab-arrow-left" 
+       (click)="scrollTabs('left')"
+       [class.hidden]="!canScrollLeft">
+    <img src="assets/images/sidebar/chevron-left.svg" alt="Previous tabs" class="arrow-icon arrow-icon-left">
+  </div>
+
+  <!-- Right arrow positioned absolutely outside -->
+  <div class="tab-arrow tab-arrow-right" 
+       (click)="scrollTabs('right')"
+       [class.hidden]="!canScrollRight">
+    <img src="assets/images/customer/chevron-right.svg" alt="Next tabs" class="arrow-icon arrow-icon-right">
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-navigation">
+    <!-- Tab list container with scrolling -->
+    <div class="tab-list-container" #tabListContainer>
+      <div class="tab-list" #tabList>
+        <div 
+          *ngFor="let tab of tabs" 
+          class="tab-item"
+          [class.active]="tab.active"
+          (click)="onTabClick(tab.id)">
+          <div class="tab-content">
+            <img class="tab-icon" [src]="tab.icon" [alt]="tab.label + ' icon'">
+            <span class="tab-label">{{ tab.label }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Content -->
+  <div class="tab-content-area">
+    <!-- Customer Info Tab -->
+    <app-customer-info-tab 
+      *ngIf="activeTabId === 'customer-info'"
+      [customer]="customer"
+      (customerUpdated)="onCustomerUpdated()">
+    </app-customer-info-tab>
+
+    <!-- Vehicles Tab -->
+    <app-vehicles-list 
+      *ngIf="activeTabId === 'vehicles'"
+      [customer]="customer">
+    </app-vehicles-list>
+
+    <!-- Service History Tab -->
+    <app-service-history 
+      *ngIf="activeTabId === 'service-history'"
+      [customerId]="customer?.id || ''">
+    </app-service-history>
+
+    <!-- Appointments Tab -->
+    <app-appointments 
+      *ngIf="activeTabId === 'appointments'"
+      [customerId]="customer?.id || ''">
+    </app-appointments>
+
+    <!-- Reviews Tab -->
+    <app-reviews *ngIf="activeTabId === 'reviews'"></app-reviews>
+  </div>
+</div> 

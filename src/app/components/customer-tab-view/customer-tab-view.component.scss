@@ -1,0 +1,194 @@
+.customer-tab-view {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 213px);
+  position: relative; // Add relative positioning for absolute arrows
+
+  // Absolutely positioned navigation arrows outside tab area
+  .tab-arrow {
+    position: absolute;
+    top: 0;
+    z-index: 10;
+    width: 36px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    background: white;
+    border-bottom: 2px solid #E9EAEC;
+
+    &.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    &.tab-arrow-left {
+      left: 0;
+      background: linear-gradient(to right, white 70%, rgba(255, 255, 255, 0.8) 90%, rgba(255, 255, 255, 0) 100%);
+      transform: rotate(180deg);
+    }
+
+    &.tab-arrow-right {
+      right: 0;
+      background: linear-gradient(to left, white 70%, rgba(255, 255, 255, 0.8) 90%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .arrow-icon {
+      width: 16px;
+      height: 16px;
+      filter: brightness(0) saturate(100%) invert(35%) sepia(8%) saturate(1049%) hue-rotate(202deg) brightness(95%) contrast(88%);
+      transition: filter 0.3s ease;
+
+      &.arrow-icon-left {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}
+
+.tab-navigation {
+  background: white;
+  border-bottom: 2px solid #E9EAEC;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  height: 53px;
+  position: relative;
+
+  .tab-list-container {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    position: relative;
+    // margin: 0 53px; // Space for absolute arrows
+    scrollbar-width: none; // Firefox
+    -ms-overflow-style: none; // IE and Edge
+
+    &::-webkit-scrollbar {
+      display: none; // Chrome, Safari, Opera
+    }
+  }
+
+  .tab-list {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    transition: transform 0.3s ease;
+  }
+
+  .tab-item {
+    cursor: pointer;
+    padding: 16px 6px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    flex-shrink: 0; // Prevent tabs from shrinking
+
+    &.active {
+      border-bottom-color: #15172E;
+      
+      .tab-content {
+        background: white;
+        border-radius: 6px 6px 0 0;
+      }
+
+      .tab-icon {
+        opacity: 1;
+        filter: brightness(0) saturate(100%) invert(5%) sepia(25%) saturate(1346%) hue-rotate(217deg) brightness(95%) contrast(97%);
+      }
+
+      .tab-label {
+        color: #15172E;
+      }
+    }
+
+    &:not(.active) {
+      border-bottom-color: #E9EAEC;
+
+      .tab-icon {
+        opacity: 0.7;
+        filter: brightness(0) saturate(100%) invert(46%) sepia(8%) saturate(709%) hue-rotate(201deg) brightness(99%) contrast(87%);
+      }
+
+      .tab-label {
+        color: #717683;
+      }
+    }
+
+    .tab-content {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+    }
+
+    .tab-icon {
+      width: 14px;
+      height: 14px;
+      transition: opacity 0.3s ease, filter 0.3s ease;
+      object-fit: contain;
+    }
+
+    .tab-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: nowrap;
+      transition: color 0.3s ease;
+    }
+  }
+}
+
+.tab-content-area {
+  flex: 1;
+  overflow-y: auto;
+  height: 100%;
+
+  // Service History, Appointments, and Reviews tabs have their own styling
+  app-service-history,
+  app-appointments,
+  app-reviews {
+    display: block;
+    height: 100%;
+  }
+
+  // Other tab content
+  app-customer-info-tab,
+  app-vehicles-list {
+    display: block;
+    padding: 24px;
+    height: 100%;
+  }
+
+  .tab-placeholder {
+    padding: 20px;
+    text-align: center;
+    color: #555963;
+
+    h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.5;
+      color: #101223;
+      margin: 0 0 16px;
+    }
+
+    p {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #555963;
+      margin: 0;
+    }
+  }
+} 

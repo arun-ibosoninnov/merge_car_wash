@@ -1,0 +1,44 @@
+<div class="campaign-metrics-container">
+  <div class="metric-card" *ngFor="let metric of metrics" [style.background]="metric.gradient">
+    <div class="card-content">
+      <div class="card-header">
+        <div class="title-section">
+          <span class="metric-title">{{ metric.title }}</span>
+          <svg class="info-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" [pTooltip]="metric.tooltip" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip', appendTo: 'body' }">
+            <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.17"/>
+            <path d="M7 4.5V7M7 9.5H7.01" stroke="currentColor" stroke-width="1.17" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="card-body">
+        <div class="values-row">
+          <div class="primary-value">{{ metric.primaryValue }}</div>
+          <div class="secondary-value">{{ metric.secondaryValue }}</div>
+        </div>
+        
+        <div class="labels-row">
+          <div class="label-section">
+            <div class="label-with-change" *ngIf="metric.primaryChange">
+              <span class="change-value">{{ metric.primaryChange }}</span>
+              <span class="label-text">{{ metric.primaryLabel }}</span>
+            </div>
+            <div class="label-only" *ngIf="!metric.primaryChange">
+              <span class="label-text">{{ metric.primaryLabel }}</span>
+            </div>
+          </div>
+          
+          <div class="label-section flex-end">
+            <div class="label-with-change" *ngIf="metric.secondaryChange">
+              <span class="change-value">{{ metric.secondaryChange }}</span>
+              <span class="label-text">{{ metric.secondaryLabel }}</span>
+            </div>
+            <div class="label-only" *ngIf="!metric.secondaryChange">
+              <span class="label-text">{{ metric.secondaryLabel }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<!-- Modal Backdrop -->
+<div class="modal-backdrop" *ngIf="isVisible" (click)="onBackdropClick($event)">
+  <!-- Modal Container -->
+  <div class="modal-container">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 class="modal-title">Delete Vehicle?</h2>
+        <button class="close-btn" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3L3 9M3 3L9 9" stroke="#555963" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <div class="message-content">
+        <p class="primary-message">Are you sure you want to remove this vehicle from the customer's profile?</p>
+        <p class="secondary-message">It will no longer appear in their list or be available for future bookings. You can add it again later if needed.</p>
+      </div>
+
+      <!-- Warning Notice -->
+      <div class="warning-notice">
+        <div class="warning-content">
+          <div class="warning-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 18.3334C5.39991 18.3334 1.66663 14.6001 1.66663 10.0001C1.66663 5.40008 5.39991 1.66675 10 1.66675C14.6 1.66675 18.3333 5.40008 18.3333 10.0001C18.3333 14.6001 14.6 18.3334 10 18.3334Z" fill="#DA1E28"/>
+              <path d="M10 6.66675V10.8334" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <path d="M10 13.3334H10.0083" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="warning-text">
+            <span>Note: This action is permanent. The vehicle will be unlinked from all past records.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <div class="footer-actions">
+        <button class="btn btn-secondary" (click)="onClose()" [disabled]="isLoading">
+          Cancel
+        </button>
+        <button class="btn btn-danger" (click)="onConfirm()" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Yes, Delete Vehicle</span>
+          <span *ngIf="isLoading">Deleting...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

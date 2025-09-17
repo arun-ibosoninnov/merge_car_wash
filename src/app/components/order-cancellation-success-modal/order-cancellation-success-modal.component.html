@@ -1,0 +1,42 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onClose()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Header Section -->
+    <div class="modal-header">
+      <button class="close-button" (click)="onClose()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 5L15 15M5 15L15 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Body Section -->
+    <div class="modal-body">
+      <div class="body-content">
+        <!-- Success Illustration -->
+        <div class="success-illustration">
+          <img src="/assets/images/success_img.png" alt="Order cancelled successfully" class="success-image">
+        </div>
+
+        <!-- Success Title -->
+        <h2 class="success-title">Order Canceled!</h2>
+
+        <!-- Success Message -->
+        <p class="success-message">
+          A refund of {{ refundAmount }} has been initiated and will be credited to the customer's original payment method in 5-7 business days.
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="modal-footer">
+      <div class="footer-content">
+        <button class="btn btn-okay" (click)="onClose()">
+          <span>Okay</span>
+        </button>
+        <button class="btn btn-book-again" (click)="onBookAgain()">
+          <span>Book again</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

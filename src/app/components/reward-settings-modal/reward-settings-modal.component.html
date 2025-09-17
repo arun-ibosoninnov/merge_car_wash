@@ -1,0 +1,113 @@
+<!-- Modal Overlay -->
+<div class="modal-overlay" *ngIf="isOpen" (click)="onClose()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h2 class="modal-title">Reward Settings</h2>
+      <button class="close-button" (click)="onClose()" type="button">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3L3 9M3 3L9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="modal-content">
+      <form [formGroup]="rewardForm" (ngSubmit)="onSave()">
+        <!-- Membership Reward Amount -->
+        <div class="form-group">
+          <div class="form-field">
+            <label class="field-label">Membership Reward Amount ($)</label>
+            <div class="input-container">
+              <input 
+                type="number" 
+                class="form-input"
+                formControlName="membershipRewardAmount"
+                placeholder="5"
+                [class.error]="getFieldError('membershipRewardAmount')"
+              >
+              <div class="input-controls">
+                <button type="button" class="control-button" (click)="incrementValue('membershipRewardAmount')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.5 5.25L7 2.75L10.5 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button type="button" class="control-button" (click)="decrementValue('membershipRewardAmount')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.5 8.75L7 11.25L10.5 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="field-description">Reward earned per membership sold ($5 - $20)</div>
+            <div class="error-message" *ngIf="getFieldError('membershipRewardAmount')">
+              {{ getFieldError('membershipRewardAmount') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Number of Washes Threshold -->
+        <div class="form-group">
+          <div class="form-field">
+            <label class="field-label">Number of Washes Threshold</label>
+            <div class="input-container">
+              <input 
+                type="number" 
+                class="form-input"
+                formControlName="numberOfWashesThreshold"
+                placeholder="30"
+                [class.error]="getFieldError('numberOfWashesThreshold')"
+              >
+            </div>
+            <div class="field-description">Reward for every X washes sold ($20 - $50)</div>
+            <div class="error-message" *ngIf="getFieldError('numberOfWashesThreshold')">
+              {{ getFieldError('numberOfWashesThreshold') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Wash Reward Amount -->
+        <div class="form-group">
+          <div class="form-field">
+            <label class="field-label">Wash Reward Amount ($)</label>
+            <div class="input-container">
+              <input 
+                type="number" 
+                class="form-input"
+                formControlName="washRewardAmount"
+                placeholder="15"
+                [class.error]="getFieldError('washRewardAmount')"
+              >
+            </div>
+            <div class="field-description">Reward earned for wash threshold ($5 - $20)</div>
+            <div class="error-message" *ngIf="getFieldError('washRewardAmount')">
+              {{ getFieldError('washRewardAmount') }}
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <div class="button-group">
+        <button 
+          type="button" 
+          class="btn btn-secondary" 
+          (click)="onCancel()"
+          [disabled]="isSubmitting"
+        >
+          Cancel
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-primary" 
+          (click)="onSave()"
+          [disabled]="isSubmitting || rewardForm.invalid"
+        >
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,645 @@
+:host {
+  font-family: 'Inter', sans-serif;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #F2F3F0;
+  width: 570px;
+  height: 100%;
+  border-radius: 12px 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background-color: #fff;
+
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #15172E;
+    margin: 0;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+.modal-body {
+
+  overflow-y: auto;
+  flex-grow: 1;
+  background-color: #fff;
+}
+
+.appointment-id-section {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 25px;
+  padding: 0px 24px ;
+
+  .label {
+    font-size: 12px;
+    color: #717683;
+    margin: 0 0 8px 0;
+  }
+
+  .value {
+    font-size: 20px;
+    font-weight: 600;
+    color: #15172E;
+    margin: 0;
+    display: flex;
+    gap:6px;
+  }
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #E9EAEC;
+//   margin-bottom: 24px;
+  padding: 0px 24px ;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 6px;
+  cursor: pointer;
+  color: #717683;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+
+  &.active {
+    color: #15172E;
+    border-bottom-color: #15172E;
+    svg{
+        opacity: 1!important;
+    }
+  }
+
+  img {
+    width: 14px;
+    height: 14px;
+  }
+  svg{
+    opacity: .7;
+  }
+}
+
+.tab-content {
+    background-color: #F2F3F0;
+    padding: 24px;
+    height: calc(100% - 125px);
+    position: relative;
+    overflow: auto;
+  .card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #101223;
+    margin: 0 0 16px 0;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    .card-title {
+      margin-bottom: 0;
+    }
+
+    .edit-btn {
+      background: none;
+      border: none;
+      color: #1D4ED8;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: underline;
+    }
+  }
+
+  .package-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    .package-info {
+      .package-name {
+        font-size: 18px;
+        font-weight: 500;
+        color: #101223;
+        margin: 0 0 8px 0;
+      }
+      .appointment-id-subtle {
+        font-size: 13px;
+        color: #717683;
+        margin: 0;
+      }
+    }
+    
+    .package-price {
+      font-size: 18px;
+      font-weight: 600;
+      color: #101223;
+      margin: 0;
+    }
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #E9EAEC;
+    margin: 24px 0;
+  }
+  
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+
+    .detail-item {
+      
+      &.full-width {
+        grid-column: 1 / -1;
+      }
+      .label {
+        font-size: 12px;
+        font-weight: 500;
+        color: #A7ABB3;
+        margin: 0 0 2px 0;
+      }
+      .value {
+        font-size: 15px;
+        font-weight: 500;
+        color: #555963;
+        margin: 0;
+      }
+    }
+  }
+}
+
+::ng-deep .p-tag {
+  border-radius: 16px !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+::ng-deep .p-tag-info {
+  background-color: #D0E1FD !important;
+  color: #295BAC !important;
+}
+::ng-deep .p-tag-warning {
+    background-color: #DADEE3 !important;
+    color: #465161 !important;
+  }
+
+// Vehicle Details Card based on Figma Design
+.vehicle-details-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vehicle-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.vehicle-info {
+  flex: 1;
+}
+
+.vehicle-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #101223;
+  margin: 0;
+}
+
+.vehicle-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.edit-btn {
+    background: #F5F9FF;
+    
+    &:hover {
+      background: #E0EFFF;
+    }
+  }
+
+  &.delete-btn {
+    background: #FFF5F5;
+    
+    &:hover {
+      background: #FEE2E2;
+    }
+  }
+}
+
+.vehicle-details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-row {
+  display: flex;
+  gap: 20px;
+}
+
+.detail-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #A7ABB3;
+}
+
+.detail-value {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #555963;
+}
+
+// Vehicle Selection Styles
+.vehicle-selection-container {
+  padding: 0;
+}
+
+.vehicle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vehicle-card {
+  background: #FFFFFF;
+  border: 1px solid #E9EAEC;
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+
+  &.selected {
+    border-color: #101223;
+    background: #FAFAFA;
+  }
+
+  &:hover:not(.selected) {
+    border-color: #D1D5DB;
+  }
+}
+
+.vehicle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.vehicle-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.radio-button {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #D1D5DB;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  .radio-inner {
+    width: 10px;
+    height: 10px;
+    background: #101223;
+    border-radius: 50%;
+  }
+
+  &.checked {
+    border-color: #101223;
+  }
+
+  &:hover:not(.checked) {
+    border-color: #101223;
+  }
+}
+
+.vehicle-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #101223;
+}
+
+.vehicle-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.edit-btn {
+    background: #F0F7FF;
+    
+    &:hover {
+      background: #E0EFFF;
+      stroke: #2563EB;
+    }
+  }
+
+  &.delete-btn {
+    background: #FEF2F2;
+    
+    &:hover {
+      background: #FEE2E2;
+      stroke: #D9342B;
+    }
+  }
+}
+
+.vehicle-details {
+  padding: 0;
+}
+
+.detail-row {
+  display: flex;
+  gap: 40px;
+}
+
+.detail-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  .detail-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #717683;
+    margin-bottom: 4px;
+  }
+
+  .detail-value {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #555963;
+  }
+}
+
+// Add new vehicle styles
+.add-vehicle-container {
+  .vehicle-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h4 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #101223;
+      margin: 0;
+    }
+
+    .cancel-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #E9EAEC;
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &.btn-secondary {
+        background: #F8F9FA;
+        border: 1px solid #E9EAEC;
+        color: #555963;
+
+        &:hover {
+          background: #E9EAEC;
+        }
+      }
+
+      &.btn-primary {
+        background: #326FD1;
+        border: 1px solid #326FD1;
+        color: white;
+
+        &:hover {
+          background: #2563EB;
+          border-color: #2563EB;
+        }
+
+        &.btn-disabled,
+        &:disabled {
+          background: #BDC0C6;
+          border-color: #BDC0C6;
+          color: #717683;
+          cursor: not-allowed;
+
+          &:hover {
+            background: #BDC0C6;
+            border-color: #BDC0C6;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Empty state styles
+.no-vehicles {
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+
+    svg {
+      margin-bottom: 16px;
+    }
+
+    h4 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #101223;
+      margin: 0 0 8px 0;
+    }
+
+    p {
+      font-size: 14px;
+      color: #717683;
+      margin: 0 0 24px 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: #326FD1;
+      color: white;
+      border: 1px solid #326FD1;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #2563EB;
+        border-color: #2563EB;
+      }
+    }
+  }
+}
+
+// Loading state
+.loading-state {
+  text-align: center;
+  padding: 40px 20px;
+  
+  p {
+    font-size: 14px;
+    color: #717683;
+    margin: 0;
+  }
+}
+.h-100{
+  height: calc(100% - 40px);
+  position: relative;
+  // overflow: auto;
+}
+.form-footer{
+  display: flex
+  ;
+      flex-direction: row;
+      justify-content: space-between;
+      position: absolute;
+      bottom: 0px;
+      right: 0px;
+      left: 0px;
+      background-color: white;
+      padding: 15px 15px 15px 15px;
+      border-radius: 10px;
+}
+.cta-buttons{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+.over-inner-scroll{
+  height: 100%;
+  overflow: auto;
+  margin-right: -20px;
+  padding-right: 20px;
+  padding-bottom: 60px;
+}

@@ -1,0 +1,58 @@
+:host {
+    display: block;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .team-members-container {
+    
+    background-color: #ffffff;
+    border-radius: 8px;
+  }
+  
+  ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+    background-color: #f8f9fa;
+    color: #15172E;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 14px 24px;
+    border-bottom: 1px solid #E9EAEC;
+  }
+  
+  ::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+    color: #555963;
+    font-size: 14px;
+    padding: 14px 24px;
+    border-bottom: 1px solid #E9EAEC;
+  }
+  
+  .status-active {
+    background-color: #E6F7F0;
+    color: #0D8B5F;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+  
+  .status-inactive {
+    background-color: #FEEEEE;
+    color: #E53935;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+  
+  ::ng-deep .p-button.p-button-text {
+    color: #555963;
+  }
+  
+  ::ng-deep .p-button.p-button-danger.p-button-text {
+    color: #E53935;
+  }
+  
+  ::ng-deep .p-button {
+    margin-right: 8px;
+  }
+  .download-invoice{
+color: #0040e0;
+text-decoration: underline;
+  }

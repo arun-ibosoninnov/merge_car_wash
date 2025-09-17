@@ -1,0 +1,250 @@
+<!-- Modal Overlay -->
+<div class="modal-overlay" (click)="onClose()">
+  <!-- Modal Container - Exact Figma dimensions: 570x767 -->
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    
+    <!-- Header Section -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h1 class="modal-title">Add Fleet</h1>
+        <button class="close-button" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M1 1L11 11M1 11L11 1" stroke="#555963" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Form Content -->
+    <div class="form-content">
+      
+      <!-- Scrollbar -->
+      <div class="scrollbar"></div>
+      
+      <!-- Client Field -->
+      <div class="form-field">
+        <label class="field-label">Client</label>
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            class="form-input"
+            placeholder="Enter name"
+            [value]="formData().client"
+            (input)="updateFormData({ client: $any($event.target).value })"
+          >
+        </div>
+      </div>
+
+      <!-- Vehicle Type Field -->
+      <div class="form-field">
+        <label class="field-label">Vehicle Type</label>
+        <div class="dropdown-wrapper">
+          <div class="dropdown-input" (click)="toggleDropdown('vehicleType')">
+            <span class="dropdown-text" [class.placeholder]="!formData().vehicleType">
+              {{ formData().vehicleType || 'Select vehicle type' }}
+            </span>
+            <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3.5 5.5L7 9L10.5 5.5" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="dropdown-menu" *ngIf="showVehicleTypeDropdown()">
+            <div 
+              class="dropdown-item" 
+              *ngFor="let type of vehicleTypes"
+              (click)="selectOption('vehicleType', type)"
+            >
+              {{ type }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price per Vehicle Field -->
+      <div class="form-field">
+        <label class="field-label">Price per Vehicle</label>
+        <div class="input-wrapper">
+          <input 
+            type="number" 
+            class="form-input"
+            placeholder="Add price"
+            [value]="formData().pricePerVehicle"
+            (input)="updateFormData({ pricePerVehicle: +$any($event.target).value })"
+          >
+        </div>
+      </div>
+
+      <!-- Package Field -->
+      <div class="form-field">
+        <label class="field-label">Package</label>
+        <div class="dropdown-wrapper">
+          <div class="dropdown-input" (click)="toggleDropdown('package')">
+            <span class="dropdown-text" [class.placeholder]="!formData().package">
+              {{ formData().package || 'Select package' }}
+            </span>
+            <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3.5 5.5L7 9L10.5 5.5" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="dropdown-menu" *ngIf="showPackageDropdown()">
+            <div 
+              class="dropdown-item" 
+              *ngFor="let package of packages()"
+              (click)="selectOption('package', package.package_name)"
+            >
+              {{ package.package_name }}
+            </div>
+            <div class="dropdown-item" *ngIf="loadingPackages()">
+              Loading packages...
+            </div>
+            <div class="dropdown-item" *ngIf="!loadingPackages() && packages().length === 0">
+              No packages available
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location Field -->
+      <div class="form-field">
+        <label class="field-label">Location</label>
+        <div class="dropdown-wrapper">
+          <div class="dropdown-input" (click)="toggleDropdown('location')">
+            <span class="dropdown-text" [class.placeholder]="!formData().location">
+              {{ formData().location || 'Select location' }}
+            </span>
+            <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3.5 5.5L7 9L10.5 5.5" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="dropdown-menu" *ngIf="showLocationDropdown()">
+            <div 
+              class="dropdown-item" 
+              *ngFor="let location of locations()"
+              (click)="selectOption('location', location.value)"
+            >
+              {{ location.label }}
+            </div>
+            <div class="dropdown-item" *ngIf="loadingLocations()">
+              Loading locations...
+            </div>
+            <div class="dropdown-item" *ngIf="!loadingLocations() && locations().length === 0">
+              No locations available
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duration Field -->
+      <div class="form-field">
+        <label class="field-label">Duration</label>
+        <div class="dropdown-wrapper">
+          <div class="dropdown-input" (click)="toggleDropdown('duration')">
+            <span class="dropdown-text" [class.placeholder]="!formData().duration">
+              {{ formData().duration || 'Select contract duration' }}
+            </span>
+            <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3.5 5.5L7 9L10.5 5.5" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="dropdown-menu" *ngIf="showDurationDropdown()">
+            <div 
+              class="dropdown-item" 
+              *ngFor="let duration of durations"
+              (click)="selectOption('duration', duration)"
+            >
+              {{ duration }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frequency Field -->
+      <div class="form-field">
+        <label class="field-label">Frequency</label>
+        <div class="dropdown-wrapper">
+          <div class="dropdown-input" (click)="toggleDropdown('frequency')">
+            <span class="dropdown-text" [class.placeholder]="!formData().frequency">
+              {{ formData().frequency || 'Select service frequency' }}
+            </span>
+            <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3.5 5.5L7 9L10.5 5.5" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="dropdown-menu" *ngIf="showFrequencyDropdown()">
+            <div 
+              class="dropdown-item" 
+              *ngFor="let frequency of frequencies"
+              (click)="selectOption('frequency', frequency)"
+            >
+              {{ frequency }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vehicle Count Field -->
+      <div class="form-field">
+        <label class="field-label">Vehicle Count</label>
+        <div class="input-wrapper">
+          <input 
+            type="number" 
+            class="form-input"
+            placeholder="Enter vehicle count"
+            [value]="formData().vehicleCount"
+            (input)="updateFormData({ vehicleCount: +$any($event.target).value })"
+          >
+        </div>
+      </div>
+
+      <!-- Committed Washes/Month Field -->
+      <div class="form-field">
+        <label class="field-label">Committed Washes/Month</label>
+        <div class="input-wrapper">
+          <input 
+            type="number" 
+            class="form-input"
+            placeholder="Enter committed washes/month"
+            [value]="formData().committedWashesPerMonth"
+            (input)="updateFormData({ committedWashesPerMonth: +$any($event.target).value })"
+          >
+        </div>
+      </div>
+
+      <!-- Avg. Washes/Month Field -->
+      <div class="form-field">
+        <label class="field-label">Avg. Washes/Month</label>
+        <div class="input-wrapper">
+          <input 
+            type="number" 
+            class="form-input"
+            placeholder="Enter avg. washes/month"
+            [value]="formData().avgWashesPerMonth"
+            (input)="updateFormData({ avgWashesPerMonth: +$any($event.target).value })"
+          >
+        </div>
+      </div>
+
+      <!-- Extra padding after last field -->
+      <div class="form-field-spacer"></div>
+
+    </div>
+
+    <!-- Footer Section -->
+    <div class="modal-footer">
+      <div class="footer-content">
+        <button class="btn btn-secondary" (click)="onClose()">
+          Cancel
+        </button>
+        <button 
+          class="btn btn-primary" 
+          [class.disabled]="!isFormValid() || creatingFleet()"
+          [disabled]="!isFormValid() || creatingFleet()"
+          (click)="onSave()"
+        >
+          <span *ngIf="creatingFleet()">Creating...</span>
+          <span *ngIf="!creatingFleet()">Save</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

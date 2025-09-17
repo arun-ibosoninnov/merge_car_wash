@@ -1,0 +1,47 @@
+<div class="vehicle-card" [class.with-selector]="isParentVehicleCard && selectable" [class.no-card-style]="noCardStyle">
+  <!-- Vehicle Header -->
+  <div class="vehicle-header">
+    <div class="vehicle-title">
+      <!-- Selection control next to vehicle name -->
+      <div class="vehicle-selector" *ngIf="isParentVehicleCard && selectable">
+        <label class="selector-wrapper">
+          <input
+            [type]="selectionType"
+            class="selector-input"
+            [name]="selectionName"
+            [checked]="selected"
+            (change)="onSelectionChange($event)"
+          />
+          <span class="selector-custom"></span>
+        </label>
+      </div>
+      <p class="p2 text-medium m-0">{{ vehicle.name }}</p>
+    </div>
+    <div class="vehicle-actions">
+      <button class="action-btn edit-btn" (click)="onEdit()" [pTooltip]="'Edit '" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip-card', appendTo: 'body' }">
+        <img src="assets/images/vehicle/edit-icon.svg" alt="Edit vehicle">
+      </button>
+      <button class="action-btn delete-btn" (click)="onDelete()" [pTooltip]="'Delete '" [tooltipEvent]="isTouch ? 'focus' : 'hover'" tabindex="0" tooltipPosition="top" [tooltipOptions]="{ tooltipStyleClass: 'custom-tooltip-card', appendTo: 'body' }">
+        <img src="assets/images/vehicle/delete-icon.svg" alt="Delete vehicle">
+      </button>
+    </div>
+  </div>
+
+  <!-- Vehicle Details -->
+  <div class="vehicle-details">
+    <div class="detail-item">
+      <div class="detail-label p7 text-medium">LICENSE PLATE</div>
+      <div class="detail-value">{{ vehicle.licensePlate }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">VIN</div>
+      <div class="detail-value">{{ vehicle.vin }}</div>
+    </div>
+  </div>
+
+  <!-- Family Plan Status -->
+  <div class="family-plan-status" *ngIf=" totalVehicles === 1">
+    <div class="detail-label">FAMILY PLAN VEHICLE</div>
+    <div class="detail-value">{{ vehicle.isFamilyPlanVehicle ? 'Yes' : 'No' }}</div>
+  </div>
+</div>

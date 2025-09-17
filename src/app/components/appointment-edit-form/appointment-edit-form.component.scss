@@ -1,0 +1,172 @@
+.edit-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  background-color: #FFF4EB;
+  border-radius: 6px;
+
+  .banner-icon {
+    flex-shrink: 0;
+  }
+
+  .banner-text {
+    .title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #B85900;
+    }
+    .description {
+      margin: 0;
+      font-size: 14px;
+      color: #F57600;
+    }
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555963;
+
+    .required {
+      color: #dc3545;
+      margin-left: 2px;
+    }
+  }
+
+  input {
+    padding: 10.5px;
+    border: 1px solid #E9EAEC;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #555963;
+
+    &:disabled {
+      background-color: #F3F4F6;
+      opacity: 0.6;
+    }
+
+    &.error {
+      border-color: #dc3545;
+    }
+  }
+
+  // PrimeNG Dropdown styles
+  ::ng-deep p-dropdown {
+    .p-dropdown {
+      width: 100%;
+      
+      .p-dropdown-label {
+        padding: 10.5px;
+        font-size: 14px;
+        color: #555963;
+      }
+
+      &.p-focus {
+        border-color: #15172E;
+        box-shadow: 0 0 0 2px rgba(21, 23, 46, 0.1);
+      }
+
+      &.error {
+        border-color: #dc3545;
+      }
+
+      &.p-disabled {
+        background-color: #F3F4F6;
+        opacity: 0.6;
+      }
+    }
+  }
+
+  // Custom date picker styles
+  .custom-select {
+    ::ng-deep app-custom-date-picker {
+      .custom-date-picker {
+        width: 100%;
+        
+        .date-picker-input {
+          padding: 10.5px;
+          border: 1px solid #E9EAEC;
+          border-radius: 6px;
+          font-size: 14px;
+          color: #555963;
+          width: 100%;
+
+          &.error {
+            border-color: #dc3545;
+          }
+        }
+      }
+    }
+  }
+
+  // Error message styles
+  .error-message {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 4px;
+    min-height: 16px;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  .cancel-btn, .save-btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .cancel-btn {
+    background-color: #fff;
+    color: #555963;
+    border: 1px solid #E9EAEC;
+
+    &:hover:not(:disabled) {
+      background-color: #F3F4F6;
+    }
+  }
+
+  .save-btn {
+    background-color: #15172E;
+    color: #fff;
+    border: 1px solid #15172E;
+
+    &:hover:not(:disabled) {
+      background-color: #2a2d4a;
+    }
+  }
+}

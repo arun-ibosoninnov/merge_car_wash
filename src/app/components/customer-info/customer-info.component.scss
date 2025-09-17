@@ -1,0 +1,77 @@
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  //   padding: 20px;
+  }
+  
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+  }
+  
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  
+  label {
+    font-family: Inter;
+    font-weight: 500;
+    font-size: 14px;
+    color: #555963;
+  }
+  
+  .custom-select {
+    position: relative;
+  }
+  
+  select {
+    width: 100%;
+    padding: 10.5px;
+    border: 1px solid #E9EAEC;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #A7ABB3;
+    font-family: Inter;
+    font-size: 14px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+  
+  .select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 10.5px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #717683;
+    pointer-events: none;
+  }
+
+  // Error states
+  .form-control.error {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+  }
+
+  .error-message {
+    color: #dc3545;
+    font-size: 12px;
+    font-family: Inter;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+
+  .required {
+    color: #dc3545;
+  }
+  

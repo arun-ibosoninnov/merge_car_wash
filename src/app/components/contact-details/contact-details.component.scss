@@ -1,0 +1,158 @@
+@import 'styles';
+
+.contact-details-card {
+  background-color: $surface-primary;
+  border-radius: 12px;
+  max-width: 100%;
+  margin: auto;
+  font-family: 'Inter', sans-serif;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid $surface-tertiary;
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: $text-primary;
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .edit-button {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: $text-negative-additional-blue;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 0;
+
+        .edit-icon {
+          width: 16px;
+          height: 16px;
+        }
+      }
+
+      .chevron-icon {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  .card-body {
+    // padding: 24px;
+
+    .contact-form {
+      .form-row {
+        display: flex;
+        gap: 24px;
+        justify-content: stretch;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+
+        label {
+          font-size: 14px;
+          font-weight: 500;
+          color: $text-secondary;
+        }
+
+        input {
+          width: 100%;
+          padding: 10.5px;
+          border: 1px solid $stroke-border-secondary;
+          border-radius: 6px;
+          background-color: $surface-primary;
+          font-size: 14px;
+          color: $text-secondary;
+          box-sizing: border-box;
+
+          &::placeholder {
+            color: $text-secondary;
+          }
+        }
+      }
+    }
+  }
+}
+@media (max-width: 880px) {
+  .contact-details-card .card-body .contact-form .form-row {
+    flex-direction: column;
+  }
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 14px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-cancel {
+  background-color: $surface-oxford-blue-secondary;
+  color: $text-primary;
+}
+
+.btn-change {
+  background-color: $text-negative-secondary;
+  color: $text-negative-primary;
+}
+
+.btn-change:not(:disabled) {
+  background-color: $text-negative-additional-blue;
+}
+@media (max-width: 880px) {
+  .address-form {
+    .form-row {
+      flex-direction: column;
+    }
+  }
+}
+
+// Spinner animation
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Small spinner for button
+.spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+// Saving content styles
+.saving-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

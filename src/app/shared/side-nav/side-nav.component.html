@@ -1,0 +1,161 @@
+<div class="sidenav-container" [class.collapsed]="isCollapsed" [class.mobile-nav-open]="isMobileNavOpen">
+    <div class="logo-container">
+        <app-logo *ngIf="!isCollapsed"></app-logo>
+        <img *ngIf="isCollapsed" src="/assets/images/sidebar/logo-small.svg" alt="Small Logo" class="small-logo">
+        <button class="close-menu-button" (click)="toggleCollapse()">
+            <img [src]="isCollapsed ? '/assets/images/sidebar/chevron-right.svg' : '/assets/images/sidebar/chevron-left.svg'" alt="Toggle menu">
+        </button>
+    </div>
+    <div class="menu-container">
+        <div class="menu-section">
+            <div class="menu-title-container">
+                <span class="menu-title" *ngIf="!isCollapsed">TRACK</span>
+                <span class="menu-title" *ngIf="isCollapsed">TR...</span>
+            </div>
+            <ul class="menu-items">
+                <li class="menu-item" routerLinkActive="active">
+                    <a routerLink="/dashboard" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/dashboard-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/analytics-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Analytics</span>
+                    </a>
+                </li>
+                <li class="menu-item" routerLinkActive="active">
+                    <a routerLink="/package" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/packages-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Packages</span>
+                    </a>
+                </li>
+                <li class="menu-item" routerLinkActive="active">
+                    <a routerLink="/orders" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/orders-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Orders</span>
+                    </a>
+                </li>
+                <li class="menu-item" routerLinkActive="active">
+                    <a routerLink="/appointments" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/appointments-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Appointments</span>
+                    </a>
+                </li>
+                <li class="menu-item" routerLinkActive="active">
+                    <a routerLink="/customer" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/customers-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Customers</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="divider"></div>
+        <div class="menu-section">
+            <div class="menu-title-container">
+                <span class="menu-title" *ngIf="!isCollapsed">OPERATIONS</span>
+                <span class="menu-title" *ngIf="isCollapsed">OPS</span>
+            </div>
+            <ul class="menu-items" >
+                <li class="menu-item" routerLinkActive="active">
+                    <a routerLink="/campaign" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/crm-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Campaign Hub</span>
+                    </a>
+                </li>
+                <li class="menu-item" routerLinkActive="active">
+                    <a routerLink="/fleet" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/fleet-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Fleet Management</span>
+                    </a>
+                </li>
+                <li class="menu-item" routerLinkActive="active">
+                    <a routerLink="/employee" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/employee-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Employee Tracking</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="divider"></div>
+        <div class="menu-section">
+            <div class="menu-title-container">
+                <span class="menu-title">OTHER</span>
+            </div>
+            <ul class="menu-items">
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/website-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Car Wash Website</span>
+                    </a>
+                </li>
+                <li class="menu-item" routerLinkActive="active">
+                    <a routerLink="/settings" class="menu-link">
+                        <span class="menu-icon">
+                            <img src="/assets/images/sidebar/settings-icon.svg" alt="">
+                        </span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="divider mobile-view"></div>
+        <!-- User Profile Section -->
+        <div class="user-profile-section mobile-view">
+            <div class="user-profile-content">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img *ngIf="hasProfileImage" [src]="getProfileImage()" [alt]="userName" class="avatar-image">
+                        <div *ngIf="!hasProfileImage" class="avatar-initials">{{ initials }}</div>
+                    </div>
+                    <div class="user-details" *ngIf="!isCollapsed">
+                        <div class="user-name">{{ userName }}</div>
+                        <div class="user-role">{{ userRole }}</div>
+                    </div>
+                </div>
+                <button class="edit-profile-btn" *ngIf="!isCollapsed" (click)="onEditProfile()">
+                    <svg width="16" height="19" viewBox="0 0 16 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 16.5V14.8333C1 13.9493 1.35119 13.1014 1.97631 12.4763C2.60143 11.8512 3.44928 11.5 4.33333 11.5H7.25M2.66667 4.83333C2.66667 5.71739 3.01786 6.56524 3.64298 7.19036C4.2681 7.81548 5.11595 8.16667 6 8.16667C6.88406 8.16667 7.7319 7.81548 8.35702 7.19036C8.98214 6.56524 9.33333 5.71739 9.33333 4.83333C9.33333 3.94928 8.98214 3.10143 8.35702 2.47631C7.7319 1.85119 6.88406 1.5 6 1.5C5.11595 1.5 4.2681 1.85119 3.64298 2.47631C3.01786 3.10143 2.66667 3.94928 2.66667 4.83333ZM11.35 12.0083C11.5125 11.8458 11.7054 11.7169 11.9178 11.629C12.1301 11.541 12.3577 11.4957 12.5875 11.4957C12.8173 11.4957 13.0449 11.541 13.2572 11.629C13.4696 11.7169 13.6625 11.8458 13.825 12.0083C13.9875 12.1708 14.1164 12.3638 14.2044 12.5761C14.2923 12.7884 14.3376 13.016 14.3376 13.2458C14.3376 13.4757 14.2923 13.7032 14.2044 13.9156C14.1164 14.1279 13.9875 14.3208 13.825 14.4833L11 17.3333H8.5V14.8333L11.35 12.0083Z" stroke="#717683" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                        
+                </button>
+            </div>
+        </div>
+
+        <!-- Logout Section -->
+        <div class="logout-section mobile-view" (click)="onLogout()">
+            <div class="logout-content">
+                <div class="logout-icon-container">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.83268 4.99967C4.82134 5.85365 4.09682 6.99776 3.75721 8.27712C3.41759 9.55648 3.47929 10.9093 3.93394 12.1524C4.38859 13.3956 5.21423 14.469 6.29911 15.2274C7.38398 15.9858 8.67568 16.3925 9.99935 16.3925C11.323 16.3925 12.6147 15.9858 13.6996 15.2274C14.7845 14.469 15.6101 13.3956 16.0648 12.1524C16.5194 10.9093 16.5811 9.55648 16.2415 8.27712C15.9019 6.99776 15.1774 5.85365 14.166 4.99967M9.99935 3.33301V9.99967" stroke="#DA1E28" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        
+                </div>
+                <div class="logout-text-container" *ngIf="!isCollapsed">
+                    <span class="logout-text">Logout</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

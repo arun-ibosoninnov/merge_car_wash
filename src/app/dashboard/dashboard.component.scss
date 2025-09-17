@@ -1,0 +1,1921 @@
+.setting{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    @media screen and (max-width: 880px) {
+      flex-direction: column;
+     }
+   
+  }
+  
+  
+  .tab-content-wrapper {
+    width: 100%;
+  }
+  
+  .tab-panel {
+    width: 100%;
+    min-height: 500px;
+  }
+  
+  
+  app-tab-view{
+      width: 100%;
+      margin-top: 24px;
+  }
+  
+  // Revenue Dashboard Header Styles
+  .revenue-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+  
+  .header-left {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .title-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+  
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .revenue-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.26;
+    color: #15172E;
+    margin: 0;
+    white-space: nowrap;
+  }
+  
+  .migration-tag {
+    display: flex;
+    align-items: center;
+    gap: 3.5px;
+    padding: 3.5px 8px;
+    height: 23px;
+    background-color: #CAF1D8;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  
+  .tag-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #188A42;
+    text-align: center;
+  }
+  
+  .revenue-description {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #555963;
+    margin: 0;
+    width: 100%;
+  }
+  
+  .header-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  
+  .today-dropdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 20px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid #A0A6D4;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background-color: #f8f9fa;
+      border-color: #15172E;
+    }
+    
+    &:focus {
+      outline: none;
+      border-color: #15172E;
+      box-shadow: 0 0 0 2px rgba(21, 23, 46, 0.1);
+    }
+    
+    span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: #15172E;
+      white-space: nowrap;
+      text-transform: capitalize;
+    }
+    
+    svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      
+      &.rotated {
+        transform: rotate(180deg);
+      }
+    }
+  }
+  
+  // Dropdown Styles
+  .dropdown-container {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 210px;
+    background: #FFFFFF;
+    border: 1px solid #E9EAEC;
+    border-radius: 5px;
+    box-shadow: 0px 2px 6px 0px rgba(16, 24, 40, 0.06);
+    z-index: 1000;
+    overflow: hidden;
+    animation: slideDown 0.2s ease-out;
+
+    @media (max-width: 768px) {
+      right: unset;
+    }
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .dropdown-header {
+    padding: 15px 15px 0px 15px;
+    border-bottom: none;
+  }
+  
+  .dropdown-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #555963;
+    display: block;
+    margin-bottom: 15px;
+  }
+  
+  .dropdown-options {
+    padding: 0px 15px 16px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 250px;
+    overflow: auto;
+  }
+  
+  .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    padding: 4px 0;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+  
+  .radio-button {
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    border: 2px solid #D1D5DB;
+    background: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    
+    &.selected {
+      border-color: #15172E;
+      background: #15172E;
+    }
+  }
+  
+  .radio-inner {
+    width: 12px;
+    height: 12px;
+    background: #FFFFFF;
+    border-radius: 6px;
+  }
+  
+  .radio-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #717683;
+    transition: all 0.2s ease;
+    
+    &.selected {
+      font-weight: 500;
+      color: #15172E;
+    }
+  }
+  
+  // Responsive design for dropdown
+  @media screen and (max-width: 480px) {
+    .dropdown-menu {
+      width: 280px;
+      right: unset;
+    }
+  }
+  
+  // Dashboard Statistics Cards Styles
+  .dashboard-stats-container {
+    margin-top: 24px;
+    width: 100%;
+  }
+  
+  .dashboard-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+  
+  // Customer Dashboard Styles
+  .customer-dashboard {
+    width: 100%;
+  }
+  
+  .customer-dashboard-stats-container {
+   
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .customer-stats-grid-top {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+  
+  .service-optin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+  
+  // Dashboard Content Styles
+  .dashboard-content {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+  }
+  
+  .dashboard-row {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    
+    @media screen and (max-width: 1024px) {
+      flex-direction: column;
+    }
+  }
+  
+  // Common Card Styles
+  .top-selling-card,
+  .donut-chart-card,
+  .line-chart-card {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 20px;
+    border: none;
+    box-shadow: none;
+  }
+  
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .card-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #15172E;
+    margin: 0;
+  }
+  
+  .info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+  
+  // Top Selling Service Card
+  .top-selling-card {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 300px;
+    
+    @media screen and (min-width: 1025px) {
+      width: auto;
+      flex: 0 0 400px;
+    }
+  }
+  
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .service-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .service-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+  }
+  
+  .service-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.26;
+    color: #101223;
+    margin: 0;
+    flex: 1;
+  }
+  
+  .units-sold {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.26;
+    color: #079271;
+    margin: 0;
+  }
+  
+  .revenue-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 4px;
+  }
+  
+  .revenue-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #555963;
+  }
+  
+  .units-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #555963;
+  }
+  
+  // Donut Chart Card
+  .donut-chart-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 495px;
+    margin-top: 24px;
+    
+    .card-header {
+      margin-bottom: 12px;
+    }
+  }
+  
+  .chart-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    position: relative;
+  }
+  
+  .donut-chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    // width: 260px;
+    // height: 260px;
+    flex-shrink: 0;
+  }
+  
+  .donut-chart {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  .chart-legends {
+    display: flex
+    ;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        width: 100%;
+        margin-top: 24px;
+  }
+  
+  .legend-group {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+  }
+  
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    
+    &.basic-wash {
+      background-color: #76DB9B;
+    }
+    
+    &.premium-wash {
+      background-color: #FF8780;
+    }
+    
+    &.detail-service {
+      background-color: #8183F4;
+    }
+    
+    &.membership {
+      background-color: #C996FA;
+    }
+    
+    &.add-ons {
+      background-color: #F38EC0;
+    }
+  }
+  
+  .legend-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #717683;
+  }
+  
+  // Line Chart Card
+  .line-chart-card {
+    width: 50%;
+    min-height: 400px;
+    padding: 20px 0px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  
+    @media screen and (max-width: 1024px) {
+      width: 100%;
+    }
+    
+    .card-header {
+      padding: 0 16px 0 0;
+      margin-bottom: 24px;
+    }
+  }
+  
+  .line-chart-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 350px;
+    padding-right: 20px;
+  }
+  
+  .line-chart {
+    width: 100% !important;
+    height: 100% !important;
+    div{
+      height:100%;
+    
+      canvas{
+        height:100%;
+      }
+    }
+  }
+  
+  // Responsive adjustments
+  @media screen and (max-width: 768px) {
+    .dashboard-content {
+      margin-top: 16px;
+      gap: 16px;
+    }
+    
+    .dashboard-row {
+      gap: 16px;
+    }
+    
+    .top-selling-card,
+    .donut-chart-card,
+    .line-chart-card {
+      padding: 16px;
+      position: relative;
+    }
+    
+    .service-name,
+    .units-sold {
+      font-size: 22px;
+    }
+    
+    .donut-chart-wrapper {
+      // width: 220px;
+      // height: 220px;
+    }
+    
+    .chart-legends {
+      gap: 15px;
+    }
+    
+    .legend-group {
+      gap: 8px;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .service-details {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    
+    .revenue-info {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    
+    .donut-chart-wrapper {
+      width: 200px;
+      height: 200px;
+    }
+    
+    .chart-legends {
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .legend-group {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  }
+  .dashboard-row-left{
+    width: 50%;
+  
+    @media screen and (max-width: 1024px) {
+      width: 100%;
+    }
+  }
+  
+  // Revenue Full-width chart (Revenue tab)
+  .revenue-fullwidth-section {
+    margin-top: 24px;
+    width: 100%;
+  }
+  
+  .revenue-fullwidth-card {
+    width: 100%;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px 16px 32px;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative; 
+    min-height: 400px;
+  }
+  
+  .revenue-fullwidth-chart-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 330px;
+    padding: 0 24px 0 0;
+  }
+  
+  .revenue-fullwidth-chart {
+    width: 100% !important;
+    height: 100% !important;
+    div {
+      height: 100%;
+      canvas { height: 100%; }
+    }
+  }
+  
+  @media screen and (max-width: 768px) {
+    .revenue-fullwidth-card { padding: 16px 12px 24px; }
+    .revenue-fullwidth-chart-wrapper { min-height: 220px; padding: 0 12px 0 0; }
+  }
+  
+  // Customer Dashboard Charts Styles
+  .customer-charts-section {
+    // margin-top: 24px;
+    width: 100%;
+  }
+  
+  .customer-charts-row {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    
+    @media screen and (max-width: 1024px) {
+      flex-direction: column;
+    }
+  }
+  
+  // Customer Line Chart Card
+  .customer-line-chart-card {
+    flex: 1;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px 16px;
+    border: none;
+    box-shadow: none;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 50%;
+    position: relative;
+  
+    @media screen and (max-width: 1024px) {
+      width: 100%;
+    }
+    
+    .card-header {
+      margin-bottom: 0;
+    }
+  }
+  
+  .customer-line-chart-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 268px;
+    padding: 0 5px 0 31px;
+  }
+  
+  .customer-line-chart {
+    width: 100% !important;
+    height: 100% !important;
+    
+    div {
+      height: 100%;
+      
+      canvas {
+        height: 100%;
+      }
+    }
+  }
+  
+  .customer-chart-legends {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    padding: 10px 39px;
+  }
+  
+  .customer-legend-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .customer-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+  }
+  
+  .customer-legend-line {
+    width: 16px;
+    height: 2px;
+    border-radius: 1px;
+    
+    &.new-customers {
+      background-color: #8183F4;
+    }
+    
+    &.returning-customers {
+      background-color: #FF8780;
+    }
+  }
+  
+  .customer-legend-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #717683;
+  }
+  
+  // Customer Donut Chart Card
+  .customer-donut-chart-card {
+    flex: 1;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px 16px;
+    border: none;
+    box-shadow: none;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    
+    .card-header {
+      margin-bottom: 20px;
+    }
+  }
+  
+  .customer-chart-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 32px 0px 0px;
+  }
+  
+  .customer-donut-chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 260px;
+    // height: 260px;
+    flex-shrink: 0;
+  }
+  
+  .customer-donut-chart {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  .customer-donut-legends {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .customer-donut-legend-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  
+  .customer-donut-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+  }
+  
+  .customer-donut-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    
+    &.seven-plus-visits {
+      background-color: #8183F4;
+    }
+    
+    &.four-six-visits {
+      background-color: #FF8780;
+    }
+    
+    &.two-three-visits {
+      background-color: #F2D066;
+    }
+    
+    &.one-visit {
+      background-color: #76DB9B;
+    }
+  }
+  
+  .customer-donut-legend-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #717683;
+  }
+  
+  // Responsive adjustments for customer charts
+  @media screen and (max-width: 768px) {
+    .customer-charts-row {
+      gap: 16px;
+    }
+    
+    .customer-line-chart-card,
+    .customer-donut-chart-card {
+      padding: 16px;
+      min-height: 380px;
+    }
+    
+    .customer-line-chart-wrapper {
+      padding: 0;
+      min-height: 240px;
+    }
+    
+    .customer-donut-chart-wrapper {
+      width: 220px;
+      // height: 220px;
+    }
+    
+    .customer-chart-legends {
+      padding: 0 20px;
+    }
+    
+    .customer-legend-group {
+      gap: 10px;
+    }
+    
+    .customer-donut-legend-group {
+      gap: 8px;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .customer-donut-chart-wrapper {
+      width: 200px;
+      height: 200px;
+    }
+    
+    .customer-donut-legend-group {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+  
+  // Monthly Customer Acquisition Bar Chart Styles
+  .monthly-acquisition-section {
+    // margin-top: 24px;
+    width: 100%;
+  }
+  
+  .monthly-acquisition-card {
+    width: 100%;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px 16px 40px;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    min-height: 400px;
+    
+    .card-header {
+      margin-bottom: 0;
+    }
+  }
+  
+  .monthly-acquisition-chart-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 330px;
+    padding: 0 24px 0 0;
+  }
+  
+  .monthly-acquisition-chart {
+    width: 100% !important;
+    height: 100% !important;
+    
+    div {
+      height: 100%;
+      
+      canvas {
+        height: 100%;
+      }
+    }
+  }
+  
+  .monthly-acquisition-legends {
+    display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        padding: 10px 15px;
+  }
+  
+  .monthly-acquisition-legend-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  
+  .monthly-acquisition-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+  }
+  
+  .monthly-acquisition-legend-box {
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    border: 1px solid #FFFFFF;
+    flex-shrink: 0;
+    
+    &.new-customers-bar {
+      background-color: #8183F4;
+    }
+    
+    &.returning-customers-bar {
+      background-color: #FF8780;
+    }
+  }
+  
+  .monthly-acquisition-legend-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.21;
+    color: rgba(0, 0, 0, 0.7);
+  }
+  
+  // Responsive adjustments for monthly acquisition chart
+  @media screen and (max-width: 768px) {
+    .monthly-acquisition-card {
+      padding: 16px 12px 32px;
+      // min-height: auto;
+    }
+    
+    .monthly-acquisition-chart-wrapper {
+      padding: 0 16px 0 0;
+      min-height: 200px;
+    }
+    
+    .monthly-acquisition-legends {
+      padding: 0 12px;
+    }
+    
+    .monthly-acquisition-legend-group {
+      gap: 10px;
+      padding: 0 4px;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .monthly-acquisition-chart-wrapper {
+      padding: 0 8px 0 0;
+      min-height: 180px;
+    }
+    
+    .monthly-acquisition-legend-group {
+      gap: 8px;
+      padding: 0;
+    }
+  }
+  
+  // Car Wash Dashboard Styles
+  .carwash-dashboard {
+    width: 100%;
+  }
+  
+  .carwash-stats-container {
+    // margin-top: 24px;
+    width: 100%;
+  }
+  
+  .carwash-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+  
+  // Car Wash Charts Section
+  .carwash-charts-section {
+    // margin-top: 24px;
+    width: 100%;
+  }
+  
+  .carwash-charts-row {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    
+    @media screen and (max-width: 1024px) {
+      flex-direction: column;
+    }
+  }
+  
+  // Car Wash Line Chart Card
+  .carwash-line-chart-card {
+    flex: 1;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px 16px;
+    border: none;
+    box-shadow: none;
+    min-height: 455px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 50%;
+    position: relative;
+  
+    @media screen and (max-width: 1024px) {
+      width: 100%;
+    }
+    
+    .card-header {
+      margin-bottom: 0;
+    }
+  }
+  
+  .carwash-line-chart-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 362px;
+    padding: 0 5px 0 31px;
+  }
+  
+  .carwash-line-chart {
+    width: 100% !important;
+    height: 100% !important;
+    
+    div {
+      height: 100%;
+      
+      canvas {
+        height: 100%;
+      }
+    }
+  }
+  
+  // Car Wash Donut Chart Card
+  .carwash-donut-chart-card {
+    flex: 1;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px 16px;
+    border: none;
+    box-shadow: none;
+    min-height: 455px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    
+    .card-header {
+      margin-bottom: 20px;
+    }
+  }
+  
+  .carwash-chart-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 32px 10px 10px;
+  }
+  
+  .carwash-donut-chart-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 260px;
+    // height: 260px;
+    flex-shrink: 0;
+  }
+  
+  .carwash-donut-chart {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  .carwash-donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+  }
+  
+  .total-washes-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #717683;
+    margin: 0;
+  }
+  
+  .total-washes-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #717683;
+    margin: 0;
+  }
+  
+  .carwash-donut-legends {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .cardwas-alignment{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+  }
+  
+  .carwash-donut-legend-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    row-gap: 4px;
+  }
+  
+  .carwash-donut-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+  }
+  
+  .carwash-donut-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    
+    &.basic-wash {
+      background-color: #76DB9B;
+    }
+    
+    &.premium-wash {
+      background-color: #FF8780;
+    }
+    
+    &.deluxe-wash {
+      background-color: #8183F4;
+    }
+    
+    &.full-detail {
+      background-color: #C996FA;
+    }
+  }
+  
+  .carwash-donut-legend-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #717683;
+  }
+  
+  // Responsive adjustments for car wash charts
+  @media screen and (max-width: 768px) {
+    .carwash-charts-row {
+      gap: 16px;
+    }
+    
+    .carwash-line-chart-card,
+    .carwash-donut-chart-card {
+      padding: 16px;
+      min-height: 400px;
+    }
+    
+    .carwash-line-chart-wrapper {
+      padding: 0;
+      min-height: 280px;
+    }
+    
+    .carwash-donut-chart-wrapper {
+      // width: 220px;
+      // height: 220px;
+    }
+    
+    .carwash-donut-legend-group {
+      gap: 8px;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .carwash-donut-chart-wrapper {
+      width: 200px;
+      height: 200px;
+    }
+    
+    .carwash-donut-legend-group {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+  
+  // Campaign Management Dashboard Styles
+  .campaign-dashboard {
+    width: 100%;
+  }
+  
+  .campaign-stats-container {
+    // margin-top: 24px;
+    width: 100%;
+  }
+  
+  .campaign-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+  
+  // Campaign Filter Section
+  .campaign-filter-section {
+    margin-top: 24px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .campaign-filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+    flex-wrap: wrap;
+    
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+  
+  .filter-title-section {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .filter-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.26;
+    color: #15172E;
+    margin: 0;
+  }
+  
+  .campaign-filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .campaign-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  
+    @media screen and (max-width: 768px) {
+      
+      align-items: flex-start;
+     
+    }
+  }
+  
+  .filter-dropdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 20px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid #A0A6D4;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 160px;
+    
+    &:hover {
+      background-color: #f8f9fa;
+      border-color: #15172E;
+    }
+    
+    &:focus {
+      outline: none;
+      border-color: #15172E;
+      box-shadow: 0 0 0 2px rgba(21, 23, 46, 0.1);
+    }
+    
+    span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: #15172E;
+      white-space: nowrap;
+    }
+    
+    svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      
+      &.rotated {
+        transform: rotate(180deg);
+      }
+    }
+  }
+  
+  // Campaign Bottom Statistics
+  .campaign-bottom-stats {
+    width: 100%;
+  }
+  
+  .campaign-bottom-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+  
+  // Campaign Charts Section
+  .campaign-charts-section {
+    // margin-top: 24px;
+    width: 100%;
+  }
+  
+  .campaign-charts-row {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    
+    @media screen and (max-width: 1024px) {
+      flex-direction: column;
+    }
+  }
+  
+  // Campaign Trend Chart Card
+  .campaign-trend-chart-card {
+    // flex: 1;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px 16px;
+    border: none;
+    box-shadow: none;
+    min-height: 455px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 50%;
+    max-width: 50%;
+    flex-basis: 50%;
+  
+    @media screen and (max-width: 1024px) {
+      width: 100%;
+      max-width: 100%;
+      flex-basis: 100%;
+    }
+    
+    .card-header {
+      margin-bottom: 0;
+    }
+  }
+  
+  .campaign-trend-chart-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 362px;
+    padding: 0 5px 0 31px;
+  }
+  
+  .campaign-trend-chart {
+    width: 100% !important;
+    height: 100% !important;
+    
+    div {
+      height: 100%;
+      
+      canvas {
+        height: 100%;
+      }
+    }
+  }
+  
+  // Campaign Funnel Chart Card
+  .campaign-funnel-chart-card {
+    // flex: 1;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px 16px;
+    border: none;
+    box-shadow: none;
+    min-height: 455px;
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    max-width: 50%;
+    flex-basis: 50%;
+    
+    .card-header {
+      margin-bottom: 20px;
+    }
+  }
+  
+  .campaign-funnel-content {
+    // flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .funnel-metrics {
+    display: flex;
+    justify-content: flex-start;
+    gap: 32px;
+    width: 100%;
+    
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+  
+  .funnel-metric-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .metric-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #555963;
+  }
+  
+  .metric-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #15172E;
+    
+    &.conversion-rate {
+      color: #079271;
+    }
+  }
+  
+  .funnel-chart-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 258px;
+    width: 100%;
+    margin-top: 8px;
+    
+    .campaign-funnel-chart {
+      width: 100%;
+      height: 258px;
+      
+      canvas {
+        max-height: 258px !important;
+      }
+    }
+  }
+  
+  .funnel-visualization {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+    margin-top: 20px;
+    
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+  
+  .funnel-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+  
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    border-radius: 16px;
+    border: 1px solid #E9EAEC;
+    background: #FFFFFF;
+    min-width: 80px;
+    height: 32px;
+    
+    &.stage-sent {
+      background: #FFFFFF;
+      border-color: #E9EAEC;
+    }
+    
+    &.stage-opened {
+      background: #FFFFFF;
+      border-color: #E9EAEC;
+    }
+    
+    &.stage-conversions {
+      background: #FFFFFF;
+      border-color: #E9EAEC;
+    }
+  }
+  
+  .stage-value {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #15172E;
+    
+    .stage-conversions & {
+      color: #079271;
+    }
+  }
+  
+  .stage-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #555963;
+    text-align: center;
+  }
+  
+  // Responsive adjustments for campaign charts
+  @media screen and (max-width: 768px) {
+    .campaign-charts-row {
+      gap: 16px;
+    }
+    
+    .campaign-trend-chart-card,
+    .campaign-funnel-chart-card {
+      padding: 16px;
+      min-height: 400px;
+      max-width: 100%;
+      flex-basis: 100%;
+      width: 100%;
+    }
+    
+    .campaign-trend-chart-wrapper {
+      padding: 0;
+      min-height: 280px;
+    }
+    
+    .campaign-filter-controls {
+      width: 100%;
+    }
+    
+    .campaign-filter-row {
+      width: 100%;
+      justify-content: stretch;
+      
+      .filter-dropdown {
+        flex: 1;
+        min-width: auto;
+      }
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .campaign-filter-row {
+      flex-direction: column;
+      width: 100%;
+      
+      .filter-dropdown {
+        width: 100%;
+      }
+    }
+    
+    .funnel-visualization {
+      gap: 8px;
+    }
+    
+    .stage-bar {
+      min-width: 60px;
+      height: 28px;
+      padding: 4px 8px;
+    }
+  }
+  .no-data-message{
+  
+    color: #717683;
+    position: absolute;
+    left: 0;
+    top: -44px;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    width: max-content;
+    height: 27px;
+  
+  
+    svg{
+      vertical-align: text-top;}
+  }
+
+  // Empty State Styles (Figma Design)
+  .empty-state-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    padding: 40px 20px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    width: 100%;
+  }
+
+  .empty-state-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+    max-width: 400px;
+  }
+
+  .empty-state-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+    }
+  }
+
+  .empty-state-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .empty-state-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.26;
+    color: #15172E;
+    margin: 0;
+  }
+
+  .empty-state-description {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #555963;
+    margin: 0;
+    text-align: center;
+  }
+
+  // Responsive adjustments for empty state
+  @media screen and (max-width: 768px) {
+    .empty-state-container {
+      min-height: 400px;
+      padding: 32px 16px;
+    }
+
+    .empty-state-illustration img {
+      width: 150px;
+      height: 150px;
+    }
+
+    .empty-state-title {
+      font-size: 18px;
+    }
+
+    .empty-state-description {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .empty-state-container {
+      min-height: 350px;
+      padding: 24px 12px;
+    }
+
+    .empty-state-content {
+      gap: 20px;
+    }
+
+    .empty-state-illustration img {
+      width: 120px;
+      height: 120px;
+    }
+
+    .empty-state-title {
+      font-size: 16px;
+    }
+
+    .empty-state-description {
+      font-size: 12px;
+    }
+  }
+  

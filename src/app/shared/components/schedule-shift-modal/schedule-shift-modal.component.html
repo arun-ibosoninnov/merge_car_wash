@@ -1,0 +1,179 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onDocumentClick($event)">
+  <div class="modal-content">
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 class="modal-title">Schedule Shift</h2>
+        <button class="close-button" (click)="onClose()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M1 1L11 11M1 11L11 1" stroke="#555963" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <!-- Employees Section -->
+      <div class="form-section">
+        <label class="form-label">Employees</label>
+        <div class="dropdown-container">
+          <div class="dropdown-input" (click)="toggleEmployeesDropdown()">
+            <div class="input-content">
+              <span class="input-text">{{ getSelectedEmployeesText() }}</span>
+            </div>
+            <svg class="chevron-down" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M1 3.6L7 10.4L13 3.6" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          
+          <!-- Employees Dropdown -->
+          <div class="dropdown-menu employees-dropdown" *ngIf="showEmployeesDropdown">
+            <div class="dropdown-header">
+              <h3>Select Employees</h3>
+            </div>
+            
+            <!-- Select All Option -->
+            <div class="dropdown-option select-all-option" (click)="toggleSelectAll()">
+              <div class="checkbox-container">
+                <input 
+                  type="checkbox" 
+                  [checked]="isAllSelected()"
+                  (click)="$event.stopPropagation()"
+                  (change)="toggleSelectAll()"
+                  class="checkbox-input"
+                >
+                <div class="checkbox-custom" [ngClass]="{ 'checked': isAllSelected() }">
+                  <svg *ngIf="isAllSelected()" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2 6L5 9L10 3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="option-text">Select all</span>
+            </div>
+            
+            <!-- Employee List -->
+            <div class="employee-list">
+              <div 
+                class="dropdown-option employee-option" 
+                *ngFor="let employee of getFilteredEmployees()"
+                (click)="toggleEmployeeSelection(employee)"
+              >
+                <div class="checkbox-container">
+                  <input 
+                    type="checkbox" 
+                    [checked]="isEmployeeSelected(employee.id)"
+                    (click)="$event.stopPropagation()"
+                    (change)="toggleEmployeeSelection(employee)"
+                    class="checkbox-input"
+                  >
+                  <div class="checkbox-custom" [ngClass]="{ 'checked': isEmployeeSelected(employee.id) }">
+                    <svg *ngIf="isEmployeeSelected(employee.id)" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M2 6L5 9L10 3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="employee-avatar">
+                  <img *ngIf="employee.avatar" [src]="employee.avatar" [alt]="employee.name" class="avatar-image">
+                  <div *ngIf="!employee.avatar" class="avatar-placeholder">
+                    {{ getEmployeeInitials(employee.name) }}
+                  </div>
+                </div>
+                <span class="option-text">{{ employee.name }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shift Section -->
+      <div class="form-section">
+        <label class="form-label">Shift</label>
+        <div class="dropdown-container">
+          <div class="dropdown-input" (click)="toggleShiftDropdown()">
+            <div class="input-content">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M13 13L9.5 9.5M10.5 5.5C10.5 8.26142 8.26142 10.5 5.5 10.5C2.73858 10.5 0.5 8.26142 0.5 5.5C0.5 2.73858 2.73858 0.5 5.5 0.5C8.26142 0.5 10.5 2.73858 10.5 5.5Z" stroke="#6B7280" stroke-width="1"/>
+              </svg>
+              <span class="input-text">{{ getSelectedShiftText() }}</span>
+            </div>
+            <svg class="chevron-down" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M1 3.6L7 10.4L13 3.6" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          
+          <!-- Shift Dropdown -->
+          <div class="dropdown-menu" *ngIf="showShiftDropdown">
+            <div class="search-container">
+              <input 
+                type="text" 
+                placeholder="Search shifts..." 
+                [(ngModel)]="shiftSearchTerm"
+                class="search-input"
+                (click)="$event.stopPropagation()"
+              >
+            </div>
+            <div class="dropdown-options">
+              <div 
+                class="dropdown-option" 
+                *ngFor="let shift of getFilteredShifts()"
+                (click)="selectShift(shift)"
+              >
+                <span>{{ shift.name }}</span>
+                <svg *ngIf="scheduleData.shift === shift.id" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week Section -->
+      <div class="form-section">
+        <label class="form-label">Week</label>
+        <div class="week-container">
+          <div class="week-input">
+            <svg class="calendar-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1.4" y="1.83" width="11.2" height="11.2" rx="1" stroke="#555963" stroke-width="1.5"/>
+              <path d="M9.33 0.82V3.15M4.67 0.82V3.15" stroke="#555963" stroke-width="1.5"/>
+              <path d="M1.75 5.13H12.25" stroke="#555963" stroke-width="1.5"/>
+              <path d="M4.9 6.3L9.1 10.5" stroke="#15172E" stroke-width="1.3"/>
+            </svg>
+            <span class="week-text">{{ weekRange }}</span>
+          </div>
+          <div class="week-navigation">
+            <button class="nav-button" (click)="navigateWeek('prev')">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M10.4 1L3.6 7L10.4 13" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="nav-button" (click)="navigateWeek('next')">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M3.6 1L10.4 7L3.6 13" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <div class="footer-content">
+        <button class="btn btn-secondary" (click)="onClose()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 4L12 12M4 12L12 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Cancel</span>
+        </button>
+        <button class="btn btn-primary" (click)="onSave()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Save</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

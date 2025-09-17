@@ -1,0 +1,219 @@
+.package-card-grid {
+    border: 1px solid #E9EAEC;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    // display: inline-block;
+    width: 100%;
+    margin-bottom: 24px;
+    break-inside: avoid;
+  }
+  
+  .card-header-grid {
+    // background: linear-gradient(100.43deg, #D24074 2.33%, #1268C3 93.93%);
+    padding: 16px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    color: white;
+    padding-top: 50px;
+  }
+  
+  .status-indicator-grid {
+    background: #22C55E;
+    border-radius: 6px;
+    padding: 4px 6px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  
+  .status-text-grid {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+  }
+  
+  .package-title-grid {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  
+  .package-subtitle-grid {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 6px;
+  }
+  
+  .card-tabs-grid {
+    display: flex;
+    border-bottom: 1px solid #F3F5F9;
+  }
+  
+  .tab-grid {
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #6B7280;
+    cursor: pointer;
+    transition: color 0.2s ease, border-bottom 0.2s ease;
+    
+    &:hover {
+      color: #15172E;
+    }
+  }
+  
+  .active-tab-grid {
+    color: #15172E;
+    border-bottom: 2px solid #15172E;
+  }
+  
+  .card-content-grid {
+    padding: 20px 16px;
+    flex-grow: 1;
+  }
+  
+  .price-section-grid {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E9EAEC;
+    margin-bottom: 20px;
+    gap: 50px;
+    flex-wrap: wrap;
+  }
+
+  .price-column-grid {
+      display: flex;
+      flex-direction: column;
+  }
+  
+  .price-title-grid {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: #A7ABB3;
+    margin-bottom: 4px;
+  }
+  
+  .price-values-grid {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-direction: column;
+  }
+  
+  .current-price-grid {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: #555963;
+  }
+  
+  .original-price-grid {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: #717683;
+    text-decoration: line-through;
+  }
+  
+  .price-note-grid {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    color: #717683;
+    margin-top: -20px;
+    flex-basis: 100%;
+    // margin-bottom: 24px;
+    width: 100%;
+  }
+  
+  .details-section-grid {
+    display: flex;
+    gap: 32px;
+    flex-direction: column;
+  }
+  
+  .details-column-grid,
+  .locations-column-grid {
+    width: 100%;
+  }
+  
+  .details-title-grid {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #15172E;
+    margin-bottom: 12px;
+  }
+  
+  .details-list-grid,
+  .locations-list-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #555963;
+  }
+  
+  .details-list-grid li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  
+  .locations-list-grid{
+  display: flex
+;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 6px;
+  li {
+    margin-bottom: 8px;
+  }}
+  
+  .card-footer-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #F3F5F9;
+    padding: 16px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+  }
+  
+  .footer-icon-grid {
+    cursor: pointer;
+  }
+  
+  .footer-icon-grid img {
+    width: 20px;
+    height: 20px;
+  }
+  
+  ul {
+    padding-inline-start: 0 !important;
+  }
+  
+
+  .cdk-column-name{
+    width: 30% !important;
+  }
+  
+  .cdk-column-type, .cdk-column-price, .cdk-column-locations{
+    width: 15% !important;
+  }
+  
+  .cdk-column-status{
+    width: 10% !important;
+  }
+  
+  .cdk-column-action{
+    width: 15% !important;
+  }

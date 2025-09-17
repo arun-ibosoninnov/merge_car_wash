@@ -1,0 +1,69 @@
+.top-panel {
+    display: flex;
+    justify-content: stretch;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  
+    &.card-1 {
+      background: linear-gradient(to bottom, #a3c7ff, #5186d9);
+    }
+  
+    &.card-2 {
+      background: linear-gradient(to bottom, #afa5f6, #8878f2);
+    }
+  
+    &.card-3 {
+      background: linear-gradient(to bottom, #f6be8e, #d78b49);
+    }
+  
+    .frame-1000007848 {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-grow: 1;
+    }
+  
+    .frame-1171276196 {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-self: stretch;
+    }
+  
+    .total-customers {
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 1.5em;
+    }
+  
+    .frame-1000007572 {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-self: stretch;
+    }
+  
+    .count {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 1.26em;
+    }
+  
+    .image-18 {
+      position: absolute;
+      width: 105px;
+      height: 163px;
+      right: -2px;
+      top: -2px;
+      background-image: url("/assets/images/frame-1000005659.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+  }

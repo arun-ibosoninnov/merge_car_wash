@@ -1,0 +1,64 @@
+<div class="vehicles-container">
+  <!-- Header Section -->
+  <div class="vehicles-header">
+    <h3 class="vehicles-title">Vehicles</h3>
+    <button class="add-vehicle-btn" (click)="onAddVehicle()">
+      <img src="assets/images/customer/plus.svg" alt="Add" class="btn-icon">
+      <span class="btn-text">Add Vehicle</span>
+    </button>
+  </div>
+
+  <!-- Add Vehicle Card -->
+  <app-add-vehicle-card 
+    [isVisible]="showAddVehicleCard"
+    [customerId]="customer?.id || ''"
+    [editMode]="editMode"
+    [vehicleToEdit]="vehicleToEdit"
+    (vehicleAdded)="onVehicleAdded($event)"
+    (vehicleUpdated)="onVehicleUpdated($event)"
+    (cardClosed)="onCardClosed()">
+  </app-add-vehicle-card>
+
+  <!-- Loading State -->
+  <div class="vehicles-content" *ngIf="loading">
+    <div class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Loading vehicles...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div class="vehicles-content" *ngIf="error && !loading">
+    <div class="error-state">
+      <p class="error-message">{{ error }}</p>
+      <button class="retry-btn" (click)="loadVehicles()">Try Again</button>
+    </div>
+  </div>
+
+  <!-- Vehicle Cards -->
+  <div class="vehicles-content" *ngIf="!loading && !error">
+    <app-vehicle-card 
+      *ngFor="let vehicle of vehicles" 
+      [vehicle]="vehicle"
+      (editVehicle)="onEditVehicle($event)"
+      (deleteVehicle)="onDeleteVehicle($event)"
+      [totalVehicles]="vehicles.length"
+      (showDeleteModal)="onShowDeleteModal($event)" class="vehicle-card-item">
+    </app-vehicle-card>
+    
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="vehicles.length === 0 && !showAddVehicleCard">
+      <p>No vehicles found for this customer.</p>
+      <p class="empty-hint">Click "Add Vehicle" to add the first vehicle.</p>
+    </div>
+  </div>
+
+  <!-- Delete Vehicle Modal -->
+  <app-delete-vehicle-modal
+    [isVisible]="showDeleteModal"
+    [isLoading]="isDeleting"
+    [vehicle]="vehicleToDelete"
+    (close)="onCloseDeleteModal()"
+    (confirm)="onConfirmDelete($event)">
+  </app-delete-vehicle-modal>
+</div>

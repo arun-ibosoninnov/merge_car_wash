@@ -1,0 +1,4 @@
+<div class="package-grid-container">
+    <app-package-grid-card *ngFor="let package of packages" [package]="package" (edit)="editPackage($event)" (delete)="deletePackage($event)" (duplicate)="duplicatePackage($event)"></app-package-grid-card>
+</div>
+  

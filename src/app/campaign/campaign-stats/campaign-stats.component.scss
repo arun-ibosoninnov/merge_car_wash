@@ -1,0 +1,126 @@
+.campaign-stats-container {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin: 24px 0 0 0;
+}
+
+.stat-card {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 20px;
+  min-height: 98px;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+}
+
+.text-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5em;
+  color: #15172E;
+}
+
+.value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.26em;
+  text-align: left;
+}
+
+.icon-section {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  flex-shrink: 0;
+  right: 0;
+}
+
+.icon-background {
+  position: absolute;
+  top: -5px;
+  right: -25px;
+  width: 169px;
+  height: 169px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon {
+    position: absolute;
+    top: 16px;
+    left: 30.5px;
+    width: 100%;
+ 
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+  .campaign-stats-container {
+    flex-wrap: wrap;
+  }
+  
+  .stat-card {
+    min-width: calc(50% - 6px);
+  }
+}
+
+@media (max-width: 768px) {
+  .campaign-stats-container {
+    flex-direction: column;
+  }
+  
+  .stat-card {
+    min-width: 100%;
+  }
+  
+  .card-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .icon-section {
+    width: 100%;
+    height: 120px;
+  }
+  
+  .icon-background {
+    position: relative;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .stat-icon {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
