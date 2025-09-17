@@ -131,11 +131,11 @@
             </div>
             <ul class="menu-items">
                 <li class="menu-item" *ngIf="isAdmin || hasPermission('canViewCRM')">
-                    <a href="#" class="menu-link">
+                    <a routerLink="/campaign" class="menu-link">
                         <span class="menu-icon">
                             <img src="/assets/images/sidebar/crm-icon.svg" alt="">
                         </span>
-                        <span class="menu-text" *ngIf="!isCollapsed">CRM</span>
+                        <span class="menu-text" *ngIf="!isCollapsed">Campaign Hub</span>
                     </a>
                 </li>
                 <li class="menu-item" routerLinkActive="active" *ngIf="isAdmin || hasPermission('canManageFleet')">

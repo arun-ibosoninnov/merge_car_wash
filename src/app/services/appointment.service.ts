@@ -40,11 +40,16 @@ export class AppointmentService {
 
   // Get appointment statistics (today's, completed, pending counts)
   getAppointmentStats(): Observable<any> {
-    return this.apiService.get('appointment/stats');
+    return this.apiService.get('appointment/statistics');
   }
 
   // Cancel appointment
   cancelAppointment(appointmentId: string, payload: any): Observable<any> {
     return this.apiService.put(`/appointment/${appointmentId}`, payload);
+  }
+
+  // Get appointment by ID
+  getAppointmentById(appointmentId: string): Observable<any> {
+    return this.apiService.get(`appointment/${appointmentId}`);
   }
 }
