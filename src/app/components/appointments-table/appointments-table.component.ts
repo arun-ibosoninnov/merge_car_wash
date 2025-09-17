@@ -56,6 +56,7 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
   @Input() currentLocation: string = '';
   @Input() selectedLocationLabels: string[] = [];
   @Input() activeNav: 'today' | 'upcoming' | 'past' = 'today';
+  @Input() showAddButton: boolean = true;
   @Output() addNewAppointment = new EventEmitter<void>();
   @Output() createAnotherAppointment = new EventEmitter<void>();
 
@@ -126,7 +127,7 @@ export class AppointmentsTableComponent implements OnInit, OnChanges, OnDestroy 
         image: 'assets/images/package/Illustrations.svg',
         title: 'No appointments to show',
         description: 'Start adding appointments to track all order appointments here.',
-        showAddButton: true
+        showAddButton: this.showAddButton
       };
     }
   }

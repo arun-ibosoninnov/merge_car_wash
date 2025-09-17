@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { RoleGuard } from './guards/role.guard';
+import { RoleService } from './services/role.service';
+import { UserRole } from './shared/types/role.interface';
 
 // Auth Components
 import { LoginComponent } from './auth/login/login.component';
@@ -17,9 +19,27 @@ import { OrdersComponent } from './orders/orders.component';
 import { EmployeeComponent } from './employee/employee.component';
 import { FleetComponent } from './fleet/fleet.component';
 import { AttendanceComponent } from './attendance/attendance.component';
-import { AppointmentsComponent } from './appointments/appointments.component';
+import { AdminAppointmentsComponent } from './appointments/admin-appointments.component';
+import { StaffAppointmentsComponent } from './appointments/staff-appointments.component';
 import { RewardsComponent } from './rewards/rewards.component';
 import { SalesComponent } from './sales/sales.component';
+
+// Conditional component function
+function getConditionalAppointmentsComponent() {
+  // Get user role from localStorage to avoid dependency injection issues
+  const userData = localStorage.getItem('userData');
+  if (userData) {
+    const parsedUserData = JSON.parse(userData);
+    const userRole = parsedUserData.role;
+    
+    if (userRole === UserRole.ADMIN) {
+      return AdminAppointmentsComponent;
+    }
+  }
+  
+  // Default to staff component
+  return StaffAppointmentsComponent;
+}
 
 export const routes: Routes = [
   // Public routes
@@ -77,7 +97,7 @@ export const routes: Routes = [
   // Protected routes - Shared (Admin & Staff)
   {
     path: 'appointments',
-    component: AppointmentsComponent,
+    component: getConditionalAppointmentsComponent(),
     canActivate: [AuthGuard, RoleGuard]
   },
   {

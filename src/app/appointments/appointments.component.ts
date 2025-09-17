@@ -15,12 +15,12 @@ import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-appointments',
+  selector: 'app-admin-appointments',
   imports: [SideNavComponent, HeaderComponent, AppointmentsCardsComponent, AppointmentsToolbarComponent, AppointmentsTableComponent, AppointmentsCalendarComponent, ScheduleAppointmentModalComponent, CommonModule],
-  templateUrl: './appointments.component.html',
-  styleUrl: './appointments.component.scss'
+  templateUrl: './admin-appointments.component.html',
+  styleUrl: './admin-appointments.component.scss'
 })
-export class AppointmentsComponent implements OnInit, OnDestroy {
+export class AdminAppointmentsComponent implements OnInit, OnDestroy {
   
   // Appointment data from service
   todaysAppointments: number = 0;

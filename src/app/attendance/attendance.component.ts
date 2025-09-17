@@ -15,7 +15,6 @@ import { MessageService } from 'primeng/api';
 
 // Constants
 const TOAST_AUTO_HIDE_DELAY = 3000;
-const WORK_HOURS_UPDATE_INTERVAL = 60000; // 1 minute
 const DEFAULT_HOURS = '0h 0m';
 const DEFAULT_BREAK_HOURS = '0m';
 const DEFAULT_CALENDAR_HOURS = '00:00';
@@ -91,11 +90,9 @@ export class AttendanceComponent implements OnInit, OnDestroy {
   showSuccessToast = false;
   toastType: ToastType = 'checkin';
 
-  // Time tracking
+  // Time tracking - display only API data
   currentWorkHours = DEFAULT_HOURS;
   currentBreakHours = DEFAULT_BREAK_HOURS;
-  hoursClocked = DEFAULT_HOURS;
-  breakHours = DEFAULT_BREAK_HOURS;
 
   // Calendar data
   attendanceData: AttendanceData[] = [];
@@ -314,9 +311,6 @@ export class AttendanceComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(isCheckedIn => {
         this.isCheckedIn = isCheckedIn;
-        if (isCheckedIn && this.currentAttendance) {
-          this.calculateWorkHours();
-        }
       });
 
     this.loadCurrentAttendanceStatus();
@@ -327,9 +321,6 @@ export class AttendanceComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-          if (response.status && response.data && response.data.length > 0) {
-            this.updateTodaysTotals(response.data);
-          }
           this.isInitialLoadComplete = true;
         },
         error: (error) => {
@@ -346,7 +337,6 @@ export class AttendanceComponent implements OnInit, OnDestroy {
         next: (response) => {
           if (response.status && response.data) {
             this.attendanceService.updateAttendanceStatus(response.data);
-            this.updateTodaysTotals([response.data]);
           }
           this.isInitialLoadComplete = true;
         },
@@ -418,35 +408,17 @@ export class AttendanceComponent implements OnInit, OnDestroy {
   }
 
   private updateCurrentTime(): void {
-    if (this.isCheckedIn) {
-      this.calculateWorkHours();
-    }
+    // No longer calculating work hours - display only API data
   }
 
   private updateHoursFromAttendance(attendance: AttendanceRecord): void {
-    if (attendance.work_hours) {
-      this.currentWorkHours = this.formatWorkHours(attendance.work_hours);
-    }
+    // Always display API data for work hours
+    this.currentWorkHours = this.formatWorkHours(attendance.work_hours);
     
-    if (attendance.break_hours && typeof attendance.break_hours === 'object') {
-      this.currentBreakHours = this.formatBreakHours(attendance.break_hours);
-    }
+    // Always display API data for break hours
+    this.currentBreakHours = this.formatBreakHours(attendance.break_hours);
   }
 
-  private updateTodaysTotals(attendanceRecords: AttendanceRecord[]): void {
-    const today = new Date().toISOString().split('T')[0];
-    const todaysRecord = attendanceRecords.find(record => 
-      record.date.split('T')[0] === today
-    );
-    
-    if (todaysRecord) {
-      this.hoursClocked = this.formatWorkHours(todaysRecord.work_hours);
-      this.breakHours = this.formatBreakHours(todaysRecord.break_hours);
-    } else {
-      this.hoursClocked = DEFAULT_HOURS;
-      this.breakHours = DEFAULT_BREAK_HOURS;
-    }
-  }
 
   private updateDailySummary(date: Date): void {
     const attendanceRecord = this.findAttendanceRecordForDate(date);
@@ -535,21 +507,6 @@ export class AttendanceComponent implements OnInit, OnDestroy {
     }
   }
 
-  private calculateWorkHours(): void {
-    if (!this.currentAttendance?.check_in) return;
-    
-    const now = new Date();
-    const checkInDate = new Date(this.currentAttendance.check_in);
-    const diffMs = now.getTime() - checkInDate.getTime();
-    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-    const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-    
-    this.currentWorkHours = `${diffHours}h ${diffMinutes}m`;
-    
-    if (this.isCheckedIn) {
-      setTimeout(() => this.calculateWorkHours(), WORK_HOURS_UPDATE_INTERVAL);
-    }
-  }
 
   // Utility methods
   private formatDateForComparison(date: Date): string {
