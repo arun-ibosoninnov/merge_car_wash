@@ -55,7 +55,10 @@ export class SettingsComponent implements AfterViewInit {
     if (this.userProfile?.role === 'admin') {
       return allTabs;
     }
-    return allTabs.filter((tab) => tab.name !== 'Account Settings');
+    // For staff users, only show User Profile and Help & Support
+    return allTabs.filter((tab) => 
+      tab.name === 'User Profile' || tab.name === 'Help & Support'
+    );
   }
 
   ngAfterViewInit() {

@@ -9,16 +9,7 @@
       <img *ngIf="tab.icon" [src]="tab.icon" [alt]="tab.name" />
       <span>{{ tab.name }}</span>
     </div>
-    <div class="toggle-container">
-      <span class="toggle-label">Hide Stats</span>
-      <div class="toggle-switch" [class.active]="hideStats" (click)="toggleHideStats()">
-        <div class="toggle-thumb"></div>
-      </div>
-    </div>
   </div>
-  
-  
-  
   <button
     class="scroll-button left"
     (click)="scrollLeft()"

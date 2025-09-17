@@ -1,0 +1,667 @@
+// CSS Variables for consistency
+:root {
+  --rewards-bg: #F2F3F0;
+  --text-primary: #15172E;
+  --text-secondary: #555963;
+  --border-color: #E9EAEC;
+  --border-hover: #D1D5DB;
+  --accent-blue: #3B82F6;
+  --accent-blue-hover: #2563EB;
+  --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-heavy: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rewards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 24px 24px 0;
+  background-color: var(--rewards-bg);
+  min-height: calc(100vh - 80px);
+  width: 100%;
+}
+
+// Header Section
+.rewards-header {
+  .header-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .title-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .page-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.26;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .page-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .lifetime-rewards-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 0 12px;
+    min-width: 200px;
+    justify-content: center;
+
+    .rewards-amount {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+
+      .trophy-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        
+        .trophy-image {
+          width: 30px;
+          height: 30px;
+          object-fit: contain;
+        }
+      }
+
+      .amount {
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 1.5;
+        color: #15172E;
+      }
+    }
+
+    .lifetime-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #555963;
+    }
+  }
+}
+
+// Reward Cards Section
+.reward-cards {
+  display: flex;
+  justify-content: stretch;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.reward-card {
+  flex: 1;
+  border-radius: 10px;
+  padding: 32px 24px;
+  position: relative;
+  overflow: hidden;
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    justify-content: space-between;
+  }
+
+  .card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.26;
+    color: white;
+    margin: 0;
+  }
+
+  .card-description {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.4;
+    color: white;
+    margin: 0;
+  }
+
+  .progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .progress-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .progress-track {
+      width: 128px;
+      height: 10px;
+      background: rgba(0, 0, 0, 0.26);
+      border-radius: 5px;
+      overflow: hidden;
+
+      .progress-fill {
+        height: 100%;
+        background: white;
+        border-radius: 5px;
+        transition: width 0.3s ease;
+      }
+    }
+
+    .progress-text {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      color: white;
+      margin-top: 4px;
+
+      .current {
+        font-weight: 400;
+      }
+
+      .separator {
+        opacity: 0.7;
+      }
+
+      .total {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .trophy-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(16, 18, 35, 0.1);
+    border-radius: 6px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .won-today {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.5;
+      color: white;
+    }
+  }
+
+  .card-image {
+    position: absolute;
+    bottom: 0;
+    right: -10px;
+    z-index: 1;
+    opacity: 0.8;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding-bottom: 16px;
+    overflow: hidden;
+
+    .illustration {
+      width: 180px;
+      height: 160px;
+      object-fit: contain;
+    }
+  }
+
+  // Single Wash Card
+  &.single-wash-card {
+    background: linear-gradient(180deg, rgba(163, 199, 255, 1) 0%, rgba(81, 134, 217, 1) 100%);
+  }
+
+  // Membership Card
+  &.membership-card {
+    background: linear-gradient(180deg, rgba(169, 223, 133, 1) 0%, rgba(109, 165, 72, 1) 100%);
+
+    .card-image .illustration {
+      width: 160px;
+      height: 160px;
+    }
+  }
+}
+
+// Rewards History Section
+.rewards-history {
+  width: 100%;
+  
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  .history-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #15172E;
+    margin: 0;
+  }
+
+  .period-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .period-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #15172E;
+  }
+
+  .custom-dropdown {
+    position: relative;
+    min-width: 180px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    .dropdown-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border: 1px solid #E9EAEC;
+      border-radius: 8px;
+      background: white;
+      height: 44px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: #D1D5DB;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .selected-value {
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        color: #15172E;
+        line-height: 1.4;
+      }
+
+      .dropdown-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+
+        &.rotated {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    &.open .dropdown-trigger {
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1px solid #E9EAEC;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      margin-top: 4px;
+      overflow: hidden;
+      animation: dropdownSlideIn 0.2s ease-out;
+
+      .dropdown-option {
+        padding: 12px 16px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        color: #15172E;
+        line-height: 1.4;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        border-bottom: 1px solid #F3F4F6;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &:hover {
+          background: #F8F9FA;
+          color: #374151;
+        }
+
+        &.selected {
+          background: #3B82F6;
+          color: white;
+          font-weight: 600;
+
+          &:hover {
+            background: #2563EB;
+            color: white;
+          }
+        }
+      }
+    }
+  }
+
+  @keyframes dropdownSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+// Loading State
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 16px;
+  min-height: 200px;
+
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #E5E7EB;
+    border-top: 4px solid #3B82F6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .loading-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #6B7280;
+    margin: 0;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Empty State Container
+.empty-state-container {
+  background: white;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+// Rewards Table
+.rewards-table-container {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.rewards-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  overflow: visible;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border-spacing: 0;
+  
+  // Performance optimizations for smooth animations
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000;
+
+  thead {
+    background: #F9FAFB;
+    border-bottom: 1px solid #E9EAEC;
+    animation: headerFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+
+    tr {
+      th {
+        padding: 14px 24px;
+        background: #F9FAFB;
+        border-bottom: 1px solid #E9EAEC;
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #15172E;
+        text-align: left;
+        white-space: nowrap;
+        position: relative;
+        vertical-align: middle;
+        letter-spacing: 0.05em;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        
+        &:hover {
+          background: #F3F4F6;
+          color: #374151;
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #E9EAEC;
+      animation: rowSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+      opacity: 0;
+      transform: translateY(20px);
+
+      // Staggered animation for each row
+      &:nth-child(1) { animation-delay: 0.1s; }
+      &:nth-child(2) { animation-delay: 0.15s; }
+      &:nth-child(3) { animation-delay: 0.2s; }
+      &:nth-child(4) { animation-delay: 0.25s; }
+      &:nth-child(5) { animation-delay: 0.3s; }
+      &:nth-child(6) { animation-delay: 0.35s; }
+      &:nth-child(7) { animation-delay: 0.4s; }
+      &:nth-child(8) { animation-delay: 0.45s; }
+      &:nth-child(9) { animation-delay: 0.5s; }
+      &:nth-child(10) { animation-delay: 0.55s; }
+
+      &:hover {
+        background: #F9FAFB;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 2;
+        position: relative;
+      }
+
+      &:last-child {
+        border-bottom: none;
+        
+        td {
+          border-bottom: none;
+        }
+      }
+
+      td {
+        padding: 14px 24px;
+        border-bottom: 1px solid #E9EAEC;
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.4;
+        color: #555963;
+        height: 60px;
+        vertical-align: middle;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        
+        // Add subtle entrance animation for cell content
+        &::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+          transform: translateX(-100%);
+          animation: cellShine 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+          animation-delay: inherit;
+        }
+      }
+    }
+  }
+}
+
+// Pagination - using existing component
+app-pagination-bar {
+  display: block;
+  margin-top: 24px;
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+  .reward-cards {
+    flex-direction: column;
+  }
+
+  .rewards-history .history-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rewards-container {
+    padding: 16px;
+  }
+
+  .rewards-header .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lifetime-rewards-card {
+    align-self: stretch;
+    align-items: flex-start;
+  }
+
+  .reward-card {
+    padding: 24px 16px;
+  }
+
+  .rewards-table-container {
+    overflow-x: auto;
+  }
+
+  .rewards-table {
+    min-width: 600px;
+  }
+}
+
+// Keyframe Animations (same as fleet module)
+@keyframes rowSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes headerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cellShine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}

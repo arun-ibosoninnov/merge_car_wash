@@ -1,16 +1,16 @@
-import { Component, OnInit, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, AfterViewInit, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SideNavComponent } from '../shared/side-nav/side-nav.component';
 import { HeaderComponent } from '../shared/header/header.component';
-import { HostListener } from '@angular/core';
 import { OrderDetailsModalComponent } from '../components/order-details-modal/order-details-modal.component';
 import { AddOrderModalComponent } from '../components/add-order-modal/add-order-modal.component';
 import { CancelOrderModalComponent } from '../components/cancel-order-modal/cancel-order-modal.component';
-import { CancellationReasonModalComponent } from '../components/cancellation-reason-modal/cancellation-reason-modal.component';
 import { OrdersService } from './services/orders.service';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
+import { RoleService } from '../services/role.service';
+import { UserRole } from '../shared/types/role.interface';
 import { OrderUtils } from './utils/order.utils';
 import { 
   Order, 
@@ -22,6 +22,7 @@ import {
   WashType 
 } from './models/order.models';
 import { PaginationBarComponent, PaginationData } from '../shared/components/pagination-bar/pagination-bar.component';
+import { EmptyResultComponent } from '../shared/components/empty-result/empty-result.component';
 
 @Component({
   selector: 'app-orders',
@@ -34,28 +35,28 @@ import { PaginationBarComponent, PaginationData } from '../shared/components/pag
     OrderDetailsModalComponent,
     AddOrderModalComponent,
     CancelOrderModalComponent,
-    CancellationReasonModalComponent,
     ToastModule,
-    PaginationBarComponent
+    PaginationBarComponent,
+    EmptyResultComponent
   ],
   templateUrl: './orders.component.html',
   styleUrls: ['./orders.component.scss']
 })
 export class OrdersComponent implements OnInit, AfterViewInit {
   @ViewChild('tableScrollWrapper') tableScrollWrapper!: ElementRef;
-  currentLocation: string = 'Harlem';
-  searchTerm: string = '';
-  itemsPerPage: number = 10;
-  currentPage: number = 1;
-  totalItems: number = 0;
-  loading: boolean = false;
+  currentLocation = 'Harlem';
+  searchTerm = '';
+  itemsPerPage = 10;
+  currentPage = 1;
+  totalItems = 0;
+  loading = false;
 
   orderStats: OrderStats[] = [];
   orderStatuses: OrderStatus[] = [];
   washTypes: WashType[] = [];
   orders: Order[] = [];
 
-  showFilterModal: boolean = false;
+  showFilterModal = false;
   
   filters: OrderFilters = {
     carWashType: {
@@ -82,23 +83,22 @@ export class OrdersComponent implements OnInit, AfterViewInit {
   selectedOrderForDropdown: Order | null = null;
   
   // Order details modal
-  showOrderDetailsModal: boolean = false;
+  showOrderDetailsModal = false;
   selectedOrder: Order | null = null;
 
   // Add order modal
-  showAddOrderModal: boolean = false;
+  showAddOrderModal = false;
   
   // Cancel order modal
-  showCancelOrderModal: boolean = false;
+  showCancelOrderModal = false;
   orderToCancel: Order | null = null;
   
   // Sorting functionality
   sortColumn: string | null = null;
   sortDirection: 'asc' | 'desc' | 'none' = 'none';
-  originalOrders: Order[] = []; // Store original order
   
   // Status filter functionality
-  showStatusFilterModal: boolean = false;
+  showStatusFilterModal = false;
   statusFilters: StatusFilters = {
     completed: false,
     inProgress: false,
@@ -115,7 +115,7 @@ export class OrdersComponent implements OnInit, AfterViewInit {
   };
 
   // Wash type filter functionality
-  showWashTypeFilterModal: boolean = false;
+  showWashTypeFilterModal = false;
   washTypeFilters: WashTypeFilters = {
     singleWash: false,
     unlimitedWash: false
@@ -126,18 +126,21 @@ export class OrdersComponent implements OnInit, AfterViewInit {
   };
 
   // Drag scrolling properties
-  private isDragging: boolean = false;
-  private startX: number = 0;
-  private scrollLeft: number = 0;
-  private lastX: number = 0;
-  private velocityX: number = 0;
-  private lastMoveTime: number = 0;
+  private isDragging = false;
+  private startX = 0;
+  private scrollLeft = 0;
+  private lastX = 0;
+  private velocityX = 0;
+  private lastMoveTime = 0;
   private momentumAnimation: number | null = null;
 
-  constructor(
-    private ordersService: OrdersService,
-    private messageService: MessageService
-  ) {}
+  private readonly ordersService = inject(OrdersService);
+  private readonly messageService = inject(MessageService);
+  private readonly roleService = inject(RoleService);
+
+  get isAdminUser(): boolean {
+    return this.roleService.getCurrentUserRole() === UserRole.ADMIN;
+  }
 
   ngOnInit(): void {
     this.initializeData();
@@ -190,36 +193,22 @@ export class OrdersComponent implements OnInit, AfterViewInit {
     scrollWrapper.addEventListener('touchend', this.handleTouchEnd.bind(this));
 
     // Prevent default drag behavior on images and links within the table
-    scrollWrapper.addEventListener('dragstart', (e: Event) => {
-      e.preventDefault();
-    });
+    scrollWrapper.addEventListener('dragstart', (e: Event) => e.preventDefault());
   }
 
   private handleMouseDown(e: MouseEvent): void {
     // Don't start dragging if clicking on interactive elements
     const target = e.target as HTMLElement;
-    if (target.tagName === 'BUTTON' || 
-        target.tagName === 'A' || 
-        target.tagName === 'INPUT' || 
-        target.tagName === 'SELECT' || 
-        target.closest('button') || 
-        target.closest('a') || 
-        target.closest('.action-button') ||
-        target.closest('.order-link')) {
+    const interactiveElements = ['BUTTON', 'A', 'INPUT', 'SELECT'];
+    const interactiveClasses = ['.action-button', '.order-link'];
+    
+    if (interactiveElements.includes(target.tagName) || 
+        interactiveClasses.some(cls => target.closest(cls))) {
       return;
     }
 
-    // Stop any ongoing momentum animation
     this.stopMomentumAnimation();
-
-    this.isDragging = true;
-    this.startX = e.pageX - this.tableScrollWrapper.nativeElement.offsetLeft;
-    this.lastX = this.startX;
-    this.scrollLeft = this.tableScrollWrapper.nativeElement.scrollLeft;
-    this.velocityX = 0;
-    this.lastMoveTime = Date.now();
-    this.tableScrollWrapper.nativeElement.style.cursor = 'grabbing';
-    this.tableScrollWrapper.nativeElement.style.userSelect = 'none';
+    this.startDrag(e.pageX - this.tableScrollWrapper.nativeElement.offsetLeft);
   }
 
   private handleMouseMove(e: MouseEvent): void {
@@ -260,26 +249,16 @@ export class OrdersComponent implements OnInit, AfterViewInit {
   private handleTouchStart(e: TouchEvent): void {
     // Don't start dragging if touching interactive elements
     const target = e.target as HTMLElement;
-    if (target.tagName === 'BUTTON' || 
-        target.tagName === 'A' || 
-        target.tagName === 'INPUT' || 
-        target.tagName === 'SELECT' || 
-        target.closest('button') || 
-        target.closest('a') || 
-        target.closest('.action-button') ||
-        target.closest('.order-link')) {
+    const interactiveElements = ['BUTTON', 'A', 'INPUT', 'SELECT'];
+    const interactiveClasses = ['.action-button', '.order-link'];
+    
+    if (interactiveElements.includes(target.tagName) || 
+        interactiveClasses.some(cls => target.closest(cls))) {
       return;
     }
 
-    // Stop any ongoing momentum animation
     this.stopMomentumAnimation();
-
-    this.isDragging = true;
-    this.startX = e.touches[0].pageX - this.tableScrollWrapper.nativeElement.offsetLeft;
-    this.lastX = this.startX;
-    this.scrollLeft = this.tableScrollWrapper.nativeElement.scrollLeft;
-    this.velocityX = 0;
-    this.lastMoveTime = Date.now();
+    this.startDrag(e.touches[0].pageX - this.tableScrollWrapper.nativeElement.offsetLeft);
   }
 
   private handleTouchMove(e: TouchEvent): void {
@@ -359,14 +338,33 @@ export class OrdersComponent implements OnInit, AfterViewInit {
     }
   }
 
-  onSearch(event: any): void {
-    this.searchTerm = event.target.value;
-    this.currentPage = 1; // Reset to first page when searching
-    this.loadOrders(); // Reload orders with search term
+  private startDrag(startX: number): void {
+    this.isDragging = true;
+    this.startX = startX;
+    this.lastX = startX;
+    this.scrollLeft = this.tableScrollWrapper.nativeElement.scrollLeft;
+    this.velocityX = 0;
+    this.lastMoveTime = Date.now();
+    this.tableScrollWrapper.nativeElement.style.cursor = 'grabbing';
+    this.tableScrollWrapper.nativeElement.style.userSelect = 'none';
   }
 
-  onLocationChange(event: any): void {
-    this.currentLocation = event.target.value;
+  onSearch(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    this.searchTerm = target.value;
+    this.currentPage = 1;
+    this.loadOrders();
+  }
+
+  clearSearch(): void {
+    this.searchTerm = '';
+    this.currentPage = 1;
+    this.loadOrders();
+  }
+
+  onLocationChange(event: Event): void {
+    const target = event.target as HTMLSelectElement;
+    this.currentLocation = target.value;
     // Implement location filter logic
   }
 
@@ -379,7 +377,11 @@ export class OrdersComponent implements OnInit, AfterViewInit {
   }
 
   clearFilters(): void {
-    this.filters = {
+    this.filters = this.getDefaultFilters();
+  }
+
+  private getDefaultFilters(): OrderFilters {
+    return {
       carWashType: {
         monthlyMembership: false,
         singleWash: false
@@ -462,22 +464,14 @@ export class OrdersComponent implements OnInit, AfterViewInit {
   }
 
   get totalPages(): number {
-    // Ensure we don't divide by zero and handle edge cases
     if (!this.totalItems || this.totalItems === 0) {
       return 1;
     }
-    const pages = Math.ceil(this.totalItems / this.itemsPerPage);
-    console.log('TotalPages calculation:', {
-      totalItems: this.totalItems,
-      itemsPerPage: this.itemsPerPage,
-      calculatedPages: pages
-    });
-    return pages;
+    return Math.ceil(this.totalItems / this.itemsPerPage);
   }
 
   // Pagination methods
   onPageChange(page: number): void {
-    console.log('onPageChange called with:', page, 'totalPages:', this.totalPages);
     if (page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
       this.loadOrders();
@@ -490,69 +484,55 @@ export class OrdersComponent implements OnInit, AfterViewInit {
     this.loadOrders();
   }
 
-  // Legacy methods for backward compatibility (can be removed after migration)
-  goToPage(page: number): void {
-    this.onPageChange(page);
-  }
-
-  previousPage(): void {
-    this.onPageChange(this.currentPage - 1);
-  }
-
-  nextPage(): void {
-    this.onPageChange(this.currentPage + 1);
-  }
 
   // Dropdown methods
-  toggleDropdown(event: Event, orderId: string) {
+  toggleDropdown(event: Event, orderId: string): void {
     event.stopPropagation();
-    console.log('Dropdown clicked for order:', orderId);
-    console.log('Current openDropdownId:', this.openDropdownId);
     
     if (this.openDropdownId === orderId) {
-      this.openDropdownId = null;
-      this.selectedOrderForDropdown = null;
-      console.log('Closing dropdown');
+      this.closeDropdown();
     } else {
-      this.openDropdownId = orderId;
-      this.selectedOrderForDropdown = this.orders.find(order => order.id === orderId) || null;
-      console.log('Opening dropdown for order:', orderId);
-      
-      // Position the dropdown correctly
-      setTimeout(() => {
-        const button = event.target as HTMLElement;
-        const dropdown = document.querySelector('.dropdown-menu') as HTMLElement;
-        if (button && dropdown) {
-          const rect = button.getBoundingClientRect();
-          dropdown.style.top = (rect.bottom + 5) + 'px';
-          dropdown.style.left = (rect.right - dropdown.offsetWidth) + 'px';
-        }
-      }, 0);
+      this.openDropdown(event, orderId);
     }
   }
 
-  viewOrder(order: Order) {
-    // View order functionality
+  private closeDropdown(): void {
     this.openDropdownId = null;
+    this.selectedOrderForDropdown = null;
+  }
+
+  private openDropdown(event: Event, orderId: string): void {
+    this.openDropdownId = orderId;
+    this.selectedOrderForDropdown = this.orders.find(order => order.id === orderId) || null;
+    
+    // Position the dropdown correctly
+    setTimeout(() => {
+      const button = event.target as HTMLElement;
+      const dropdown = document.querySelector('.dropdown-menu') as HTMLElement;
+      if (button && dropdown) {
+        const rect = button.getBoundingClientRect();
+        dropdown.style.top = `${rect.bottom + 5}px`;
+        dropdown.style.left = `${rect.right - dropdown.offsetWidth}px`;
+      }
+    }, 0);
+  }
+
+  viewOrder(order: Order): void {
+    this.closeDropdown();
     this.selectedOrder = order;
     this.showOrderDetailsModal = true;
   }
 
-  cancelOrder(order: Order) {
-    this.openDropdownId = null;
+  cancelOrder(order: Order): void {
+    this.closeDropdown();
     this.orderToCancel = order;
     this.showCancelOrderModal = true;
   }
 
-  onCancelOrderConfirm(data: { order: Order; reason: string; action?: string }) {
-    // The cancellation is already handled in the modal, just close the modal and refresh orders
-    console.log('Order cancelled with reason:', data.reason);
-    
-    // Check if action is 'book-again' to trigger create order
+  onCancelOrderConfirm(data: { order: Order; reason: string; action?: string }): void {
     if (data.action === 'book-again') {
       this.showAddOrderModal = true;
     } else {
-      // Only show success message if not booking again
       this.messageService.add({
         severity: 'success',
         summary: 'Order Cancelled',
@@ -564,94 +544,76 @@ export class OrdersComponent implements OnInit, AfterViewInit {
     this.closeCancelOrderModal();
   }
 
-  closeCancelOrderModal() {
+  closeCancelOrderModal(): void {
     this.showCancelOrderModal = false;
     this.orderToCancel = null;
   }
 
   // Close dropdown when clicking outside
   @HostListener('document:click', ['$event'])
-  onDocumentClick(event: Event) {
+  onDocumentClick(event: Event): void {
     const target = event.target as HTMLElement;
     
-    // Close dropdown if clicking outside
     if (!target.closest('.actions')) {
-      this.openDropdownId = null;
+      this.closeDropdown();
     }
     
-    // Close status filter modal if clicking outside
     if (!target.closest('.status-header')) {
       this.showStatusFilterModal = false;
     }
     
-    // Close wash type filter modal if clicking outside
     if (!target.closest('.wash-type-header')) {
       this.showWashTypeFilterModal = false;
     }
   }
 
   // Sorting functionality
-  sortByOrderId() {
+  sortByOrderId(): void {
     if (this.sortColumn === 'orderId') {
-      // Toggle sort direction if already sorting by orderId
       this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
     } else {
-      // Set new sort column and default to ascending
       this.sortColumn = 'orderId';
       this.sortDirection = 'asc';
     }
 
-    // Sort the orders array using service
     this.orders = this.ordersService.sortOrdersByOrderId(this.orders, this.sortDirection);
   }
 
-  sortByDateTime() {
-    // Always sort in ascending order (oldest to newest)
+  sortByDateTime(): void {
     this.sortColumn = 'dateTime';
     this.sortDirection = 'asc';
-
-    // Sort the orders array using service
     this.orders = this.ordersService.sortOrdersByDateTime(this.orders, this.sortDirection);
   }
 
   getSortIcon(column: string): string {
     if (this.sortColumn === column) {
-      if (column === 'orderId') {
-        return '/assets/images/numberical_sort.png';
-      } else if (column === 'dateTime') {
-        return '/assets/images/time_sort_ascending.png';
-      }
+      const iconMap: Record<string, string> = {
+        'orderId': '/assets/images/numberical_sort.png',
+        'dateTime': '/assets/images/time_sort_ascending.png'
+      };
+      return iconMap[column] || '/assets/images/tabler_arrows_sort.png';
     }
     return '/assets/images/tabler_arrows_sort.png';
   }
 
   // Status filter methods
-  onStatusFilter(event: Event) {
-    // Copy applied filters to current filters when opening modal
+  onStatusFilter(event: Event): void {
     this.statusFilters = { ...this.appliedStatusFilters };
     this.showStatusFilterModal = true;
-    
-    // Position the modal below the status header
-    setTimeout(() => {
-      const statusHeader = (event.target as HTMLElement).closest('.status-header') as HTMLElement;
-      const modal = document.querySelector('.status-filter-modal') as HTMLElement;
-      
-      if (statusHeader && modal) {
-        const rect = statusHeader.getBoundingClientRect();
-        modal.style.top = `${rect.bottom + 5}px`;
-        modal.style.left = `${rect.right}px`; // Start the modal from the right edge of the header
-      }
-    });
+    this.positionModal(event, '.status-header', '.status-filter-modal');
   }
 
-  closeStatusFilterModal() {
+  closeStatusFilterModal(): void {
     this.showStatusFilterModal = false;
-    // Reset statusFilters to applied state when canceling
     this.statusFilters = { ...this.appliedStatusFilters };
   }
 
-  clearStatusFilters() {
-    this.statusFilters = {
+  clearStatusFilters(): void {
+    this.statusFilters = this.getDefaultStatusFilters();
+  }
+
+  private getDefaultStatusFilters(): StatusFilters {
+    return {
       completed: false,
       inProgress: false,
       scheduled: false,
@@ -660,11 +622,9 @@ export class OrdersComponent implements OnInit, AfterViewInit {
     };
   }
 
-  applyStatusFilters() {
-    // Apply the selected filters
+  applyStatusFilters(): void {
     this.appliedStatusFilters = { ...this.statusFilters };
     this.showStatusFilterModal = false;
-    // Reset to first page after applying filters
     this.currentPage = 1;
   }
 
@@ -684,42 +644,44 @@ export class OrdersComponent implements OnInit, AfterViewInit {
   }
 
   // Wash type filter methods
-  onWashTypeFilter(event: Event) {
-    // Copy applied filters to current filters when opening modal
+  onWashTypeFilter(event: Event): void {
     this.washTypeFilters = { ...this.appliedWashTypeFilters };
     this.showWashTypeFilterModal = true;
-    
-    // Position the modal below the wash type header
-    setTimeout(() => {
-      const washTypeHeader = (event.target as HTMLElement).closest('.wash-type-header') as HTMLElement;
-      const modal = document.querySelector('.wash-type-filter-modal') as HTMLElement;
-      
-      if (washTypeHeader && modal) {
-        const rect = washTypeHeader.getBoundingClientRect();
-        modal.style.top = `${rect.bottom + 5}px`;
-        modal.style.left = `${rect.right}px`; // Start the modal from the right edge of the header
-      }
-    });
+    this.positionModal(event, '.wash-type-header', '.wash-type-filter-modal');
   }
 
-  closeWashTypeFilterModal() {
+  closeWashTypeFilterModal(): void {
     this.showWashTypeFilterModal = false;
-    // Reset washTypeFilters to applied state when canceling
     this.washTypeFilters = { ...this.appliedWashTypeFilters };
   }
 
-  clearWashTypeFilters() {
-    this.washTypeFilters = {
+  clearWashTypeFilters(): void {
+    this.washTypeFilters = this.getDefaultWashTypeFilters();
+  }
+
+  private getDefaultWashTypeFilters(): WashTypeFilters {
+    return {
       singleWash: false,
       unlimitedWash: false
     };
   }
 
-  applyWashTypeFilters() {
-    // Apply the selected filters
+  private positionModal(event: Event, headerSelector: string, modalSelector: string): void {
+    setTimeout(() => {
+      const header = (event.target as HTMLElement).closest(headerSelector) as HTMLElement;
+      const modal = document.querySelector(modalSelector) as HTMLElement;
+      
+      if (header && modal) {
+        const rect = header.getBoundingClientRect();
+        modal.style.top = `${rect.bottom + 5}px`;
+        modal.style.left = `${rect.right}px`;
+      }
+    }, 0);
+  }
+
+  applyWashTypeFilters(): void {
     this.appliedWashTypeFilters = { ...this.washTypeFilters };
     this.showWashTypeFilterModal = false;
-    // Reset to first page after applying filters
     this.currentPage = 1;
   }
 
@@ -734,21 +696,18 @@ export class OrdersComponent implements OnInit, AfterViewInit {
   }
 
   // Order details modal methods
-  openOrderDetails(order: Order) {
+  openOrderDetails(order: Order): void {
     this.selectedOrder = order;
     this.showOrderDetailsModal = true;
   }
 
-  closeOrderDetails() {
+  closeOrderDetails(): void {
     this.showOrderDetailsModal = false;
     this.selectedOrder = null;
   }
 
-  onOrderCancelled(cancelledOrder: Order) {
-    // Reload orders to reflect the cancellation
+  onOrderCancelled(_cancelledOrder: Order): void {
     this.loadOrders();
-    
-    // Close the modal
     this.closeOrderDetails();
   }
 
@@ -756,14 +715,13 @@ export class OrdersComponent implements OnInit, AfterViewInit {
     return OrderUtils.canBeCancelled(order);
   }
 
-  canShowActions(order: Order): boolean {
-    // Always show actions (three dots) - view option is always available
+  canShowActions(_order: Order): boolean {
     return true;
   }
 
   // Prevent text selection during horizontal scrolling
   @HostListener('mousedown', ['$event'])
-  onMouseDown(event: MouseEvent) {
+  onMouseDown(event: MouseEvent): void {
     const target = event.target as HTMLElement;
     const tableWrapper = target.closest('.table-scroll-wrapper');
     
@@ -775,7 +733,7 @@ export class OrdersComponent implements OnInit, AfterViewInit {
   }
 
   @HostListener('touchstart', ['$event'])
-  onTouchStart(event: TouchEvent) {
+  onTouchStart(event: TouchEvent): void {
     const target = event.target as HTMLElement;
     const tableWrapper = target.closest('.table-scroll-wrapper');
     
@@ -785,14 +743,14 @@ export class OrdersComponent implements OnInit, AfterViewInit {
     }
   }
 
-  onMouseUp() {
+  onMouseUp(): void {
     const tableWrapper = document.querySelector('.table-scroll-wrapper');
     if (tableWrapper) {
       tableWrapper.classList.remove('dragging');
     }
   }
 
-  onTouchEnd() {
+  onTouchEnd(): void {
     const tableWrapper = document.querySelector('.table-scroll-wrapper');
     if (tableWrapper) {
       tableWrapper.classList.remove('dragging');

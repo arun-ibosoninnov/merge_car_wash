@@ -10,6 +10,8 @@ import { MessageService } from 'primeng/api';
 import { PackageService } from '../../services/package.service';
 import { Package } from '../../shared/types';
 import { CustomInputComponent, ValidationRule } from '../custom-input/custom-input.component';
+import { RoleService } from '../../services/role.service';
+import { UserRole } from '../../shared/types/role.interface';
 
 import { StripeService, PaymentIntentResponse, PaymentResult } from '../../services/stripe.service';
 import { AddVehicleFormComponent, VehicleFormData } from '../add-vehicle-form/add-vehicle-form.component';
@@ -50,6 +52,8 @@ interface FamilyVehicleSlot {
 })
 export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
   @Input() isOpen: boolean = false;
+ // For staff users - all packages
+  @Input() selectedPackage: Package | null = null; // For staff users - specific selected package
   private previousIsOpen: boolean = false;
   @Output() close = new EventEmitter<void>();
   @Output() continue = new EventEmitter<{ tierId: string; optionId: string }>();
@@ -63,6 +67,7 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
     private stripeService: StripeService,
     private orderCreationService: OrderCreationService,
     private customerService: CustomerService,
+    public roleService: RoleService,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -129,23 +134,7 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
     const firstNameValid = (this.customerForm.firstName || '').trim().length > 0;
     const lastNameValid = (this.customerForm.lastName || '').trim().length > 0;
     
-    console.log('🔍 Customer form validation:', {
-      firstName: this.customerForm.firstName?.trim(),
-      lastName: this.customerForm.lastName?.trim(),
-      email: this.customerForm.email?.trim(),
-      phone: this.customerForm.phone?.trim(),
-      firstNameValid,
-      lastNameValid,
-      emailValid,
-      phoneValid
-    });
-    
-    return (
-      firstNameValid &&
-      lastNameValid &&
-      phoneValid &&
-      emailValid
-    );
+    return firstNameValid && lastNameValid && phoneValid && emailValid;
   }
 
   // Vehicle details form state
@@ -310,7 +299,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
           this.stripeCardElement.destroy();
           this.stripeCardElement = null;
         } catch (error) {
-          console.log('Error destroying previous Stripe element:', error);
         }
       }
       
@@ -322,113 +310,77 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
 
   isPaymentFormValid(): boolean {
     if (this.paymentForm.method === 'card') {
-      console.log('🔍 Payment validation - Card method selected');
-      
-      // Check if Stripe element is loaded and payment intent is ready
       if (!this.stripeCardElement || !this.paymentIntentResponse?.clientSecret) {
-        console.log('❌ Payment validation failed - Stripe not ready:', {
-          hasStripeElement: !!this.stripeCardElement,
-          hasPaymentIntent: !!this.paymentIntentResponse?.clientSecret
-        });
         return false;
       }
 
-      // Use Stripe's built-in completion status if available
       if (this.isCardComplete) {
-        console.log('✅ Payment validation passed - Stripe card complete');
         return true;
       }
 
-      // Fallback: Check if card fields are filled by inspecting the Stripe element
       const cardContainer = document.getElementById('card-element');
       if (!cardContainer) {
-        console.log('❌ Payment validation failed - No card container found');
         return false;
       }
 
-      // Check for Stripe card input fields and their values
       const cardInputs = cardContainer.querySelectorAll('input');
-      console.log('🔍 Found card inputs:', cardInputs.length);
       
       if (cardInputs.length === 0) {
-        // Check if Stripe is using iframes
         const iframes = cardContainer.querySelectorAll('iframe');
-        console.log('🔍 Found iframes:', iframes.length);
         
         if (iframes.length > 0) {
-          // Try to access iframe content
           const iframe = iframes[0] as HTMLIFrameElement;
           try {
             const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
             if (iframeDoc) {
               const iframeInputs = iframeDoc.querySelectorAll('input');
-              console.log('🔍 Found iframe inputs:', iframeInputs.length);
               
-              // Check if any iframe input has a value
               let hasAnyValue = false;
               iframeInputs.forEach(input => {
                 const value = (input as HTMLInputElement).value?.trim();
                 if (value && value.length > 0) {
                   hasAnyValue = true;
-                  console.log('✅ Found iframe input with value:', value.substring(0, 4) + '...');
                 }
               });
               
               if (hasAnyValue) {
-                console.log('✅ Payment validation passed - Iframe inputs have values');
                 return true;
               }
             }
           } catch (error) {
-            console.log('⚠️ Could not access iframe content due to CORS');
+            // CORS error - continue with other validation
           }
         }
         
-        console.log('❌ Payment validation failed - No inputs found');
-      return false;
+        return false;
       }
 
-      // Check if all required card fields have values
       let hasCardNumber = false;
       let hasExpiry = false;
       let hasCVC = false;
 
-      cardInputs.forEach((input, index) => {
+      cardInputs.forEach(input => {
         const value = input.value?.trim();
         const placeholder = input.placeholder?.toLowerCase() || '';
         const name = input.name?.toLowerCase() || '';
         const type = input.type?.toLowerCase() || '';
         
-        console.log(`🔍 Input ${index}:`, { value: value?.substring(0, 4) + '...', placeholder, name, type });
-        
-        // Check by placeholder text
         if (placeholder.includes('card') || placeholder.includes('number') || name.includes('cardnumber')) {
-          hasCardNumber = value.length >= 13; // At least 13 digits for card number
-          console.log('✅ Card number field found:', hasCardNumber);
+          hasCardNumber = value.length >= 13;
         } else if (placeholder.includes('expiry') || placeholder.includes('mm/yy') || placeholder.includes('mm/yyyy') || name.includes('expiry')) {
-          hasExpiry = value.length >= 4; // At least MM/YY format
-          console.log('✅ Expiry field found:', hasExpiry);
+          hasExpiry = value.length >= 4;
         } else if (placeholder.includes('cvc') || placeholder.includes('cvv') || name.includes('cvc') || name.includes('cvv')) {
-          hasCVC = value.length >= 3; // At least 3 digits for CVC
-          console.log('✅ CVC field found:', hasCVC);
+          hasCVC = value.length >= 3;
         }
         
-        // Also check by input type or other attributes
         if (type === 'tel' && !hasCardNumber && !hasExpiry && !hasCVC) {
-          // This might be a card number field
           hasCardNumber = value.length >= 13;
-          console.log('✅ Tel input treated as card number:', hasCardNumber);
         }
       });
 
       const isValid = hasCardNumber && hasExpiry && hasCVC;
-      console.log('🔍 Payment validation result:', { hasCardNumber, hasExpiry, hasCVC, isValid });
       
-      // If the above validation fails, try a broader search for card inputs
       if (!isValid) {
-        console.log('🔍 Trying broader card input search...');
-        
-        // Search for any input fields that might be card-related
         const allInputs = document.querySelectorAll('input');
         let foundCardInputs = 0;
         let foundCardValues = 0;
@@ -439,7 +391,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
           const name = input.name?.toLowerCase() || '';
           const id = input.id?.toLowerCase() || '';
           
-          // Check if this looks like a card-related input
           if (placeholder.includes('card') || placeholder.includes('number') || 
               placeholder.includes('expiry') || placeholder.includes('cvc') || placeholder.includes('cvv') ||
               name.includes('card') || name.includes('number') || name.includes('expiry') || name.includes('cvc') ||
@@ -447,16 +398,11 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
             foundCardInputs++;
             if (value && value.length > 0) {
               foundCardValues++;
-              console.log('✅ Found card-related input with value:', { placeholder, name, id, value: value.substring(0, 4) + '...' });
             }
           }
         });
         
-        console.log('🔍 Broader search results:', { foundCardInputs, foundCardValues });
-        
-        // If we found card inputs and they have values, consider it valid
         if (foundCardInputs > 0 && foundCardValues >= 3) {
-          console.log('✅ Payment validation passed - Found card inputs with values');
           return true;
         }
       }
@@ -464,7 +410,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       return isValid;
     } else {
       const phoneValid = (this.paymentForm.phoneNumber || '').trim() !== '';
-      console.log('🔍 Payment validation - Phone method:', phoneValid);
       return phoneValid;
     }
   }
@@ -505,7 +450,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       next: (response: CreateOrderResponse) => {
         this.isCreatingOrder = false;
         if (response.status && response.data) {
-          console.log('✅ Order created successfully:', response.data);
           // Store order data for payment processing
           this.storeOrderData(response.data);
           
@@ -601,13 +545,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       source: 'web' as const
     };
 
-    // Log the prepared payload for debugging
-    console.log('📦 Prepared Order Payload:', payload);
-    console.log('📋 Selected Package Option:', selectedOption);
-    console.log('👤 Customer Form Data:', this.customerForm);
-    console.log('🚗 Vehicle Data:', this.vehicleData);
-    console.log('👨‍👩‍👧‍👦 Family Vehicle Slots:', this.familyVehicleSlots);
-
     return payload;
   }
 
@@ -617,7 +554,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
   private storeOrderData(orderData: any): void {
     // Store order data in component or service for payment processing
     // This could be used by Stripe service or other payment methods
-    console.log('Order data stored for payment:', orderData);
   }
 
   // Note: Using exact IDs from successful API call instead of generating them
@@ -649,7 +585,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
 
   onResendLink(): void {
     // Here you would typically make an API call to resend the payment link
-    console.log('Resending payment link to:', this.paymentForm.phoneNumber || 'No phone number');
     // The timer will restart automatically in the PaymentSuccessModalComponent
   }
 
@@ -667,25 +602,17 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
     // This method is called when payment form inputs change
     // Trigger change detection to update the checkout button state
     // The validation will be checked automatically by the template
-    console.log('🔄 Payment input changed - triggering validation');
     setTimeout(() => {
       // Force change detection to update the checkout button
       this.cdr.detectChanges();
       
-      // Log current validation state
       const isValid = this.isPaymentFormValid();
-      console.log('🔍 Current payment validation state:', isValid);
     }, 100);
   }
 
   // Debug method to check payment validation
   debugPaymentValidation(): void {
-    console.log('🔍 Debugging payment validation...');
-    console.log('Payment method:', this.paymentForm.method);
-    console.log('Stripe element:', !!this.stripeCardElement);
-    console.log('Payment intent:', !!this.paymentIntentResponse?.clientSecret);
-    console.log('Card complete:', this.isCardComplete);
-    console.log('Validation result:', this.isPaymentFormValid());
+    // Debug method for payment validation
   }
 
   onFetchVehicle(): void {
@@ -704,7 +631,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
         this.isLoadingVehicle = false;
         if (response.status && response.data) {
           this.vehicleData = response.data;
-          console.log('Vehicle fetched:', this.vehicleData);
         } else {
           const errorMessage = response.message || 'Failed to fetch vehicle data';
           this.vehicleErrorMessage = errorMessage;
@@ -860,7 +786,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
   private setupStripeElements(clientSecret: string): void {
     // Only proceed if we're on the payment tab
     if (this.activeTabId !== 'payment') {
-      console.log('Not on payment tab, skipping Stripe element setup');
       this.isStripeLoading = false;
       return;
     }
@@ -870,7 +795,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       .subscribe({
         next: (cardElement) => {
           this.stripeCardElement = cardElement;
-          console.log('Stripe card element created:', cardElement);
           
           // Mount the card element to the DOM with retry logic
           this.mountStripeElement(cardElement);
@@ -963,13 +887,11 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
 
     // Double-check we're still on the payment tab
     if (this.activeTabId !== 'payment') {
-      console.log('Tab changed, not mounting Stripe elements');
       this.isStripeLoading = false;
       return;
     }
 
     const cardContainer = document.getElementById('card-element');
-    console.log(`Attempt ${retryCount + 1}: Card container found:`, cardContainer);
     
     if (cardContainer && cardElement) {
       // Clear any existing content
@@ -977,7 +899,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       
       try {
         cardElement.mount(cardContainer);
-        console.log('✅ Stripe card element mounted successfully');
         
         // Add event listeners for input validation
         setTimeout(() => {
@@ -993,7 +914,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
         // Listen for Stripe card element change events
         if (cardElement && cardElement.on) {
           cardElement.on('change', (event: any) => {
-            console.log('Stripe card change event:', event);
             this.isCardComplete = event.complete || false;
             this.onPaymentInputChange();
           });
@@ -1105,8 +1025,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
   removeVehicle(index: number): void {
     if (index >= 0 && index < this.vehicles.length) {
       const removedVehicle = this.vehicles.splice(index, 1)[0];
-      console.log('Vehicle removed:', removedVehicle);
-      console.log('Total vehicles:', this.vehicles.length);
       
       this.messageService.add({
         severity: 'info',
@@ -1227,13 +1145,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       return;
     }
 
-    // Log the form data for debugging
-    console.log('🔍 Customer form data:', {
-      firstName: this.customerForm.firstName?.trim(),
-      lastName: this.customerForm.lastName?.trim(),
-      email: this.customerForm.email?.trim(),
-      phone: this.customerForm.phone?.trim()
-    });
 
     this.isCheckingCustomer = true;
     this.customerValidationError = '';
@@ -1246,11 +1157,9 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
         if (response.status && response.data && response.data.items && response.data.items.length > 0) {
           // Customer found - check if details match
           const customer = response.data.items[0];
-          console.log('🔍 Customer found with email:', email);
           this.handleExistingCustomer(customer);
         } else {
           // Customer not found - create new customer
-          console.log('🔍 No customer found with email:', email, '- creating new customer');
           this.createNewCustomer();
         }
       },
@@ -1284,20 +1193,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
     const currentFullName = `${currentFirstName} ${currentLastName}`.trim();
     const currentPhone = this.customerForm.phone?.trim() || '';
     
-    console.log('🔍 Comparing customer details:', {
-      existing: { 
-        name: existingName, 
-        first_name: existingFirstName, 
-        last_name: existingLastName, 
-        phone: existingPhone 
-      },
-      current: { 
-        first_name: currentFirstName, 
-        last_name: currentLastName, 
-        full_name: currentFullName, 
-        phone: currentPhone 
-      }
-    });
     
     // Check if name matches - try multiple comparison methods
     let nameMatches = false;
@@ -1305,14 +1200,12 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
     // Method 1: Compare with combined name field
     if (existingName && currentFullName) {
       nameMatches = existingName.toLowerCase() === currentFullName.toLowerCase();
-      console.log('🔍 Name comparison (combined):', { existingName, currentFullName, matches: nameMatches });
     }
     
     // Method 2: Compare with separate first_name and last_name fields
     if (!nameMatches && existingFirstName && existingLastName) {
       const existingFullName = `${existingFirstName} ${existingLastName}`.trim();
       nameMatches = existingFullName.toLowerCase() === currentFullName.toLowerCase();
-      console.log('🔍 Name comparison (separate):', { existingFullName, currentFullName, matches: nameMatches });
     }
     
     // Method 3: Compare individual fields
@@ -1320,20 +1213,13 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       const firstNameMatches = existingFirstName.toLowerCase() === currentFirstName.toLowerCase();
       const lastNameMatches = existingLastName.toLowerCase() === currentLastName.toLowerCase();
       nameMatches = firstNameMatches && lastNameMatches;
-      console.log('🔍 Name comparison (individual):', { 
-        firstNameMatches, 
-        lastNameMatches, 
-        matches: nameMatches 
-      });
     }
     
     const phoneMatches = existingPhone.replace(/\D/g, '') === currentPhone.replace(/\D/g, '');
     
-    console.log('🔍 Final match results:', { nameMatches, phoneMatches });
     
     if (nameMatches && phoneMatches) {
       // Name and phone match - use existing customer directly
-      console.log('✅ Customer details match - using existing customer directly');
       
       // Show success message
       this.messageService.add({
@@ -1346,7 +1232,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       this.setActiveTab('vehicle-details');
     } else {
       // Name or phone doesn't match - show duplicate modal
-      console.log('⚠️ Customer details don\'t match - showing duplicate modal');
       
       this.existingCustomer = {
         name: existingName,
@@ -1394,7 +1279,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       customerType: 'Regular'
     };
 
-    console.log('🔍 Creating customer with data:', customerData);
     this.pendingCustomerData = customerData;
     this.isCreatingCustomer = true;
     
@@ -1402,7 +1286,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
     this.customerService.createCustomer(customerData, false).subscribe({
       next: (response) => {
         this.isCreatingCustomer = false;
-        console.log('Customer created successfully:', response);
         this.handleSuccessfulCustomerCreation(response.data);
       },
       error: (error) => {
@@ -1470,7 +1353,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
     this.customerId = customerData.id;
     
     // Log the response to see what fields are available
-    console.log('🔍 Customer creation response:', customerData);
     
     // Construct the name from available fields
     let customerName = '';
@@ -1485,7 +1367,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       customerName = `${this.customerForm.firstName?.trim() || ''} ${this.customerForm.lastName?.trim() || ''}`.trim();
     }
     
-    console.log('🔍 Constructed customer name:', customerName);
     
     this.messageService.add({
       severity: 'success',
@@ -1547,7 +1428,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
       this.customerService.createCustomer(this.pendingCustomerData, true).subscribe({
         next: (response) => {
           this.isCreatingCustomer = false;
-          console.log('Customer created successfully with force_create:', response);
           this.handleSuccessfulCustomerCreation(response.data);
         },
         error: (error) => {
@@ -1685,6 +1565,13 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
         this.isStripeLoading = false;
       }
     }
+    
+    if (changes['preloadedPackages'] || changes['selectedPackage']) {
+      // If preloaded packages or selected package change, reload packages
+      if (this.isOpen) {
+        this.loadCarWashPackages();
+      }
+    }
   }
 
   ngOnDestroy(): void {
@@ -1694,7 +1581,6 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
         this.stripeCardElement.destroy();
         this.stripeCardElement = null;
       } catch (error) {
-        console.log('Error destroying Stripe element on destroy:', error);
       }
     }
     
@@ -1704,25 +1590,46 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
     this.stripeService.destroyElements();
   }
 
+
   loadCarWashPackages(): void {
     this.isLoadingPackages = true;
+    
+    // Check user type to determine data source
+    const userRole = this.roleService.getCurrentUserRole();
+    
+    if (userRole === UserRole.STAFF && this.selectedPackage) {
+      // For staff users, only load packages if a specific package is selected
+      this.isLoadingPackages = false;
+      this.washTiers = this.transformApiPackagesToWashTiers([this.selectedPackage]);
+      this.setDefaultSelections();
+    } else if (userRole === UserRole.STAFF) {
+      // Staff user but no package selected - show empty state
+      this.isLoadingPackages = false;
+      this.washTiers = [];
+    } else {
+      // For admin users, fetch from API
+      this.loadPackagesForAdmin();
+    }
+  }
+
+  private loadPackagesForAdmin(): void {
     this.packageService.getCarWashPackages().subscribe({
       next: (response) => {
         this.isLoadingPackages = false;
         if (response.status && response.data && Array.isArray(response.data)) {
           this.washTiers = this.transformApiPackagesToWashTiers(response.data);
-          // Update default selections after packages are loaded
-          if (this.washTiers && this.washTiers.length > 0) {
-            this.selectedTierId = this.washTiers[0].id;
-            if (this.washTiers[0].options && this.washTiers[0].options.length > 0) {
-              this.selectedOptionId = this.washTiers[0].options[0].id;
-            }
-          }
+          this.setDefaultSelections();
+        } else {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: 'Failed to load car wash packages. Please try again.'
+          });
         }
       },
       error: (error) => {
         this.isLoadingPackages = false;
-        console.error('Failed to load car wash packages:', error);
+        console.error('Failed to load car wash packages for admin:', error);
         this.messageService.add({
           severity: 'error',
           summary: 'Error',
@@ -1732,17 +1639,28 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
     });
   }
 
+  private setDefaultSelections(): void {
+    // Update default selections after packages are loaded
+    if (this.washTiers && this.washTiers.length > 0) {
+      this.selectedTierId = this.washTiers[0].id;
+      if (this.washTiers[0].options && this.washTiers[0].options.length > 0) {
+        this.selectedOptionId = this.washTiers[0].options[0].id;
+      }
+    }
+  }
+
   private transformApiPackagesToWashTiers(packagesData: Package[]): WashTier[] {
-    // Transform the API response array to match the WashTier interface
     if (!packagesData || !Array.isArray(packagesData)) {
       return [];
     }
     
     const washTiers: WashTier[] = [];
+    const userRole = this.roleService.getCurrentUserRole();
 
-    packagesData.forEach(packageData => {
-      if (!packageData.package_status) {
-        // Skip inactive packages
+    packagesData.forEach((packageData) => {
+      // For staff users with selected package, always show it regardless of status
+      // For admin users or all packages, check status
+      if (userRole !== UserRole.STAFF && !packageData.package_status) {
         return;
       }
 
@@ -1755,29 +1673,31 @@ export class AddOrderModalComponent implements OnInit, AfterViewInit, OnChanges,
 
       // Add single wash option if available and price > 0
       if (packageData.single_list_price && parseFloat(packageData.single_list_price) > 0) {
-        washTier.options.push({
+        const singleOption = {
           id: `${packageData.id || ''}-single`,
           label: 'Single Wash',
           description: `${(packageData.features || []).length} benefits`,
           priceLabel: `$${parseFloat(packageData.single_list_price || '0').toFixed(2)}`,
           originalPriceLabel: packageData.single_strikeoff_price ? `$${parseFloat(packageData.single_strikeoff_price).toFixed(2)}` : '',
-          type: 'single',
+          type: 'single' as WashOptionType,
           family_plan: packageData.family_plan
-        });
+        };
+        washTier.options.push(singleOption);
       }
 
       // Add monthly option if available and price > 0
       if (packageData.monthly_list_price && parseFloat(packageData.monthly_list_price) > 0) {
-        washTier.options.push({
+        const monthlyOption = {
           id: `${packageData.id || ''}-monthly`,
           label: 'Monthly',
           description: `${(packageData.features || []).length} benefits • ${packageData.wash_count_period || 'Unlimited'} washes`,
           priceLabel: `$${parseFloat(packageData.monthly_list_price || '0').toFixed(2)}/mo`,
           originalPriceLabel: packageData.monthly_strikeoff_price ? `$${parseFloat(packageData.monthly_strikeoff_price).toFixed(2)}` : '',
-          type: 'monthly',
+          type: 'monthly' as WashOptionType,
           note: `This booking is valid for ${packageData.wash_count_frequency || 1} month(s).`,
           family_plan: packageData.family_plan
-        });
+        };
+        washTier.options.push(monthlyOption);
       }
 
       // Only add tiers that have at least one option

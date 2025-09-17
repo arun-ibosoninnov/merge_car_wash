@@ -43,6 +43,7 @@ export interface UserData {
   profileImage: string;
   is_remember: boolean;
   date: Date;
+  role?: string;
 }
 
 export interface SavedUser extends UserData {
@@ -377,8 +378,6 @@ export interface ServiceHistoryRecord {
   final_price: string;
   created_at: string;
   wash_type: string;
-  appointment_time: string;
- 
 }
 
 // Review Types

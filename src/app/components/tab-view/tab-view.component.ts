@@ -26,9 +26,7 @@ export interface TabItem {
 export class TabViewComponent implements OnInit, AfterViewInit {
   @Input() tabs: TabItem[] = [];
   @Input() defaultActiveTab?: string;
-  @Input() hideStats: boolean = false;
   @Output() tabChange = new EventEmitter<string>();
-  @Output() hideStatsChange = new EventEmitter<boolean>();
 
   @ViewChild('tabContainer') tabContainer!: ElementRef;
   @ViewChild('tabMenu') tabMenu!: ElementRef;
@@ -79,10 +77,5 @@ export class TabViewComponent implements OnInit, AfterViewInit {
   scrollRight() {
     this.tabMenu.nativeElement.scrollBy({ left: 200, behavior: 'smooth' });
     setTimeout(() => this.checkScroll(), 300);
-  }
-
-  toggleHideStats() {
-    this.hideStats = !this.hideStats;
-    this.hideStatsChange.emit(this.hideStats);
   }
 }

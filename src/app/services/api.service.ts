@@ -90,11 +90,11 @@ export class ApiService {
   }
 
   getServiceHistory(customerId: string): Observable<ApiResponse<any>> {
-    return this.get(`order/customer/${customerId}`);
+    return this.get(`customer/service-history/${customerId}`);
   }
 
   getAppointmentHistory(customerId: string): Observable<ApiResponse<any>> {
-    return this.get(`appointment/customer/${customerId}`);
+    return this.get(`customer/appointment-history/${customerId}`);
   }
 
   getRevenueStatistics(filterBy: string, locationId: string): Observable<ApiResponse<any>> {
@@ -143,14 +143,5 @@ export class ApiService {
 
   getEmployeesByLocation(locationId: string): Observable<ApiResponse<any>> {
     return this.get(`employee/location/${locationId}`);
-  }
-
-  checkAvailability(data: {
-    location_id: string;
-    employee_id: string;
-    appointment_time: string;
-    duration: string;
-  }): Observable<ApiResponse<any>> {
-    return this.post('appointment/check-availability', data);
   }
 }

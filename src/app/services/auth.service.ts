@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, tap, catchError, of, throwError } from 'rxjs';
 import { ApiService } from './api.service';
@@ -6,6 +6,8 @@ import { HttpClient } from '@angular/common/http';
 import { MessageService } from 'primeng/api';
 import { LoggerService } from './logger.service';
 import { UserData, LoginCredentials } from '../shared/types';
+import { RoleService } from './role.service';
+import { UserRole } from '../shared/types/role.interface';
 
 
 @Injectable({
@@ -17,6 +19,7 @@ export class AuthService {
   private pendingCredentials = signal<any>(null);
 
   private apiUrl = 'https://api.dev.carwash.iboson.io/api';
+  private roleService = inject(RoleService);
 
   constructor(
     private apiService: ApiService, 
@@ -124,7 +127,8 @@ export class AuthService {
       name: data.user.name,
       profileImage:  data.user.picture_url || 'assets/images/switch-account/Frame%201171276019.svg',
       is_remember: rememberMe,
-      date: new Date()
+      date: new Date(),
+      role: data.user.role || 'admin' // Include role in user data
     };
 
     const savedUsersRaw = localStorage.getItem('saved_user');
@@ -159,7 +163,13 @@ export class AuthService {
       this.setUser(userData);
     }
     
-    this.router.navigate(['/dashboard']);
+    // Set user role in role service
+    const userRole = data.user.role as UserRole || UserRole.ADMIN;
+    this.roleService.setUserRole(userRole);
+    
+    // Navigate to appropriate dashboard based on role
+    const defaultRoute = this.roleService.getDefaultRoute(userRole);
+    this.router.navigate([defaultRoute]);
     this.pendingCredentials.set(null);
   }
   private loadUserFromStorage(): void {
@@ -167,6 +177,15 @@ export class AuthService {
     if (localData) {
       const userData = JSON.parse(localData);
       this.user.set(userData);
+      
+      // Set user role if available
+      if (userData.role) {
+        const userRole = userData.role as UserRole;
+        this.roleService.setUserRole(userRole);
+      } else {
+        // Default to admin if no role is specified
+        this.roleService.setUserRole(UserRole.ADMIN);
+      }
       return;
     }
 

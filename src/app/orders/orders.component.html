@@ -12,11 +12,10 @@
         <div class="header-text">
           <h1 class="h7">Orders</h1>
           <p class="paragraph-medium">Track and manage your orders</p>
-
         </div>
       </div>
       <div class="header-right">
-        <button class="add-order-button" (click)="onAddOrder()">
+        <button *ngIf="isAdminUser" class="add-order-button" (click)="onAddOrder()">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -78,10 +77,35 @@
       </div>
     </div>
 
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="loading-message">Loading orders...</div>
+    </div>
 
+    <!-- Empty State - No Orders -->
+    <div *ngIf="!loading && orders.length === 0" class="empty-state-container">
+      <app-empty-result
+        image="/assets/images/empty_screen.png"
+        title="No orders to show"
+        description="Start adding orders to track all order details here."
+        [actionText]="isAdminUser ? 'Add Order' : ''"
+        [showAction]="isAdminUser"
+        [actionClick]="isAdminUser ? onAddOrder : null">
+      </app-empty-result>
+    </div>
+
+    <!-- Empty State - No Search Results -->
+    <div *ngIf="!loading && orders.length > 0 && filteredOrders.length === 0" class="empty-state-container">
+      <app-empty-result
+        image="/assets/images/empty_screen.png"
+        title="No orders found"
+        description="No orders found matching your search criteria"
+        [showAction]="false">
+      </app-empty-result>
+    </div>
 
     <!-- Orders Table -->
-    <div class="table-container">
+    <div *ngIf="!loading && orders.length > 0 && filteredOrders.length > 0" class="table-container">
       <div class="table-scroll-wrapper" #tableScrollWrapper>
         <table class="orders-table">
           <thead>
@@ -114,40 +138,6 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngIf="loading">
-              <td colspan="13" style="text-align: center; padding: 40px;">
-                Loading orders...
-              </td>
-            </tr>
-            <tr *ngIf="!loading && orders.length === 0">
-              <td colspan="13" style="padding: 0;">
-                <!-- Empty State -->
-                <div class="empty-state-container">
-                  <div class="empty-state-content">
-                    <div class="empty-state-illustration">
-                      <img src="/assets/images/empty_screen.png" alt="No orders" class="empty-illustration">
-                    </div>
-                    <div class="empty-state-text">
-                      <h2 class="empty-state-title">No orders to show</h2>
-                      <p class="empty-state-description">Start adding orders to track all order details here.</p>
-                    </div>
-                    <div class="empty-state-action">
-                      <button class="add-order-btn" (click)="onAddOrder()">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        Add Order
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </td>
-            </tr>
-            <tr *ngIf="!loading && orders.length > 0 && filteredOrders.length === 0">
-              <td colspan="13" style="text-align: center; padding: 40px; color: #6b7280;">
-                No orders found matching "{{ searchTerm }}"
-              </td>
-            </tr>
             <tr *ngFor="let order of paginatedOrders" class="order-row">
               <td class="order-id">
                 <button class="order-link" (click)="openOrderDetails(order)">{{ order.orderId }}</button>
@@ -179,8 +169,6 @@
                     <path d="M8 12.5C8.27614 12.5 8.5 12.2761 8.5 12C8.5 11.7239 8.27614 11.5 8 11.5C7.72386 11.5 7.5 11.7239 7.5 12C7.5 12.2761 7.72386 12.5 8 12.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </button>
-                
-
               </td>
             </tr>
           </tbody>
@@ -190,6 +178,7 @@
 
     <!-- Pagination -->
     <app-pagination-bar
+      *ngIf="!loading && orders.length > 0 && filteredOrders.length > 0"
       [paginationData]="paginationData"
       [itemsPerPageOptions]="[10, 25, 50]"
       (pageChange)="onPageChange($event)"
@@ -408,8 +397,9 @@
   (orderCancelled)="onOrderCancelled($event)"
 ></app-order-details-modal>
 
-<!-- Add Order Modal -->
+<!-- Add Order Modal - Only for Admin Users -->
 <app-add-order-modal
+  *ngIf="isAdminUser"
   [isOpen]="showAddOrderModal"
   (close)="onCloseAddOrder()"
   (continue)="onContinueAddOrder($event)"
